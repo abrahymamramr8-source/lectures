@@ -202,3 +202,7 @@ th{background:#f1ede2;font-weight:900}
 .error{background:#fdecec;border:1px solid #f3c4c2;color:#7a2220;padding:14px;border-radius:12px;font-weight:700}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* تعليق أسفل صورة من الكتاب */
+.imgbox figcaption{margin:10px auto 0;max-width:760px;font-size:13px;line-height:1.7;color:var(--muted);text-align:center}
+.imgbox figure,.imgbox img+p{margin:0}
