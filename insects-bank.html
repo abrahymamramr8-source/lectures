@@ -28,8 +28,8 @@
     <h2>اختار الباب اللي تحلّه <span class="pg">ص ١٣–٢٩</span></h2>
     <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه.</p>
     <div class="btnrow">
-      <a class="btn" href="insects-bank.html?ch=1">الباب الأول — أهمية الحشرات (٧٠ سؤال)</a>
-      <a class="btn ghost" href="insects-bank.html?ch=2">الباب الثاني — الهيكل الخارجي (٧٨ سؤال)</a>
+      <a class="btn" href="insects-bank.html?ch=1">الباب الأول — أهمية الحشرات (٩٧ سؤال)</a>
+      <a class="btn ghost" href="insects-bank.html?ch=2">الباب الثاني — الهيكل الخارجي (١١٠ سؤال)</a>
     </div>
   </section>
   <div class="sheet" id="app">جاري التحميل…</div>
@@ -80,6 +80,23 @@
   }
 
   var broken = raw.length - bank.length;
+
+  // خلط أسئلة صح وغلط وسط الاختيار من متعدد بنسبة متساوية التوزيع
+  (function interleave() {
+    var mcq = [], tf = [];
+    for (var i = 0; i < bank.length; i++) {
+      (bank[i].options.length === 2 && bank[i].options[0] === 'صح' ? tf : mcq).push(bank[i]);
+    }
+    if (!tf.length || !mcq.length) return;
+    var out = [], mi = 0, ti = 0;
+    while (mi < mcq.length || ti < tf.length) {
+      if (ti >= tf.length) out.push(mcq[mi++]);
+      else if (mi >= mcq.length) out.push(tf[ti++]);
+      else if ((ti + 1) * mcq.length <= (mi + 1) * tf.length) out.push(tf[ti++]);
+      else out.push(mcq[mi++]);
+    }
+    bank = out;
+  })();
 
   function answeredCount() {
     var n = 0;
