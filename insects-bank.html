@@ -44,7 +44,7 @@
 
 <a class="back" href="insects.html">‹ رجوع</a>
 
-<script src="insects-questions.js?v=16"></script>
+<script src="insects-questions.js?v=17"></script>
 <script>
 (function () {
   var app = document.getElementById('app');
@@ -59,6 +59,15 @@
       if (!(c >= 1 && c <= it.options.length)) continue;
       var opts = [];
       for (var j = 0; j < it.options.length; j++) opts.push(String(it.options[j]));
+      if (opts.length > 2) {
+        var perm = [], k, t, tmp;
+        for (k = 0; k < opts.length; k++) perm.push(k);
+        for (k = perm.length - 1; k > 0; k--) { t = Math.floor(Math.random() * (k + 1)); tmp = perm[k]; perm[k] = perm[t]; perm[t] = tmp; }
+        var sh = [];
+        for (k = 0; k < perm.length; k++) sh.push(opts[perm[k]]);
+        for (k = 0; k < perm.length; k++) if (perm[k] === c - 1) c = k + 1;
+        opts = sh;
+      }
       out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '', lvl: it.lvl || 'med', ch: Number(it.ch) || 1 });
     }
     return out;
