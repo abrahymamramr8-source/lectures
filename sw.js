@@ -6,7 +6,7 @@
    الكاش القديم يتمسح ويتحمّل الجديد.
    ========================================================== */
 
-const VERSION = 'v2027-01-01-12';
+const VERSION = 'v2027-01-01-13';
 const CORE_CACHE = 'thakirli-core-' + VERSION;
 const RUNTIME_CACHE = 'thakirli-runtime-' + VERSION;
 
@@ -16,6 +16,7 @@ const CORE = [
   'index.html',
   'style.css',
   'pwa.js',
+  'menu.js',
   'manifest.json',
   'agricultural-economics.html',
   'analytical-chemistry.html',

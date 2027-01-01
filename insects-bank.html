@@ -44,6 +44,7 @@
 
 <a class="back" href="insects.html">‹ رجوع</a>
 
+<script>window.THAKIRLI_BANK = 'insects';</script>
 <script src="insects-questions.js?v=18"></script>
 <script>
 (function () {
@@ -244,6 +245,7 @@
   function pick(i) {
     if (picks[idx]) return;
     picks[idx] = i + 1;
+    if (window.Thakirli) window.Thakirli.recordAnswer(chSel, bank[idx].q, (i + 1) === bank[idx].correct);
     render();
   }
 
@@ -274,6 +276,8 @@
               pct >= 80 ? 'نتيجة حلوة، راجع بس الغلطات اللي تحت.' :
               pct >= 50 ? 'نص نص، راجع الأسئلة اللي غلطت فيها تاني.' :
                           'محتاج ترجع للشرح تاني، وبعدين جرّب من جديد.';
+
+    if (window.Thakirli) window.Thakirli.recordScore(chSel, right, ans, pct);
 
     var wrongs = [];
     for (var i = 0; i < total; i++) {
@@ -353,5 +357,6 @@
 })();
 </script>
 
+<script src="menu.js" defer></script>
 </body>
 </html>

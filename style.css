@@ -459,3 +459,143 @@ body.key .mindmap{border-color:#3c2f63}
   background:#ffffff12;border:1px solid #ffffff1f;padding:3px 10px;border-radius:999px}
 .grpnote{margin:-2px 0 12px;font-size:12.5px;line-height:1.8;color:var(--muted);text-align:center}
 @media(max-width:420px){.grph{font-size:14.5px;padding:9px 12px}}
+
+/* ============================================================
+   القائمة الجانبية + التقدم + شريط أقسام الباب
+   ============================================================ */
+body.tk-lock{overflow:hidden}
+
+.tk-fab{
+  position:fixed;left:12px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:30;
+  padding:9px 18px;border-radius:999px;border:1.5px solid #ffffff2e;cursor:pointer;
+  font-family:var(--ui);font-size:13.5px;font-weight:900;color:#fff;
+  background:linear-gradient(120deg,var(--blue),var(--blue2));
+  box-shadow:0 10px 26px #000000a6;
+}
+.tk-fab:active{transform:scale(.97)}
+.tk-fab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.tk-scrim{
+  position:fixed;inset:0;z-index:40;background:#000000a8;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.tk-scrim.on{opacity:1;pointer-events:auto}
+
+.tk-drawer{
+  position:fixed;top:0;right:0;z-index:50;height:100%;width:min(90vw,350px);
+  display:flex;flex-direction:column;
+  background:var(--bg2);border-left:1px solid var(--line);
+  box-shadow:-20px 0 50px #000000cc;
+  transform:translateX(105%);transition:transform .22s ease;
+}
+.tk-drawer.on{transform:translateX(0)}
+.tk-dhead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;border-bottom:1px solid var(--line);
+  background:linear-gradient(120deg,var(--blue),var(--blue2));
+  font-family:var(--ui);font-size:16px;font-weight:900;color:#fff;
+}
+.tk-x{
+  border:0;background:#ffffff1f;color:#fff;width:32px;height:32px;border-radius:999px;
+  font-size:15px;font-weight:900;cursor:pointer;
+}
+.tk-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tk-sec{margin:0 0 20px}
+.tk-sec h3{margin:0 0 10px;font-family:var(--ui);font-size:13px;font-weight:900;color:var(--blue-tx);letter-spacing:.2px}
+
+.tk-resume{
+  display:block;margin:0 0 18px;padding:12px 14px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(150deg,#1f8fa8,#0e4a63);border:1px solid #ffffff26;color:#fff;
+}
+.tk-resume .tk-rt{display:block;font-family:var(--ui);font-size:14px;font-weight:900}
+.tk-resume .tk-rl{display:block;margin-top:4px;font-size:12px;color:#d8ecf5;line-height:1.6}
+
+.tk-total{
+  padding:10px 12px;border-radius:12px;margin:0 0 10px;
+  background:#ffffff0d;border:1px solid var(--line);font-size:13px;color:var(--text);
+}
+.tk-ch{
+  display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #ffffff0f;
+  font-size:12.5px;color:var(--text);
+}
+.tk-chn{
+  flex:0 0 auto;min-width:22px;text-align:center;padding:1px 6px;border-radius:999px;
+  background:#ffffff14;color:var(--blue-tx);font-weight:900;font-size:11.5px;
+}
+.tk-cht{flex:1 1 auto;color:#cfe0ef}
+.tk-chv{flex:0 0 auto;color:var(--muted);font-size:12px}
+.tk-empty,.tk-note{margin:8px 0 0;font-size:12px;line-height:1.8;color:var(--muted)}
+
+.tk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--text);margin:0 0 12px}
+.tk-fsbtns{display:inline-flex;gap:4px;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tk-fsbtns button{
+  border:0;background:transparent;color:#cfe0ef;cursor:pointer;
+  font-family:var(--ui);font-size:12px;font-weight:900;padding:6px 12px;border-radius:999px;
+}
+.tk-fsbtns button[aria-pressed="true"]{background:linear-gradient(160deg,var(--blue2),var(--blue));color:#fff}
+
+.tk-danger{
+  width:100%;padding:10px;border-radius:12px;cursor:pointer;
+  border:1px solid #ff8f8455;background:#ff8f8414;color:#ffb4ac;
+  font-family:var(--ui);font-size:13px;font-weight:900;
+}
+.tk-danger.armed{background:#ff8f8430;border-color:#ff8f84aa;color:#fff}
+
+.tk-subs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tk-sub{
+  padding:10px 8px;border-radius:12px;text-align:center;text-decoration:none;
+  font-size:12.5px;font-weight:700;color:#dcebf8;
+  background:#ffffff0d;border:1px solid var(--line);
+}
+.tk-sub:active{background:#ffffff1a}
+
+/* حجم الخط */
+html.fs-lg .wrap,html.fs-lg main{zoom:1.12}
+html.fs-sm .wrap,html.fs-sm main{zoom:.93}
+
+/* شريط أقسام الباب */
+.tk-rail{
+  position:fixed;top:0;right:0;z-index:45;height:100%;width:250px;
+  display:none;flex-direction:column;
+  background:var(--bg2);border-left:1px solid var(--line);
+}
+.tk-rail.on{display:flex}
+.tk-rail.on .tk-railhead{display:flex}
+.tk-railhead{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--ui);font-size:14px;font-weight:900;color:#fff;
+  background:linear-gradient(120deg,var(--blue),var(--blue2));
+}
+.tk-raillist{overflow-y:auto;padding:10px 8px 90px}
+.tk-railch{
+  display:block;padding:7px 10px;border-radius:10px;text-decoration:none;
+  font-size:12px;font-weight:900;color:#cfe0ef;line-height:1.6;
+}
+.tk-railch.on{background:#1c6fa833;color:#fff;border:1px solid #1c6fa866}
+.tk-railsubs{margin:2px 0 8px;padding:0 4px 0 0;border-right:1px solid var(--line2)}
+.tk-railsub{
+  display:block;padding:5px 10px;border-radius:8px;text-decoration:none;
+  font-size:11.5px;color:var(--muted);line-height:1.7;
+}
+.tk-railsub:active,.tk-railsub:hover{background:#ffffff12;color:#fff}
+
+.tk-railbtn{
+  position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:25;
+  padding:8px 14px;border-radius:999px;border:1.5px solid #ffffff2e;cursor:pointer;
+  font-family:var(--ui);font-size:12.5px;font-weight:900;color:#fff;
+  background:#0e1c2bd9;backdrop-filter:blur(6px);
+  box-shadow:0 8px 20px #00000080;
+}
+
+@media(min-width:1100px){
+  body.tk-hasrail .tk-rail{display:flex}
+  body.tk-hasrail .tk-railhead{display:flex}
+  body.tk-hasrail .tk-railbtn{display:none}
+  body.tk-hasrail .wrap{padding-right:262px}
+  body.tk-hasrail .tk-rail{background:transparent;border-left:0;padding-top:14px}
+  body.tk-hasrail .tk-raillist{
+    margin:0 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+    max-height:calc(100vh - 40px);
+  }
+}
