@@ -444,3 +444,18 @@ body.key .mindmap{border-color:#3c2f63}
 .empty{padding:34px 18px;text-align:center}
 .empty .et{margin:0 0 10px;font-family:var(--ui);font-size:19px;font-weight:900;color:var(--text)}
 .empty .ed{margin:0 auto;max-width:46ch;font-size:14px;line-height:1.95;color:var(--muted)}
+
+/* ---------- مجموعات صفحة المادة: محاضرات / سكاشن ---------- */
+.grp{margin:0 0 26px}
+.grp:last-child{margin-bottom:8px}
+.grph{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:0 0 12px;padding:10px 14px;border-radius:14px;
+  font-family:var(--ui);font-size:15.5px;font-weight:900;color:#e7eff7;
+  background:linear-gradient(160deg,#16293d,#0e1c2b);
+  border:1px solid var(--line);
+}
+.grph .cnt{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--muted);
+  background:#ffffff12;border:1px solid #ffffff1f;padding:3px 10px;border-radius:999px}
+.grpnote{margin:-2px 0 12px;font-size:12.5px;line-height:1.8;color:var(--muted);text-align:center}
+@media(max-width:420px){.grph{font-size:14.5px;padding:9px 12px}}
