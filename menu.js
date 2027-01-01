@@ -111,16 +111,19 @@
     drawer.innerHTML =
       '<div class="tk-dhead"><b>القائمة</b><button type="button" class="tk-x" aria-label="اقفل">✕</button></div>' +
       '<div class="tk-body">' +
-        '<a class="tk-resume" id="tkResume" href="#" hidden><span class="tk-rt">▶ كمّل من حيث ما وقفت</span><span class="tk-rl" id="tkResumeLbl"></span></a>' +
-        '<section class="tk-sec"><h3>تقدمي</h3><div id="tkProg" class="tk-prog"></div></section>' +
-        '<section class="tk-sec"><h3>إعدادات</h3>' +
-          '<div class="tk-row"><span>حجم الخط</span><span class="tk-fsbtns">' +
-            '<button type="button" data-fs="sm">صغير</button>' +
-            '<button type="button" data-fs="md">عادي</button>' +
-            '<button type="button" data-fs="lg">كبير</button></span></div>' +
-          '<button type="button" class="tk-danger" id="tkClear">امسح تقدمي</button>' +
-        '</section>' +
-        '<section class="tk-sec"><h3>المواد</h3><div id="tkSubs" class="tk-subs"></div></section>' +
+        '<nav class="tk-nav">' +
+          '<a href="index.html" data-p="index.html"><span>🏠</span> الرئيسية</a>' +
+          '<a href="subjects.html" data-p="subjects.html"><span>📚</span> المواد الدراسية</a>' +
+          '<a href="plan.html" data-p="plan.html"><span>🗓️</span> خطة المذاكرة</a>' +
+          '<a href="quiz.html" data-p="quiz.html"><span>⏱️</span> الاختبارات</a>' +
+          '<a href="achievements.html" data-p="achievements.html"><span>🏆</span> إنجازاتي</a>' +
+          '<a href="tools.html" data-p="tools.html"><span>🧰</span> أدوات المذاكرة</a>' +
+          '<a href="favorites.html" data-p="favorites.html"><span>★</span> المفضلة</a>' +
+          '<a href="settings.html" data-p="settings.html"><span>⚙️</span> الإعدادات</a>' +
+          '<a href="about.html" data-p="about.html"><span>ℹ️</span> حول التطبيق</a>' +
+        '</nav>' +
+        '<section class="tk-sec"><h3>تقدمي</h3><div id="tkProg" class="tk-prog"></div>' +
+          '<a class="tk-more" href="achievements.html">كل إنجازاتي ←</a></section>' +
       '</div>';
     document.body.appendChild(scrim);
     document.body.appendChild(drawer);
@@ -143,44 +146,12 @@
     drawer.querySelector('.tk-x').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
-    /* المواد */
-    var subs = drawer.querySelector('#tkSubs');
-    for (var i = 0; i < SUBJECTS.length; i++) {
-      var a = el('a', 'tk-sub', SUBJECTS[i][1]);
-      a.href = SUBJECTS[i][0];
-      subs.appendChild(a);
+    /* الصفحة الحالية */
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var links = drawer.querySelectorAll('.tk-nav a');
+    for (var li = 0; li < links.length; li++) {
+      if (links[li].getAttribute('data-p') === here) links[li].classList.add('on');
     }
-
-    /* إعدادات: الخط */
-    var fsBtns = drawer.querySelectorAll('.tk-fsbtns button');
-    function markFs() {
-      var cur = read(LS_FS, 'md');
-      for (var k = 0; k < fsBtns.length; k++) fsBtns[k].setAttribute('aria-pressed', fsBtns[k].getAttribute('data-fs') === cur ? 'true' : 'false');
-    }
-    for (var k = 0; k < fsBtns.length; k++) {
-      fsBtns[k].addEventListener('click', function () { applyFs(this.getAttribute('data-fs')); markFs(); });
-    }
-    markFs();
-
-    /* امسح تقدمي */
-    var clearBtn = drawer.querySelector('#tkClear');
-    var armed = false;
-    clearBtn.addEventListener('click', function () {
-      if (!armed) {
-        armed = true;
-        clearBtn.textContent = 'متأكد؟ اضغط تاني وكل حاجة هتتمسح';
-        clearBtn.classList.add('armed');
-        setTimeout(function () { armed = false; clearBtn.textContent = 'امسح تقدمي'; clearBtn.classList.remove('armed'); }, 5000);
-        return;
-      }
-      var all = read(LS_PROG, {});
-      delete all[BANK];
-      write(LS_PROG, all);
-      armed = false;
-      clearBtn.textContent = 'امسح تقدمي';
-      clearBtn.classList.remove('armed');
-      renderDrawer();
-    });
 
     function renderDrawer() {
       var t = totals();
@@ -201,15 +172,6 @@
       }
       box.innerHTML = html;
 
-      var last = read(LS_LAST, null);
-      var res = drawer.querySelector('#tkResume');
-      if (last && last.href) {
-        res.hidden = false;
-        res.href = last.href;
-        drawer.querySelector('#tkResumeLbl').textContent = last.label || '';
-      } else {
-        res.hidden = true;
-      }
     }
 
     /* ===== شريط أقسام الباب (صفحات الشرح) ===== */

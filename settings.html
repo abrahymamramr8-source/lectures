@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإعدادات — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>الإعدادات</h1>
+  <p class="sub">الشكل والخط والبيانات</p>
+</header>
+<main class="ap">
+<section class="ap-card">
+  <h2 class="ap-h">شكل التطبيق</h2>
+  <div class="ap-row">
+    <button class="ap-btn" id="stNight" type="button">الوضع الليلي</button>
+    <button class="ap-btn ghost" id="stDay" type="button">الوضع النهاري</button>
+  </div>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">حجم الخط</h2>
+  <div class="ap-row">
+    <button class="ap-btn ghost" data-fs="sm" type="button">صغير</button>
+    <button class="ap-btn ghost" data-fs="md" type="button">عادي</button>
+    <button class="ap-btn ghost" data-fs="lg" type="button">كبير</button>
+  </div>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">بنك الأسئلة</h2>
+  <div class="ap-row">
+    <button class="ap-btn" id="stWhyNow" type="button">اشرح الإجابة على طول</button>
+    <button class="ap-btn ghost" id="stWhyAfter" type="button">بعد ما أجاوب بس</button>
+  </div>
+  <p class="ap-empty" id="stWhyNote"></p>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">بياناتي</h2>
+  <div class="ap-row">
+    <button class="ap-btn ghost" id="stClearProg" type="button">امسح تقدمي</button>
+    <button class="ap-btn ghost" id="stClearFav" type="button">امسح المفضلة</button>
+    <button class="ap-btn ghost" id="stClearPlan" type="button">امسح الخطة</button>
+  </div>
+  <p class="ap-empty" id="stNote"></p>
+</section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  var TH='thakirli.theme.v1', WHY='thakirli.why.v1';
+  function theme(v){
+    if(v==='light'){ localStorage.setItem(TH,'light'); document.documentElement.classList.add('theme-light'); }
+    else { localStorage.setItem(TH,'dark'); document.documentElement.classList.remove('theme-light'); }
+  }
+  document.getElementById('stDay').addEventListener('click',function(){theme('light');});
+  document.getElementById('stNight').addEventListener('click',function(){theme('dark');});
+  document.querySelectorAll('[data-fs]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=this.getAttribute('data-fs');
+      A.write(K.fs,v);
+      var d=document.documentElement;
+      d.classList.remove('fs-sm','fs-md','fs-lg'); d.classList.add('fs-'+v);
+    });
+  });
+  function whyPaint(){
+    var v=localStorage.getItem(WHY)||'after';
+    document.getElementById('stWhyNote').textContent = v==='now' ? 'الشرح بيظهر مع السؤال على طول.' : 'الشرح بيظهر بعد ما تجاوب.';
+  }
+  document.getElementById('stWhyNow').addEventListener('click',function(){localStorage.setItem(WHY,'now');whyPaint();});
+  document.getElementById('stWhyAfter').addEventListener('click',function(){localStorage.setItem(WHY,'after');whyPaint();});
+  whyPaint();
+  function arm(btn, msg, fn){
+    var armed=false;
+    btn.addEventListener('click',function(){
+      if(!armed){ armed=true; btn.textContent=msg; setTimeout(function(){armed=false;btn.textContent=btn.getAttribute('data-l');},5000); return; }
+      fn(); armed=false; btn.textContent=btn.getAttribute('data-l');
+      document.getElementById('stNote').textContent='تم.';
+    });
+    btn.setAttribute('data-l', btn.textContent);
+  }
+  arm(document.getElementById('stClearProg'),'متأكد؟ اضغط تاني',function(){ A.write(K.prog,{}); });
+  arm(document.getElementById('stClearFav'),'متأكد؟ اضغط تاني',function(){ A.write(K.fav,[]); });
+  arm(document.getElementById('stClearPlan'),'متأكد؟ اضغط تاني',function(){ A.write(K.plan,[]); });
+})();
+</script>
+</main>
+</body>
+</html>

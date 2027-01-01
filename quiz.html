@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاختبارات — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>الاختبارات</h1>
+  <p class="sub">اختبار مؤقت من بنك الأسئلة</p>
+</header>
+<main class="ap">
+<section class="ap-card" id="qzSetup">
+  <h2 class="ap-h">اعمل اختبار</h2>
+  <div class="ap-row">
+    <select id="qzSub" class="ap-input">
+      <option value="insects">حشرات</option>
+      <option value="general">باقي المواد</option>
+    </select>
+    <select id="qzCh" class="ap-input"></select>
+  </div>
+  <div class="ap-row" style="margin-top:10px">
+    <select id="qzN" class="ap-input">
+      <option value="5">٥ أسئلة</option>
+      <option value="10" selected>١٠ أسئلة</option>
+      <option value="20">٢٠ سؤال</option>
+    </select>
+    <select id="qzSec" class="ap-input">
+      <option value="30">٣٠ ثانية للسؤال</option>
+      <option value="45" selected>٤٥ ثانية للسؤال</option>
+      <option value="0">من غير وقت</option>
+    </select>
+  </div>
+  <div class="ap-row" style="margin-top:10px"><button id="qzStart" class="ap-btn" type="button">ابدأ الاختبار</button></div>
+</section>
+<section class="ap-card" id="qzPlay" hidden>
+  <div class="qz-top"><span id="qzPos"></span><span id="qzTime"></span></div>
+  <p class="qz-q" id="qzQ"></p>
+  <div id="qzOpts"></div>
+</section>
+<section class="ap-card" id="qzDone" hidden>
+  <h2 class="ap-h">النتيجة</h2>
+  <div class="ap-stat" id="qzScore"></div>
+  <div class="ap-row" style="margin-top:12px"><button id="qzAgain" class="ap-btn" type="button">اختبار تاني</button></div>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">آخر الاختبارات</h2>
+  <div id="qzHist"></div>
+</section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  var data=null, qs=[], i=0, right=0, timer=null, left=0, secs=45, sub='insects', ch='';
+  var CH={1:'أهمية الحشرات',2:'الهيكل الخارجي',3:'تحاليق مناطق الجسم',4:'عادات التغذية',5:'الحركة',6:'التنفس',7:'الجهاز الدوري',8:'الجهاز الهضمي',9:'الإخراج',10:'الجهاز العصبي',11:'أعضاء الحس',12:'التكون والتبدل الشكلي',13:'الغدد غير الصماء',14:'الجهاز التناسلي'};
+  function load(subject, cb){
+    var src = subject==='insects' ? 'insects-questions.js' : 'questions.js';
+    var s=document.createElement('script');
+    s.src=src+'?v=8';
+    s.onload=function(){ cb(window.QUESTIONS||[]); };
+    s.onerror=function(){ cb([]); };
+    document.head.appendChild(s);
+  }
+  function fillChapters(list){
+    var sel=document.getElementById('qzCh'); sel.innerHTML='';
+    var chs={};
+    list.forEach(function(q){ if(q.ch) chs[q.ch]=1; });
+    var keys=Object.keys(chs).sort(function(a,b){return a-b;});
+    if(!keys.length){ var o=document.createElement('option'); o.value=''; o.textContent='كل الأسئلة'; sel.appendChild(o); return; }
+    keys.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent='الباب '+c+(CH[c]?' — '+CH[c]:''); sel.appendChild(o); });
+  }
+  function refresh(){
+    sub=document.getElementById('qzSub').value;
+    load(sub, function(list){ data=list; fillChapters(list); });
+  }
+  document.getElementById('qzSub').addEventListener('change', refresh);
+  refresh();
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function start(){
+    if(!data||!data.length){ alert('الأسئلة لسه بتتحمّل، جرّب تاني بعد لحظة.'); return; }
+    ch=document.getElementById('qzCh').value;
+    var pool=data.filter(function(q){ return !ch || String(q.ch)===String(ch); });
+    if(!pool.length) pool=data;
+    var n=Math.min(parseInt(document.getElementById('qzN').value,10)||10, pool.length);
+    qs=shuffle(pool.slice()).slice(0,n);
+    secs=parseInt(document.getElementById('qzSec').value,10)||0;
+    i=0; right=0;
+    document.getElementById('qzSetup').hidden=true;
+    document.getElementById('qzDone').hidden=true;
+    document.getElementById('qzPlay').hidden=false;
+    show();
+  }
+  function show(){
+    if(i>=qs.length){ finish(); return; }
+    var q=qs[i];
+    document.getElementById('qzPos').textContent='سؤال '+(i+1)+' من '+qs.length;
+    document.getElementById('qzQ').textContent=q.q;
+    var box=document.getElementById('qzOpts'); box.innerHTML='';
+    var opts=q.options.slice();
+    var correctText=q.options[q.correct];
+    var order=shuffle(opts.map(function(o,ix){return ix;}));
+    order.forEach(function(ix){
+      var b=document.createElement('button');
+      b.type='button'; b.className='qz-opt'; b.textContent=q.options[ix];
+      b.addEventListener('click',function(){
+        if(box.getAttribute('data-locked')) return;
+        box.setAttribute('data-locked','1');
+        stopTimer();
+        var ok = q.options[ix]===correctText;
+        if(ok){ right++; b.classList.add('right'); } else { b.classList.add('wrong');
+          box.querySelectorAll('.qz-opt').forEach(function(o){ if(o.textContent===correctText) o.classList.add('right'); });
+        }
+        if(q.why){ var p=document.createElement('p'); p.className='ap-empty'; p.textContent='ليه؟ '+q.why; box.appendChild(p); }
+        setTimeout(function(){ box.removeAttribute('data-locked'); i++; show(); }, q.why?1800:900);
+      });
+      box.appendChild(b);
+    });
+    startTimer();
+  }
+  function startTimer(){
+    stopTimer();
+    var el=document.getElementById('qzTime');
+    if(!secs){ el.textContent='من غير وقت'; return; }
+    left=secs;
+    el.textContent=left+' ث';
+    timer=setInterval(function(){
+      left--;
+      el.textContent=left+' ث';
+      if(left<=0){ stopTimer(); i++; show(); }
+    },1000);
+  }
+  function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+  function finish(){
+    stopTimer();
+    document.getElementById('qzPlay').hidden=true;
+    document.getElementById('qzDone').hidden=false;
+    var pct=qs.length?Math.round((right/qs.length)*100):0;
+    document.getElementById('qzScore').innerHTML=
+      '<div><b>'+right+'</b><span>صح</span></div>'+
+      '<div><b>'+(qs.length-right)+'</b><span>غلط</span></div>'+
+      '<div><b>'+pct+'%</b><span>النسبة</span></div>';
+    var hist=A.quizzes();
+    hist.unshift({t:Date.now(), sub:sub==='insects'?'حشرات':'باقي المواد', ch:ch?('الباب '+ch):'كل الأبواب', right:right, total:qs.length, pct:pct});
+    A.write(K.quiz, hist.slice(0,30));
+    drawHist();
+  }
+  function drawHist(){
+    var h=A.quizzes(), box=document.getElementById('qzHist');
+    if(!h.length){ box.innerHTML='<p class="ap-empty">لسه ما عملتش اختبار.</p>'; return; }
+    var out='<ul class="ap-list">';
+    h.slice(0,10).forEach(function(x){
+      var d=new Date(x.t);
+      out+='<li class="ap-item"><div class="t">'+x.sub+' · '+x.ch+'<small>'+d.toLocaleDateString('ar-EG')+' — '+x.right+' من '+x.total+' · '+x.pct+'%</small></div></li>';
+    });
+    box.innerHTML=out+'</ul>';
+  }
+  document.getElementById('qzStart').addEventListener('click',start);
+  document.getElementById('qzAgain').addEventListener('click',function(){
+    document.getElementById('qzDone').hidden=true;
+    document.getElementById('qzSetup').hidden=false;
+  });
+  drawHist();
+})();
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خطة المذاكرة — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>خطة المذاكرة</h1>
+  <p class="sub">اكتب اللي عايز تذاكره وعلّم عليه لما تخلص</p>
+</header>
+<main class="ap">
+<section class="ap-card">
+  <h2 class="ap-h">أضف مهمة</h2>
+  <div class="ap-row">
+    <select id="plSub" class="ap-input"></select>
+    <input id="plWhat" class="ap-input" placeholder="عايز تذاكر إيه؟" maxlength="120">
+  </div>
+  <div class="ap-row" style="margin-top:10px">
+    <input id="plWhen" class="ap-input" type="date">
+    <button id="plAdd" class="ap-btn" type="button">أضف للخطة</button>
+  </div>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">خطتي</h2>
+  <div id="plList"></div>
+</section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  var SUBJ=['حشرات','كيمياء عضوية','وراثة','مملكة نباتية','كيمياء تحليلية','اقتصاد زراعي','إنجليزي','تفكير ناقد','أي مادة'];
+  var sel=document.getElementById('plSub');
+  SUBJ.forEach(function(s){var o=document.createElement('option');o.textContent=s;sel.appendChild(o);});
+  document.getElementById('plWhen').value=A.today();
+  function list(){return A.read(K.plan,[]);}
+  function save(v){A.write(K.plan,v);draw();}
+  function draw(){
+    var items=list().slice().sort(function(a,b){return (a.done?1:0)-(b.done?1:0)||(a.when||'').localeCompare(b.when||'');});
+    var box=document.getElementById('plList');
+    if(!items.length){box.innerHTML='<p class="ap-empty">الخطة فاضية. أضف أول مهمة فوق وابدأ.</p>';return;}
+    var h='<ul class="ap-list">';
+    items.forEach(function(it){
+      h+='<li class="ap-item'+(it.done?' done':'')+'" data-id="'+it.id+'">'+
+         '<button class="ap-check'+(it.done?' on':'')+'" data-act="t" type="button">'+(it.done?'✓':'')+'</button>'+
+         '<div class="t">'+esc(it.what)+'<small>'+esc(it.subj)+(it.when?' · '+esc(it.when):'')+'</small></div>'+
+         '<button class="ap-x" data-act="d" type="button">✕</button></li>';
+    });
+    box.innerHTML=h+'</ul>';
+    box.querySelectorAll('[data-act]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var li=this.closest('.ap-item'), id=li.getAttribute('data-id'), act=this.getAttribute('data-act');
+        var arr=list();
+        for(var i=0;i<arr.length;i++){ if(arr[i].id===id){ if(act==='t')arr[i].done=!arr[i].done; else arr.splice(i,1); break; } }
+        save(arr);
+      });
+    });
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  document.getElementById('plAdd').addEventListener('click',function(){
+    var what=document.getElementById('plWhat').value.trim();
+    if(!what){document.getElementById('plWhat').focus();return;}
+    var arr=list();
+    arr.push({id:'p'+Date.now(), what:what, subj:sel.value, when:document.getElementById('plWhen').value, done:false, t:Date.now()});
+    document.getElementById('plWhat').value='';
+    save(arr);
+  });
+  draw();
+})();
+</script>
+</main>
+</body>
+</html>

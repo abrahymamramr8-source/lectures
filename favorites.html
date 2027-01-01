@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المفضلة — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>المفضلة</h1>
+  <p class="sub">الصفحات اللي حفظتها</p>
+</header>
+<main class="ap">
+<section class="ap-card"><h2 class="ap-h">محفوظاتك</h2><div id="fvList"></div></section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  function draw(){
+    var list=A.favList(), box=document.getElementById('fvList');
+    if(!list.length){ box.innerHTML='<p class="ap-empty">مفيش حاجة في المفضلة. افتح أي صفحة شرح أو أهم نقطة واضغط «☆ احفظ» تحت.</p>'; return; }
+    var h='<ul class="ap-list">';
+    list.forEach(function(f){
+      h+='<li class="ap-item" data-href="'+f.href+'"><div class="t"><a class="ap-link" href="'+f.href+'">'+f.label+'</a></div><button class="ap-x" type="button">✕</button></li>';
+    });
+    box.innerHTML=h+'</ul>';
+    box.querySelectorAll('.ap-x').forEach(function(b){
+      b.addEventListener('click',function(){
+        var href=this.closest('.ap-item').getAttribute('data-href');
+        A.write(K.fav, A.favList().filter(function(f){return f.href!==href;}));
+        draw();
+      });
+    });
+  }
+  draw();
+})();
+</script>
+</main>
+</body>
+</html>

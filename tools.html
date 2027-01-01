@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات المذاكرة — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>أدوات المذاكرة</h1>
+  <p class="sub">مؤقت بومودورو وساعة مذاكرة</p>
+</header>
+<main class="ap">
+<section class="ap-card pomo">
+  <div class="mode" id="poMode">شغل — ٢٥ دقيقة</div>
+  <div class="big" id="poTime">25:00</div>
+  <div class="ap-row" style="justify-content:center;margin-top:12px">
+    <button class="ap-btn" id="poStart" type="button">ابدأ</button>
+    <button class="ap-btn ghost" id="poReset" type="button">تصفير</button>
+  </div>
+  <div class="ap-row" style="justify-content:center;margin-top:10px">
+    <button class="ap-btn ghost" id="po25" type="button">٢٥ / ٥</button>
+    <button class="ap-btn ghost" id="po50" type="button">٥٠ / ١٠</button>
+  </div>
+  <p class="ap-empty" id="poCount">خلصت ٠ جلسة النهاردة.</p>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">ساعة مذاكرة</h2>
+  <div class="ap-row"><button class="ap-btn" id="swBtn" type="button">ابدأ الساعة</button><b id="swTime" dir="ltr">00:00:00</b></div>
+</section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  var LS='thakirli.pomo.v1';
+  var work=25*60, brk=5*60, left=work, mode='work', timer=null, sessions=A.read(LS,{d:A.today(),n:0});
+  if(sessions.d!==A.today()) sessions={d:A.today(),n:0};
+  var tEl=document.getElementById('poTime'), mEl=document.getElementById('poMode'), cEl=document.getElementById('poCount');
+  function paint(){
+    var m=Math.floor(left/60), s=left%60;
+    tEl.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+    mEl.textContent=(mode==='work'?'شغل — ':'راحة — ')+(mode==='work'?work/60:brk/60)+' دقيقة';
+    cEl.textContent='خلصت '+sessions.n+' جلسة النهاردة.';
+  }
+  function beep(){
+    try{
+      var C=window.AudioContext||window.webkitAudioContext; var ac=new C();
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.connect(g); g.connect(ac.destination); o.frequency.value=880; o.type='sine';
+      g.gain.setValueAtTime(.18,ac.currentTime);
+      o.start(); o.stop(ac.currentTime+.5);
+    }catch(e){}
+  }
+  function tick(){
+    left--;
+    if(left<=0){
+      clearInterval(timer); timer=null; beep();
+      if(mode==='work'){ sessions.n++; A.write(LS,sessions); mode='break'; left=brk; }
+      else { mode='work'; left=work; }
+      paint();
+      document.getElementById('poStart').textContent='ابدأ';
+      return;
+    }
+    paint();
+  }
+  document.getElementById('poStart').addEventListener('click',function(){
+    if(timer){ clearInterval(timer); timer=null; this.textContent='كمّل'; return; }
+    this.textContent='وقّف';
+    timer=setInterval(tick,1000);
+  });
+  document.getElementById('poReset').addEventListener('click',function(){
+    if(timer){clearInterval(timer);timer=null;}
+    mode='work'; left=work; paint(); document.getElementById('poStart').textContent='ابدأ';
+  });
+  document.getElementById('po25').addEventListener('click',function(){ work=25*60;brk=5*60;mode='work';left=work;paint(); });
+  document.getElementById('po50').addEventListener('click',function(){ work=50*60;brk=10*60;mode='work';left=work;paint(); });
+  paint();
+  var swT=0, swTimer=null;
+  function fmt(n){ return (n<10?'0':'')+n; }
+  document.getElementById('swBtn').addEventListener('click',function(){
+    if(swTimer){ clearInterval(swTimer); swTimer=null; this.textContent='كمّل الساعة'; return; }
+    this.textContent='وقّف الساعة';
+    swTimer=setInterval(function(){
+      swT++;
+      document.getElementById('swTime').textContent=fmt(Math.floor(swT/3600))+':'+fmt(Math.floor(swT/60)%60)+':'+fmt(swT%60);
+    },1000);
+  });
+})();
+</script>
+</main>
+</body>
+</html>

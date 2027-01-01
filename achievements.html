@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنجازاتي — ذاكرلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="app.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body class="hub app">
+<header>
+  <h1>إنجازاتي</h1>
+  <p class="sub">اللي عملته فعلاً على الموقع</p>
+</header>
+<main class="ap">
+<section class="ap-card"><h2 class="ap-h">أرقامك</h2><div class="ap-stat" id="acStats"></div></section>
+<section class="ap-card"><h2 class="ap-h">الأوسمة</h2><div id="acBadges"></div></section>
+<section class="ap-card"><h2 class="ap-h">اختباراتك</h2><div id="acQuiz"></div></section>
+<script>
+(function(){
+  var A=window.ThakirliApp, K=A.K;
+  var p=A.progress(), q=A.quizzes(), days=A.read(K.days,[]), favs=A.favList(), plan=A.read(K.plan,[]);
+  var donePlan=plan.filter(function(x){return x.done;}).length;
+  document.getElementById('acStats').innerHTML=
+    '<div><b>'+p.answered+'</b><span>سؤال جاوبته</span></div>'+
+    '<div><b>'+p.right+'</b><span>إجابة صح</span></div>'+
+    '<div><b>'+p.pct+'%</b><span>نسبة الدقة</span></div>'+
+    '<div><b>'+p.chapters+'</b><span>باب بدأته</span></div>'+
+    '<div><b>'+A.streak()+'</b><span>يوم متتابع</span></div>'+
+    '<div><b>'+days.length+'</b><span>يوم مذاكرة</span></div>'+
+    '<div><b>'+q.length+'</b><span>اختبار خلصته</span></div>'+
+    '<div><b>'+donePlan+'</b><span>مهمة خلصتها</span></div>';
+  var badges=[];
+  if(p.answered>=1) badges.push(['أول سؤال','جاوبت أول سؤال في الموقع']);
+  if(p.answered>=50) badges.push(['٥٠ سؤال','جاوبت ٥٠ سؤال']);
+  if(p.answered>=200) badges.push(['٢٠٠ سؤال','جاوبت ٢٠٠ سؤال']);
+  if(p.pct>=80&&p.answered>=20) badges.push(['دقة عالية','٨٠٪ صح على الأقل']);
+  if(p.chapters>=5) badges.push(['٥ أبواب','بدأت ٥ أبواب']);
+  if(A.streak()>=3) badges.push(['٣ أيام ورا بعض','ذاكرت ٣ أيام متتابعة']);
+  if(q.length>=1) badges.push(['أول اختبار','خلصت أول اختبار مؤقت']);
+  if(q.some(function(x){return x.pct>=90;})) badges.push(['٩٠٪ في اختبار','جبت ٩٠٪ أو أكتر في اختبار']);
+  if(favs.length>=1) badges.push(['عندك مفضلة','حفظت أول صفحة']);
+  if(!badges.length){ document.getElementById('acBadges').innerHTML='<p class="ap-empty">لسه مفيش أوسمة. جاوب شوية أسئلة أو خلّص اختبار وهتلاقيها هنا.</p>'; }
+  else {
+    var h='<ul class="ap-list">';
+    badges.forEach(function(b){ h+='<li class="ap-item"><div class="t"><b>'+b[0]+'</b><small>'+b[1]+'</small></div></li>'; });
+    document.getElementById('acBadges').innerHTML=h+'</ul>';
+  }
+  if(!q.length){ document.getElementById('acQuiz').innerHTML='<p class="ap-empty">لسه ما عملتش اختبار. <a class="ap-link" href="quiz.html">اعمل واحد دلوقتي</a>.</p>'; }
+  else {
+    var h2='<ul class="ap-list">';
+    q.slice(0,8).forEach(function(x){ h2+='<li class="ap-item"><div class="t">'+x.sub+' · '+x.ch+'<small>'+x.right+' من '+x.total+' · '+x.pct+'%</small></div></li>'; });
+    document.getElementById('acQuiz').innerHTML=h2+'</ul>';
+  }
+})();
+</script>
+</main>
+</body>
+</html>
