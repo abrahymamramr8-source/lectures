@@ -1,0 +1,42 @@
+{
+  "id": "/lectures/",
+  "name": "ذاكرلي",
+  "short_name": "ذاكرلي",
+  "description": "شرح المواد وأهم النقط وبنك الأسئلة — إعداد هيما",
+  "start_url": "/lectures/",
+  "scope": "/lectures/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#12457a",
+  "background_color": "#080f18",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
