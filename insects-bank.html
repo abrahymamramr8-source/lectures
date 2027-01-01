@@ -24,6 +24,14 @@
 </header>
 
 <div class="wrap">
+  <section class="sheet">
+    <h2>اختار الباب اللي تحلّه <span class="pg">ص ١٣–٢٩</span></h2>
+    <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه.</p>
+    <div class="btnrow">
+      <a class="btn" href="insects-bank.html?ch=1">الباب الأول — أهمية الحشرات (٧٠ سؤال)</a>
+      <a class="btn ghost" href="insects-bank.html?ch=2">الباب الثاني — الهيكل الخارجي (٧٨ سؤال)</a>
+    </div>
+  </section>
   <div class="sheet" id="app">جاري التحميل…</div>
 </div>
 
@@ -44,7 +52,7 @@
       if (!(c >= 1 && c <= it.options.length)) continue;
       var opts = [];
       for (var j = 0; j < it.options.length; j++) opts.push(String(it.options[j]));
-      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '', lvl: (it.lvl === 'easy' || it.lvl === 'med' || it.lvl === 'hard') ? it.lvl : 'med' });
+      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '', lvl: it.lvl || 'med', ch: Number(it.ch) || 1 });
     }
     return out;
   }
@@ -62,7 +70,9 @@
     return;
   }
 
-  bank = clean(raw);
+  var mch = (location.search || '').match(/[?&]ch=(\d)/);
+  var chSel = mch ? Number(mch[1]) : 1;
+  bank = clean(raw).filter(function (it) { return it.ch === chSel; });
 
   if (!bank.length) {
     app.innerHTML = '<div class="error">الأسئلة مش مكتوبة صح. راجع ملف <b>questions.js</b>: كل سؤال لازم يكون فيه q و options و correct.</div>';
@@ -92,7 +102,6 @@
     }
     html += '<div class="qmeta">' +
       '<span class="chip">' + (item.options.length === 2 ? 'صح وغلط' : 'اختيار من متعدد') + '</span>' +
-      '<span class="chip lvl-' + item.lvl + '">' + (item.lvl === 'easy' ? 'سهل' : item.lvl === 'hard' ? 'صعب' : 'متوسط') + '</span>' +
       '</div>';
     html += '<p class="qtext">' + esc(item.q) + '</p>';
     html += '<div class="opts">';
