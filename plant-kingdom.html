@@ -34,12 +34,6 @@
 </header>
 
 <main>
-  <div class="seg" role="tablist" aria-label="محاضرات أو سكاشن">
-    <button type="button" role="tab" id="tab-lec" aria-selected="true" aria-controls="pane-lec">محاضرات</button>
-    <button type="button" role="tab" id="tab-sec" aria-selected="false" aria-controls="pane-sec">سكاشن</button>
-  </div>
-
-  <div class="pane on" id="pane-lec" role="tabpanel" aria-labelledby="tab-lec">
   <div class="cards">
 
     <!-- ===== الشرح ===== -->
@@ -56,6 +50,13 @@
       <p class="desc">مراجعة مركزة قبل الامتحان</p>
     </a>
 
+    <!-- ===== السكاشن ===== -->
+    <a class="card" href="plant-kingdom-sections.html" style="--a:#7a5cc4;--b:#3d2a75">
+      <span class="ico" aria-hidden="true">🧪</span>
+      <h2 class="name">سكاشن</h2>
+      <p class="desc">سكاشن المادة — هتتضاف هنا</p>
+    </a>
+
     <!-- ===== بنك الأسئلة ===== -->
     <a class="card" href="bank.html" style="--a:#c2504c;--b:#7a2220">
       <span class="ico" aria-hidden="true">📝</span>
@@ -64,43 +65,10 @@
     </a>
 
   </div>
-  </div>
-
-  <div class="pane" id="pane-sec" role="tabpanel" aria-labelledby="tab-sec">
-    <p class="seg-note">ملفات السكاشن لسه موصلتش — أول ما تنزل هتلاقيها هنا بنفس الشكل.</p>
-    <div class="cards">
-      <a class="card soon" aria-disabled="true">
-        <span class="ico" aria-hidden="true">📖</span>
-        <h2 class="name">شرح السكاشن</h2>
-        <p class="desc">شرح سكاشن المادة — باب بباب</p>
-      </a>
-      <a class="card soon" aria-disabled="true">
-        <span class="ico" aria-hidden="true">⭐</span>
-        <h2 class="name">أهم نقط السكاشن</h2>
-        <p class="desc">مراجعة مركزة لسكاشن المادة</p>
-      </a>
-      <a class="card soon" aria-disabled="true">
-        <span class="ico" aria-hidden="true">📝</span>
-        <h2 class="name">أسئلة السكاشن</h2>
-        <p class="desc">اختبر نفسك في السكاشن</p>
-      </a>
-    </div>
-  </div>
 </main>
 
 <a class="back" href="index.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-
-<script>
-(function () {
-  var tabs = [].slice.call(document.querySelectorAll('.seg button'));
-  function show(id) {
-    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('aria-controls') === id ? 'true' : 'false'); });
-    [].slice.call(document.querySelectorAll('.pane')).forEach(function (p) { p.classList.toggle('on', p.id === id); });
-  }
-  tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('aria-controls')); }); });
-})();
-</script>
 </body>
 </html>
