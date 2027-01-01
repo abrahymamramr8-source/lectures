@@ -19,18 +19,15 @@
 <body class="light">
 
 <header>
-  <h1>بنك الأسئلة — البابان الأول والثاني</h1>
+  <h1>بنك الأسئلة — أساسيات علم الحشرات</h1>
   <p class="sub">اختبر نفسك واعرف درجتك</p>
 </header>
 
 <div class="wrap">
-  <section class="sheet">
-    <h2>اختار الباب اللي تحلّه <span class="pg">ص ١٣–٢٩</span></h2>
-    <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه.</p>
-    <div class="btnrow">
-      <a class="btn" href="insects-bank.html?ch=1">الباب الأول — أهمية الحشرات (٩٧ سؤال)</a>
-      <a class="btn ghost" href="insects-bank.html?ch=2">الباب الثاني — الهيكل الخارجي (١١٠ سؤال)</a>
-    </div>
+  <section class="sheet" id="pick">
+    <h2>اختار الباب اللي تحلّه <span class="pg">ص ١٣–٢٢٦</span></h2>
+    <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه. الأسئلة اختيار من متعدد وصح وغلط مخلوطين.</p>
+    <div class="btnrow" id="chlist"><span style="opacity:.7">جاري التحميل…</span></div>
   </section>
   <div class="sheet" id="app">جاري التحميل…</div>
 </div>
@@ -70,7 +67,28 @@
     return;
   }
 
-  var mch = (location.search || '').match(/[?&]ch=(\d)/);
+  var TITLES = {
+    1: 'أهمية الحشرات', 2: 'الهيكل الخارجي', 3: '', 4: '', 5: '', 6: '', 7: '',
+    8: '', 9: '', 10: '', 11: '', 12: '', 13: '', 14: ''
+  };
+  var NAMES = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع',
+    'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر'];
+
+  function buildPicker() {
+    var all = clean(raw), counts = {};
+    for (var i = 0; i < all.length; i++) counts[all[i].ch] = (counts[all[i].ch] || 0) + 1;
+    var html = '';
+    var keys = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
+    for (var k = 0; k < keys.length; k++) {
+      var n = keys[k];
+      html += '<a class="btn' + (k ? ' ghost' : '') + '" href="insects-bank.html?ch=' + n + '">' +
+        'الباب ' + NAMES[n] + (TITLES[n] ? ' — ' + TITLES[n] : '') + ' (' + counts[n] + ' سؤال)</a>';
+    }
+    var box = document.getElementById('chlist');
+    if (box) box.innerHTML = html || '<span>مفيش أسئلة لسه.</span>';
+  }
+
+  var mch = (location.search || '').match(/[?&]ch=(\d+)/);
   var chSel = mch ? Number(mch[1]) : 1;
   bank = clean(raw).filter(function (it) { return it.ch === chSel; });
 
@@ -79,7 +97,12 @@
     return;
   }
 
-  var broken = raw.length - bank.length;
+  var broken = raw.length - clean(raw).length;
+
+  buildPicker();
+  if (!mch) { app.style.display = 'none'; return; }
+  var pickBox = document.getElementById('pick');
+  if (pickBox) pickBox.style.display = 'none';
 
   // خلط أسئلة صح وغلط وسط الاختيار من متعدد بنسبة متساوية التوزيع
   (function interleave() {
@@ -132,13 +155,20 @@
     }
   }
 
+  function isTF(item) {
+    return item.options.length === 2 && item.options[0] === 'صح';
+  }
+
   function feedback(item, chosen) {
+    var why = item.why ? '<div class="why">' + esc(item.why) + '</div>' : '';
     if (chosen === item.correct) {
-      return '<div class="verdict ok">إجابة صح ✔' +
-        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+      return '<div class="verdict ok">إجابة صح ✔' + why + '</div>';
     }
-    return '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) +
-      (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+    if (isTF(item)) {
+      return '<div class="verdict no">غلط — الإجابة الصح: ' +
+        (item.correct === 1 ? 'صح' : 'غلط') + why + '</div>';
+    }
+    return '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) + why + '</div>';
   }
 
   function render() {
