@@ -236,8 +236,11 @@
 
     function chapterLabel(sec) {
       var h = sec.querySelector('h2, h3');
-      var t = h ? h.textContent.replace(/\s+/g, ' ').trim() : sec.id;
-      return t.replace(/\(ص[^)]*\)/g, '').replace(/ص\s*\d+[–-]\d+/g, '').trim();
+      if (!h) return sec.id;
+      var c = h.cloneNode(true);
+      var pg = c.querySelector('.pg');
+      if (pg && pg.parentNode) pg.parentNode.removeChild(pg);
+      return c.textContent.replace(/\s+/g, ' ').trim();
     }
 
     function buildRail(chId) {
@@ -274,19 +277,21 @@
       if (parent) setActive(parent);
     }
 
-    if ('IntersectionObserver' in window) {
-      var spy = new IntersectionObserver(function (entries) {
-        var best = null;
-        entries.forEach(function (en) {
-          if (en.isIntersecting && (!best || en.intersectionRatio > best.intersectionRatio)) best = en;
-        });
-        if (best) {
-          var sec = best.target.closest('section[id^="ch"]');
-          if (sec) setActive(sec);
-        }
-      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.5] });
-      chs.forEach(function (s) { spy.observe(s); });
+    var ticking = false;
+    function spy() {
+      ticking = false;
+      var line = window.scrollY + Math.max(120, window.innerHeight * 0.25);
+      var cur = chs[0];
+      for (var i = 0; i < chs.length; i++) {
+        var top = chs[i].getBoundingClientRect().top + window.scrollY;
+        if (top <= line) cur = chs[i];
+      }
+      setActive(cur);
     }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(spy); }
+    }, { passive: true });
+    spy();
 
     function openRail() { rail.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('tk-lock'); }
     function closeRail() { rail.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('tk-lock'); }

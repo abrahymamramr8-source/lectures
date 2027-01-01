@@ -549,6 +549,8 @@ body.tk-lock{overflow:hidden}
 }
 .tk-sub:active{background:#ffffff1a}
 
+.tk-resume[hidden]{display:none}
+
 /* حجم الخط */
 html.fs-lg .wrap,html.fs-lg main{zoom:1.12}
 html.fs-sm .wrap,html.fs-sm main{zoom:.93}
