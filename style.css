@@ -601,13 +601,12 @@ html.fs-sm .wrap,html.fs-sm main{zoom:.93}
     max-height:calc(100vh - 40px);
   }
 }
-
-/* ===== خلفية علمية خفيفة ===== */
-body:after{
+/* ===== خلفية علمية خفيفة (الصفحة الرئيسية وصفحات المواد فقط) ===== */
+body.hub:after{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="380" height="380" viewBox="0 0 380 380"><g fill="none" stroke="#9fc8ee" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30.0 0.0 L33.5 3.0 L36.8 6.0 L39.7 9.0 L42.1 12.0 L43.9 15.0 L44.8 18.0 L45.0 21.0 L44.3 24.0 L42.8 27.0 L40.6 30.0 L37.8 33.0 L34.6 36.0 L31.2 39.0 L27.7 42.0 L24.3 45.0 L21.2 48.0 L18.6 51.0 L16.6 54.0 L15.4 57.0 L15.0 60.0 L15.4 63.0 L16.6 66.0 L18.6 69.0 L21.2 72.0 L24.3 75.0 L27.7 78.0 L31.2 81.0 L34.6 84.0 L37.8 87.0 L40.6 90.0 L42.8 93.0 L44.3 96.0 L45.0 99.0 L44.8 102.0 L43.9 105.0 L42.1 108.0 L39.7 111.0 L36.8 114.0 L33.5 117.0 L30.0 120.0 M30.0 0.0 L26.5 3.0 L23.2 6.0 L20.3 9.0 L17.9 12.0 L16.1 15.0 L15.2 18.0 L15.0 21.0 L15.7 24.0 L17.2 27.0 L19.4 30.0 L22.2 33.0 L25.4 36.0 L28.8 39.0 L32.3 42.0 L35.7 45.0 L38.8 48.0 L41.4 51.0 L43.4 54.0 L44.6 57.0 L45.0 60.0 L44.6 63.0 L43.4 66.0 L41.4 69.0 L38.8 72.0 L35.7 75.0 L32.3 78.0 L28.8 81.0 L25.4 84.0 L22.2 87.0 L19.4 90.0 L17.2 93.0 L15.7 96.0 L15.0 99.0 L15.2 102.0 L16.1 105.0 L17.9 108.0 L20.3 111.0 L23.2 114.0 L26.5 117.0 L30.0 120.0 M43.6 14.4 L16.4 14.4 M23.6 45.6 L36.4 45.6 M23.6 74.4 L36.4 74.4 M43.6 105.6 L16.4 105.6"/><path d="M0 34 C10 2 46 2 56 34 C46 66 10 66 0 34 Z M0 34 L56 34"/><path d="M47.3 20.0 L47.3 40.0 L30.0 50.0 L12.7 40.0 L12.7 20.0 L30.0 10.0 Z M47.3 20.0 L57.7 14.0 M30.0 50.0 L30.0 62.0 M12.7 20.0 L2.3 14.0"/><path d="M0 4 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><path d="M0 4 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><path d="M0 4 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><path d="M14 0 v16 L2 52 a6 6 0 0 0 5 9 h26 a6 6 0 0 0 5-9 L26 16 V0 Z M10 0 h20 M6 44 h30"/><path d="M6 66 h44 M14 66 v-8 h30 v8 M34 58 V34 M34 34 c0-12 10-18 10-28 M24 34 h20 M18 44 h14 M22 44 v10"/><path d="M22 14 a8 7 0 1 0 0.1 0 M22 21 v26 M22 47 a9 11 0 1 0 0.1 0 M18 24 L4 12 M18 30 L2 30 M18 36 L4 46 M26 24 L40 12 M26 30 L42 30 M26 36 L40 46 M20 15 L14 4 M24 15 L30 4"/></g></svg>");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D");
   background-size:380px 380px;background-repeat:repeat;
   opacity:.075;
 }
-@media(max-width:560px){body:after{opacity:.055;background-size:300px 300px}}
-@media print{body:after{display:none!important}}
+@media(max-width:560px){body.hub:after{opacity:.055;background-size:300px 300px}}
+@media print{body.hub:after{display:none!important}}
