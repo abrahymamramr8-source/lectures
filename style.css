@@ -1,0 +1,204 @@
+/* ============================================================
+   ملف التنسيق المشترك لكل صفحات الموقع
+   عدّل الألوان من هنا مرة واحدة، وهتتغير في كل الصفحات.
+   ============================================================ */
+
+*{box-sizing:border-box}
+
+/* ألوان الموقع الأساسية */
+:root{
+  --ink:#f4f6fb;          /* لون الكلام في الصفحات الغامقة */
+  --paper:#ffffff;        /* لون الكروت في صفحات القراية */
+  --paper-bg:#f4f2ec;     /* خلفية صفحات القراية */
+  --text:#1d2430;         /* لون الكلام في صفحات القراية */
+  --muted:#667085;        /* الكلام الرمادي الصغير */
+  --line:#e3ddcf;         /* لون الخطوط الفاصلة */
+  --gold:#ffd166;
+  --navy:#111a3a;
+}
+
+html{background:#0a0f24;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  font-family:Cairo,"Segoe UI",Tahoma,sans-serif;
+  color:var(--ink);
+  position:relative;isolation:isolate;
+}
+
+/* خلفية الصفحة الرئيسية وصفحات المواد */
+body.dark:before{
+  content:"";position:fixed;inset:-25%;z-index:-2;
+  background:
+    radial-gradient(38% 30% at 75% 22%,#7c4dff55,transparent 70%),
+    radial-gradient(36% 30% at 22% 48%,#00b8a944,transparent 70%),
+    radial-gradient(40% 30% at 68% 82%,#ff8a3d33,transparent 70%),
+    linear-gradient(170deg,#141a3d,#0a0f24 55%,#071a22);
+}
+body.dark{background:#0a0f24}
+
+/* ---------- الهيدر ---------- */
+header{text-align:center;padding:38px 18px 6px}
+h1{
+  margin:0;
+  font-size:clamp(30px,9vw,52px);
+  line-height:1.5;
+  font-weight:900;
+  background:linear-gradient(100deg,#ffe8a8,#ffb86b 40%,#ff8fb1 65%,#8ff0dc);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.sub{
+  display:inline-block;margin:8px 0 0;padding:3px 18px;border-radius:999px;
+  font-size:14px;color:#dbe3ff;background:#ffffff14;border:1px solid #ffffff26;
+}
+
+main{max-width:880px;margin:0 auto;padding:20px 14px 90px}
+
+/* ---------- كروت المواد ---------- */
+.cards{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+
+a.card{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:6px;min-height:170px;padding:18px 12px 46px;border-radius:24px;
+  text-decoration:none;color:#fff;overflow:hidden;
+  background:linear-gradient(165deg,var(--a,#3f7bd6),var(--b,#1c3f78));
+  border:1.5px solid #ffffff40;
+  box-shadow:0 10px 24px #0007;
+  transition:transform .18s,box-shadow .18s;
+}
+a.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #0008}
+a.card:active{transform:scale(.97)}
+a.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.card:after{
+  content:"افتح ‹";position:absolute;bottom:11px;left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:12px;font-weight:900;padding:2px 18px;border-radius:999px;
+  background:#fff;color:var(--navy);
+}
+.ico{
+  display:grid;place-items:center;width:60px;height:60px;border-radius:18px;font-size:30px;
+  background:#ffffff22;box-shadow:inset 0 1px 0 #ffffff55;
+}
+.name{margin:4px 0 0;font-size:17px;font-weight:900;line-height:1.5}
+.desc{margin:0;font-size:12px;line-height:1.7;color:#e3e9ffcc}
+
+/* الكارت العريض اللي بياخد الصف كله */
+a.card.wide{
+  grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;text-align:right;column-gap:13px;min-height:0;padding:16px;
+}
+a.card.wide .ico{grid-row:span 2}
+a.card.wide .name{margin:0;align-self:end}
+a.card.wide .desc{align-self:start}
+a.card.wide:after{position:static;transform:none;grid-column:3;grid-row:1/span 2}
+
+/* ---------- الفوتر ---------- */
+footer{
+  position:fixed;right:12px;bottom:10px;z-index:5;
+  padding:3px 18px;border-radius:999px;font-size:13px;font-weight:900;
+  color:#ffe8a8;background:#121938f2;border:1.5px solid var(--gold);
+}
+
+/* ---------- زر الرجوع للصفحة اللي قبل ---------- */
+.back{
+  position:fixed;left:12px;bottom:10px;z-index:5;
+  display:inline-block;padding:6px 16px;border-radius:999px;
+  font-size:13px;font-weight:900;text-decoration:none;
+  color:var(--navy);background:var(--gold);border:1.5px solid var(--navy);
+}
+
+/* ============================================================
+   صفحات القراية: صفحة الشرح وبنك الأسئلة (خلفية فاتحة)
+   ============================================================ */
+body.light{background:var(--paper-bg);color:var(--text);font-size:17px;line-height:1.95}
+body.light h1{
+  background:none;color:var(--text);font-size:clamp(26px,7vw,38px);
+  line-height:1.4;padding:0;
+}
+body.light header{padding:26px 16px 4px;text-align:right}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+body.light .sub{color:#5a5344;background:#00000008;border-color:#0000001f}
+
+.sheet{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;
+  padding:20px 18px;margin:16px 0;box-shadow:0 4px 14px #0000000d;
+}
+.sheet h2{
+  margin:0 0 10px;font-size:21px;line-height:1.6;
+  padding-inline-start:12px;border-inline-start:5px solid var(--acc,#2f8f5b);
+}
+.sheet h3{margin:16px 0 6px;font-size:18px}
+.sheet p{margin:0 0 10px}
+.sheet ul,.sheet ol{margin:0 0 10px;padding-inline-start:22px}
+.sheet li{margin-bottom:6px}
+.sheet strong{color:#8a3f0f}
+
+/* مربع تنبيه / أهم نقطة */
+.note{
+  background:#fff8e6;border:1px solid #f0d69a;border-inline-start:5px solid var(--gold);
+  border-radius:12px;padding:12px 14px;margin:12px 0;
+}
+.note b{color:#8a5a00}
+
+/* مكان الصورة */
+.imgbox{
+  border:2px dashed #c9c2b2;border-radius:14px;padding:26px 14px;text-align:center;
+  color:var(--muted);font-size:14px;margin:14px 0;background:#faf8f3;
+}
+.imgbox img{max-width:100%;border-radius:10px;display:block;margin:0 auto}
+
+/* جدول بسيط */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:#f1ede2;font-weight:900}
+
+/* ---------- بنك الأسئلة ---------- */
+.bank-top{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:9px;border-radius:999px;background:#e4dfd2;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:#2f8f5b;border-radius:999px;transition:width .25s}
+
+.qtext{font-size:20px;font-weight:900;line-height:1.7;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  font:inherit;font-weight:700;text-align:right;cursor:pointer;
+  padding:14px 16px;border-radius:14px;border:2px solid var(--line);
+  background:#fff;color:var(--text);transition:background .15s,border-color .15s;
+}
+.opt:hover:not(:disabled){border-color:#2f8f5b;background:#f2fbf5}
+.opt:disabled{cursor:default}
+.opt .num{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  margin-inline-end:10px;font-size:14px;background:#eee9dc;color:#5a5344;
+}
+.opt.right{border-color:#2f8f5b;background:#e7f7ee}
+.opt.right .num{background:#2f8f5b;color:#fff}
+.opt.wrong{border-color:#c2504c;background:#fdecec}
+.opt.wrong .num{background:#c2504c;color:#fff}
+
+.verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-weight:700}
+.verdict.ok{background:#e7f7ee;border:1px solid #b7e3c9;color:#14532d}
+.verdict.no{background:#fdecec;border:1px solid #f3c4c2;color:#7a2220}
+.why{font-weight:400;margin-top:6px;color:#333}
+
+.btn{
+  display:inline-block;font:inherit;font-weight:900;cursor:pointer;
+  padding:12px 26px;border-radius:14px;border:0;background:#2f8f5b;color:#fff;
+  margin-top:16px;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--text);border:2px solid var(--line)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.score{font-size:44px;font-weight:900;line-height:1.2;margin:6px 0}
+.score small{font-size:18px;font-weight:700;color:var(--muted)}
+.review{margin-top:8px}
+.review .item{border-top:1px solid var(--line);padding:12px 0}
+.review .item:first-child{border-top:0}
+.review .q{font-weight:900;margin:0 0 6px}
+.review .a{margin:0;color:#14532d;font-weight:700}
+.review .you{margin:2px 0 0;color:#7a2220;font-weight:700}
+.review .why{font-weight:400;color:#333;margin-top:4px}
+
+.error{background:#fdecec;border:1px solid #f3c4c2;color:#7a2220;padding:14px;border-radius:12px;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
