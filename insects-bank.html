@@ -41,7 +41,7 @@
 <script>
 (function () {
   var app = document.getElementById('app');
-  var bank = [], idx = 0, right = 0, wrongs = [], answered = false;
+  var bank = [], idx = 0, picks = [];
 
   function clean(arr) {
     var out = [];
@@ -79,30 +79,68 @@
     return;
   }
 
-  var skipped = raw.length - bank.length;
+  var broken = raw.length - bank.length;
+
+  function answeredCount() {
+    var n = 0;
+    for (var i = 0; i < picks.length; i++) if (picks[i]) n++;
+    return n;
+  }
+
+  function rightCount() {
+    var n = 0;
+    for (var i = 0; i < picks.length; i++) if (picks[i] === bank[i].correct) n++;
+    return n;
+  }
+
+  function firstUnanswered() {
+    for (var i = 0; i < picks.length; i++) if (!picks[i]) return i;
+    return -1;
+  }
 
   function start() {
-    idx = 0; right = 0; wrongs = [];
+    idx = 0;
+    picks = [];
+    for (var i = 0; i < bank.length; i++) picks.push(null);
     render();
   }
 
+  function markOptions(item, chosen) {
+    var opts = app.querySelectorAll('.opt');
+    for (var k = 0; k < opts.length; k++) {
+      opts[k].disabled = true;
+      var n = Number(opts[k].getAttribute('data-i')) + 1;
+      if (n === item.correct) opts[k].classList.add('right');
+      if (n === chosen && chosen !== item.correct) opts[k].classList.add('wrong');
+    }
+  }
+
+  function feedback(item, chosen) {
+    if (chosen === item.correct) {
+      return '<div class="verdict ok">إجابة صح ✔' +
+        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+    }
+    return '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) +
+      (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+  }
+
   function render() {
-    answered = false;
     var item = bank[idx];
+    var chosen = picks[idx];
     var pct = Math.round((idx / bank.length) * 100);
+    var last = (idx === bank.length - 1);
 
     var html = '';
     html += '<div class="bank-top">';
     html += '<span>سؤال ' + (idx + 1) + ' من ' + bank.length + '</span>';
     html += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
-    html += '<span>صح: ' + right + '</span>';
+    html += '<span>صح: ' + rightCount() + '</span>';
     html += '</div>';
-    if (skipped > 0) {
-      html += '<div class="error" style="margin-bottom:14px">فيه ' + skipped + ' سؤال مش اتقرا لأن شكله مش مظبوط في ملف questions.js — راجعهم.</div>';
+    if (broken > 0) {
+      html += '<div class="error" style="margin-bottom:14px">فيه ' + broken + ' سؤال مش اتقرا لأن شكله مش مظبوط في ملف questions.js — راجعهم.</div>';
     }
-    html += '<div class="qmeta">' +
-      '<span class="chip">' + (item.options.length === 2 ? 'صح وغلط' : 'اختيار من متعدد') + '</span>' +
-      '</div>';
+    html += '<div class="qmeta"><span class="chip">' +
+      (item.options.length === 2 ? 'صح وغلط' : 'اختيار من متعدد') + '</span></div>';
     html += '<p class="qtext">' + esc(item.q) + '</p>';
     html += '<div class="opts">';
     for (var i = 0; i < item.options.length; i++) {
@@ -111,40 +149,24 @@
     }
     html += '</div>';
     html += '<div id="fb"></div>';
+    html += '<div class="btnrow" style="margin-top:16px">';
+    html += '<button class="btn ghost" type="button" id="prev"' + (idx === 0 ? ' disabled' : '') + '>‹ اللي قبله</button>';
+    html += '<button class="btn" type="button" id="next">' + (last ? 'شوف نتيجتك' : 'السؤال اللي بعده ›') + '</button>';
+    html += '<span style="opacity:.7;font-size:14px">جاوبت ' + answeredCount() + ' من ' + bank.length + '</span>';
+    html += '</div>';
+
     app.innerHTML = html;
+    if (chosen) {
+      markOptions(item, chosen);
+      document.getElementById('fb').innerHTML = feedback(item, chosen);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function pick(i) {
-    if (answered) return;
-    answered = true;
-    var item = bank[idx];
-    var chosen = i + 1;
-    var opts = app.querySelectorAll('.opt');
-
-    for (var k = 0; k < opts.length; k++) {
-      opts[k].disabled = true;
-      var n = Number(opts[k].getAttribute('data-i')) + 1;
-      if (n === item.correct) opts[k].classList.add('right');
-      if (n === chosen && chosen !== item.correct) opts[k].classList.add('wrong');
-    }
-
-    var fb = document.getElementById('fb');
-    var isRight = (chosen === item.correct);
-    var last = (idx === bank.length - 1);
-
-    if (isRight) {
-      right++;
-      fb.innerHTML = '<div class="verdict ok">إجابة صح ✔' +
-        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
-    } else {
-      wrongs.push({ q: item.q, your: item.options[chosen - 1], correct: item.options[item.correct - 1], why: item.why });
-      fb.innerHTML = '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) +
-        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
-    }
-
-    fb.innerHTML += '<div class="btnrow"><button class="btn" type="button" id="next">' +
-      (last ? 'شوف نتيجتك' : 'السؤال اللي بعده') + '</button></div>';
+    if (picks[idx]) return;
+    picks[idx] = i + 1;
+    render();
   }
 
   function next() {
@@ -156,38 +178,67 @@
     }
   }
 
+  function prev() {
+    if (idx > 0) {
+      idx--;
+      render();
+    }
+  }
+
   function renderEnd() {
     var total = bank.length;
-    var pct = Math.round((right / total) * 100);
-    var msg = pct === 100 ? 'كامل، ما شاء الله. جاهز للامتحان.' :
+    var ans = answeredCount();
+    var right = rightCount();
+    var left = total - ans;
+    var pct = ans ? Math.round((right / ans) * 100) : 0;
+    var msg = !ans ? 'لسه ما جاوبتش ولا سؤال — ارجع وحلّ شوية وأنا أحسبلك الدرجة.' :
+              pct === 100 ? 'كامل، ما شاء الله. جاهز للامتحان.' :
               pct >= 80 ? 'نتيجة حلوة، راجع بس الغلطات اللي تحت.' :
               pct >= 50 ? 'نص نص، راجع الأسئلة اللي غلطت فيها تاني.' :
                           'محتاج ترجع للشرح تاني، وبعدين جرّب من جديد.';
 
+    var wrongs = [];
+    for (var i = 0; i < total; i++) {
+      if (picks[i] && picks[i] !== bank[i].correct) {
+        wrongs.push({ q: bank[i].q, your: bank[i].options[picks[i] - 1], correct: bank[i].options[bank[i].correct - 1], why: bank[i].why });
+      }
+    }
+
     var html = '';
     html += '<h2 style="margin-top:0">النتيجة</h2>';
-    html += '<div class="score">' + right + ' <small>من ' + total + ' — <span dir="ltr">' + pct + '%</span></small></div>';
+    if (ans) {
+      html += '<div class="score">' + right + ' <small>من ' + ans + ' — <span dir="ltr">' + pct + '%</span></small></div>';
+      html += '<p>حليت <b>' + ans + '</b> من <b>' + total + '</b> سؤال في الباب ده، والدرجة محسوبة على اللي جاوبته بس.</p>';
+    } else {
+      html += '<div class="score">0 <small>من ' + total + '</small></div>';
+    }
     html += '<p>' + msg + '</p>';
+    if (left > 0) {
+      html += '<p><b>فيه ' + left + ' سؤال مش جاوبتهم</b> — مش مشكلة، تقدر ترجعهم في أي وقت.</p>';
+    }
 
     if (wrongs.length) {
       html += '<h3>الأسئلة اللي غلطت فيها (' + wrongs.length + ')</h3>';
       html += '<div class="review">';
-      for (var i = 0; i < wrongs.length; i++) {
-        var w = wrongs[i];
+      for (var k = 0; k < wrongs.length; k++) {
+        var w = wrongs[k];
         html += '<div class="item">';
-        html += '<p class="q"><span dir="ltr">' + (i + 1) + '.</span> ' + esc(w.q) + '</p>';
+        html += '<p class="q"><span dir="ltr">' + (k + 1) + '.</span> ' + esc(w.q) + '</p>';
         html += '<p class="you">إجابتك: ' + esc(w.your) + '</p>';
         html += '<p class="a">الصح: ' + esc(w.correct) + '</p>';
         if (w.why) html += '<p class="why">' + esc(w.why) + '</p>';
         html += '</div>';
       }
       html += '</div>';
-    } else {
-      html += '<p><b>مفيش ولا غلطة.</b></p>';
+    } else if (ans) {
+      html += '<p><b>مفيش ولا غلطة في اللي حلته.</b></p>';
     }
 
-    html += '<div class="btnrow"><button class="btn" type="button" id="again">ابدأ من جديد</button>' +
-            '<a class="btn ghost" href="insects.html" style="text-decoration:none">رجوع للمادة</a></div>';
+    html += '<div class="btnrow" style="margin-top:18px">';
+    if (left > 0) html += '<button class="btn" type="button" id="unans">رجّعني للأسئلة اللي مش جاوبتها</button>';
+    html += '<button class="btn ghost" type="button" id="again">ابدأ من جديد</button>';
+    html += '<a class="btn ghost" href="insects.html" style="text-decoration:none">رجوع للمادة</a>';
+    html += '</div>';
 
     app.innerHTML = html;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -197,16 +248,26 @@
     var opt = e.target.closest ? e.target.closest('.opt') : null;
     if (opt && !opt.disabled) { pick(Number(opt.getAttribute('data-i'))); return; }
     if (e.target.closest && e.target.closest('#next')) { next(); return; }
+    if (e.target.closest && e.target.closest('#prev')) { prev(); return; }
     if (e.target.closest && e.target.closest('#again')) { start(); return; }
+    if (e.target.closest && e.target.closest('#unans')) {
+      var f = firstUnanswered();
+      if (f >= 0) { idx = f; render(); }
+      return;
+    }
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key >= '1' && e.key <= '9') {
       var n = Number(e.key) - 1;
       var item = bank[idx];
-      if (!answered && item && n < item.options.length) pick(n);
+      if (item && !picks[idx] && n < item.options.length) pick(n);
     } else if (e.key === 'Enter') {
-      if (answered && idx < bank.length - 1) next();
+      next();
+    } else if (e.key === 'ArrowLeft') {
+      next();
+    } else if (e.key === 'ArrowRight') {
+      prev();
     }
   });
 
