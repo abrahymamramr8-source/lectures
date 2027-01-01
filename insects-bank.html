@@ -19,7 +19,7 @@
 <body class="light">
 
 <header>
-  <h1>بنك الأسئلة — الباب الأول: أهمية الحشرات</h1>
+  <h1>بنك الأسئلة — البابان الأول والثاني</h1>
   <p class="sub">اختبر نفسك واعرف درجتك</p>
 </header>
 
@@ -44,7 +44,7 @@
       if (!(c >= 1 && c <= it.options.length)) continue;
       var opts = [];
       for (var j = 0; j < it.options.length; j++) opts.push(String(it.options[j]));
-      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '' });
+      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '', lvl: (it.lvl === 'easy' || it.lvl === 'med' || it.lvl === 'hard') ? it.lvl : 'med' });
     }
     return out;
   }
@@ -90,6 +90,10 @@
     if (skipped > 0) {
       html += '<div class="error" style="margin-bottom:14px">فيه ' + skipped + ' سؤال مش اتقرا لأن شكله مش مظبوط في ملف questions.js — راجعهم.</div>';
     }
+    html += '<div class="qmeta">' +
+      '<span class="chip">' + (item.options.length === 2 ? 'صح وغلط' : 'اختيار من متعدد') + '</span>' +
+      '<span class="chip lvl-' + item.lvl + '">' + (item.lvl === 'easy' ? 'سهل' : item.lvl === 'hard' ? 'صعب' : 'متوسط') + '</span>' +
+      '</div>';
     html += '<p class="qtext">' + esc(item.q) + '</p>';
     html += '<div class="opts">';
     for (var i = 0; i < item.options.length; i++) {

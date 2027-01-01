@@ -428,3 +428,13 @@ body.key .obj .objt,body.key .obj li b{color:#c3b0f5}
 body.key td:first-child{color:#c3b0f5}
 body.key .gt td:first-child,body.key .gt td strong{color:#c3b0f5}
 body.key .mindmap{border-color:#3c2f63}
+
+/* شرائح نوع السؤال ومستواه في البنك */
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip{
+  font-family:var(--ui);font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;
+  background:#16324b;color:#cfe6f8;border:1px solid #24435f;
+}
+.chip.lvl-easy{background:#0f2a1d;color:#8fe6b4;border-color:#2f7a51}
+.chip.lvl-med{background:#2a2413;color:#ffd98a;border-color:#6b5220}
+.chip.lvl-hard{background:#2b1618;color:#ffb3ac;border-color:#8f3f37}
