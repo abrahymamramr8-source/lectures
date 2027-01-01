@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <!-- PWA: يخلي الموقع يتثبت كتطبيق على الموبايل ويشتغل أوفلاين -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
@@ -31,13 +31,13 @@
 
 <header>
   <h1>بنك أسئلة السكاشن — أساسيات علم الحشرات</h1>
-  <p class="sub">الجزء العملي — اختبر نفسك سكشن بسكشن</p>
+  <p class="sub">الجزء العملي — اختبر نفسك باب باب</p>
 </header>
 
 <div class="wrap">
   <section class="sheet" id="pick">
-    <h2>اختار السكشن اللي تحلّه <span class="pg">ص ٩–١٢٤</span></h2>
-    <p>كل سكشن لوحده، وفي آخر السكشن درجتك ومراجعة اللي غلطت فيه. الأسئلة اختيار من متعدد وصح وغلط مخلوطين.</p>
+    <h2>اختار الباب اللي تحلّه <span class="pg">ص ٩–١٢٤</span></h2>
+    <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه. الأسئلة اختيار من متعدد وصح وغلط مخلوطين.</p>
     <div class="btnrow" id="chlist"><span style="opacity:.7">جاري التحميل…</span></div>
   </section>
   <div class="sheet" id="app">جاري التحميل…</div>
@@ -89,8 +89,7 @@
   }
 
   var TITLES = {
-    1: 'صف الحشرات',
-    2: 'الصرصر الأمريكي — التكوين الخارجي والرأس'
+    1: 'الباب الأول — صف الحشرات'
   };
   var NAMES = ['', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠',
     '١١', '١٢', '١٣', '١٤', '١٥', '١٦', '١٧', '١٨', '١٩', '٢٠'];
@@ -104,7 +103,7 @@
     for (var k = 0; k < keys.length; k++) {
       var n = keys[k];
       html += '<a class="btn' + (k ? ' ghost' : '') + '" href="insects-sections-bank.html?ch=' + n + '">' +
-        'سكشن ' + NAMES[n] + (TITLES[n] ? ' — ' + TITLES[n] : '') + ' (' + counts[n] + ' سؤال)</a>';
+        (TITLES[n] || ('باب ' + NAMES[n])) + ' (' + counts[n] + ' سؤال)</a>';
     }
     var box = document.getElementById('chlist');
     if (box) box.innerHTML = html || '<span>مفيش أسئلة لسه.</span>';
@@ -289,7 +288,7 @@
     html += '<h2 style="margin-top:0">النتيجة</h2>';
     if (ans) {
       html += '<div class="score">' + right + ' <small>من ' + ans + ' — <span dir="ltr">' + pct + '%</span></small></div>';
-      html += '<p>حليت <b>' + ans + '</b> من <b>' + total + '</b> سؤال في السكشن ده، والدرجة محسوبة على اللي جاوبته بس.</p>';
+      html += '<p>حليت <b>' + ans + '</b> من <b>' + total + '</b> سؤال في الباب ده، والدرجة محسوبة على اللي جاوبته بس.</p>';
     } else {
       html += '<div class="score">0 <small>من ' + total + '</small></div>';
     }
@@ -356,7 +355,7 @@
 })();
 </script>
 
-<script src="app.js?v=14" defer></script>
-<script src="menu.js?v=14" defer></script>
+<script src="app.js?v=15" defer></script>
+<script src="menu.js?v=15" defer></script>
 </body>
 </html>
