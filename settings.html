@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -42,7 +42,7 @@
 <section class="ap-card">
   <h2 class="ap-h">بنك الأسئلة</h2>
   <div class="ap-row">
-    <button class="ap-btn" id="stWhyNow" type="button">اشرح الإجابة على طول</button>
+    <button class="ap-btn ghost" id="stWhyNow" type="button">اشرح الإجابة على طول</button>
     <button class="ap-btn ghost" id="stWhyAfter" type="button">بعد ما أجاوب بس</button>
   </div>
   <p class="ap-empty" id="stWhyNote"></p>
@@ -85,6 +85,9 @@ document.addEventListener('DOMContentLoaded',function(){
   });
   function whyPaint(){
     var v=localStorage.getItem(WHY)||'after';
+    var n=document.getElementById('stWhyNow'), a=document.getElementById('stWhyAfter');
+    n.classList.toggle('on', v==='now'); n.setAttribute('aria-pressed', String(v==='now'));
+    a.classList.toggle('on', v==='after'); a.setAttribute('aria-pressed', String(v==='after'));
     document.getElementById('stWhyNote').textContent = v==='now' ? 'الشرح بيظهر مع السؤال على طول.' : 'الشرح بيظهر بعد ما تجاوب.';
   }
   document.getElementById('stWhyNow').addEventListener('click',function(){localStorage.setItem(WHY,'now');whyPaint();});
