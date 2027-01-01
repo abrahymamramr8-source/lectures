@@ -1,7 +1,7 @@
 {
   "id": "/lectures/",
-  "name": "ذاكرلي",
-  "short_name": "ذاكرلي",
+  "name": "Sketch",
+  "short_name": "Sketch",
   "description": "شرح المواد وأهم النقط وبنك الأسئلة — إعداد هيما",
   "start_url": "/lectures/",
   "scope": "/lectures/",

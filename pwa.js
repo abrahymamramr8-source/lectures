@@ -1,4 +1,4 @@
-/* ذاكرلي — تسجيل السيرفس وركر اللي بيخلي الموقع يشتغل أوفلاين. */
+/* Sketch — تسجيل السيرفس وركر اللي بيخلي الموقع يشتغل أوفلاين. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
