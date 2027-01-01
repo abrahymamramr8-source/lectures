@@ -214,6 +214,8 @@ body.read{
   background:var(--gold);transform:rotate(45deg);
 }
 .sheet h3.sec:before{display:none}
+.sheet h3.sub2{margin:22px 0 10px;font-family:var(--ui);font-size:1rem;font-weight:800;color:var(--blue-tx);background:#ffffff10;border-inline-start:4px solid var(--blue-tx);border-radius:10px;padding:9px 12px}
+body.key .sheet h3.sub2{color:#c3b0f5;border-inline-start-color:#8b6bd6}
 
 .sheet p{margin:0 0 12px;color:#dbe6f0;max-width:78ch}
 @media(min-width:1100px){.sheet p,.sheet li{max-width:88ch}}
