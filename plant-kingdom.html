@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  ==========================================================
+  صفحة المادة — الصفحة اللي بتوصل منها للشرح وبنك الأسئلة.
+  غيّر اسم المادة في <title> وفي <h1>.
+  كل كارت تحت بيروح لصفحة: href="..." هو اسم الملف.
+  ==========================================================
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مملكة نباتية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<header>
+  <h1>مملكة نباتية</h1>
+  <p class="sub">اختار اللي عايز تذاكره</p>
+</header>
+
+<main>
+  <div class="cards">
+
+    <!-- ===== الشرح ===== -->
+    <a class="card" href="explanation.html" style="--a:#2f8f5b;--b:#14532d">
+      <span class="ico" aria-hidden="true">📖</span>
+      <h2 class="name">الشرح كامل</h2>
+      <p class="desc">المحاضرات والنقط المهمة</p>
+    </a>
+
+    <!-- ===== أهم النقط (نفس صفحة الشرح، بس بتنط لقسم معين) ===== -->
+    <a class="card" href="explanation.html#points" style="--a:#1f8fa8;--b:#0e4a63">
+      <span class="ico" aria-hidden="true">⭐</span>
+      <h2 class="name">أهم النقط</h2>
+      <p class="desc">مراجعة مركزة قبل الامتحان</p>
+    </a>
+
+    <!-- ===== بنك الأسئلة ===== -->
+    <a class="card" href="bank.html" style="--a:#c2504c;--b:#7a2220">
+      <span class="ico" aria-hidden="true">📝</span>
+      <h2 class="name">بنك الأسئلة</h2>
+      <p class="desc">اختبر نفسك واعرف درجتك</p>
+    </a>
+
+  </div>
+</main>
+
+<a class="back" href="index.html">‹ رجوع</a>
+<footer>إعداد هيما</footer>
+
+</body>
+</html>
