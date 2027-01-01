@@ -382,3 +382,55 @@ tr:last-child td{border-bottom:0}
   color:var(--green);font-weight:700;line-height:1.9;
 }
 .qq .ans .why{display:block;margin-top:6px;color:#4b5563;font-weight:400;font-size:.94em}
+
+/* ============================================================
+   شكل صفحة الفصل: هيدر أزرق + أهداف + خريطة + أقسام مرقّمة
+   ============================================================ */
+.sheet h2.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sheet h2.chead .pg{
+  font-size:12.5px;font-weight:900;background:#ffffff24;border:1px solid #ffffff45;
+  border-radius:999px;padding:3px 12px;white-space:nowrap;color:#fff;
+}
+
+/* صندوق أهداف بإطار متقطّع */
+.obj{
+  border:2px dashed #b9cde0;background:#f7fbff;border-radius:14px;
+  padding:12px 14px;margin:14px 0 4px;
+}
+.obj .objt{display:block;color:var(--blue);font-family:var(--ui);font-size:15px;font-weight:900;margin-bottom:6px}
+.obj ul{margin:0;padding-inline-start:20px}
+.obj li{color:#31536f;line-height:1.85;margin-bottom:5px}
+.obj li b{color:var(--blue)}
+
+/* صناديق تعريفات */
+.def{
+  background:linear-gradient(180deg,#f4f9fd,#eef5fb);
+  border:1px solid #d5e4f0;border-inline-start:5px solid var(--blue);
+  border-radius:14px;padding:12px 14px;margin:14px 0;
+}
+.def p{margin:0 0 8px;color:var(--green);line-height:1.9}
+.def p:last-child{margin-bottom:0}
+.def b{color:var(--blue)}
+
+/* أقسام مرقّمة بشريط أخضر */
+.sheet h3.sec{
+  display:flex;align-items:center;gap:10px;
+  margin:22px 0 10px;padding:9px 12px;
+  background:linear-gradient(90deg,#eaf6ee,#f8fdfa);
+  border-inline-start:6px solid #1b7a43;border-radius:0 12px 12px 0;
+  color:#12457a;font-size:clamp(16.5px,4.5vw,19px);
+}
+.sheet h3.sec .n{
+  flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:#1b7a43;color:#fff;font-size:13.5px;font-weight:900;
+}
+.sheet h3.sec:before{display:none}
+
+/* خلاصة سريعة */
+.sum{
+  margin:20px 0 6px;padding:12px 14px;border-radius:14px;
+  background:linear-gradient(180deg,#eef8f1,#e6f4ec);border:1px solid #bfe3cd;
+}
+.sum b{display:block;color:#14532d;font-family:var(--ui);font-size:15px;margin-bottom:6px}
+.sum ul{margin:0;padding-inline-start:20px}
+.sum li{margin-bottom:5px}
