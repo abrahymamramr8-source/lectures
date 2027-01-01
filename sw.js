@@ -6,7 +6,7 @@
    الكاش القديم يتمسح ويتحمّل الجديد.
    ========================================================== */
 
-const VERSION = 'v2027-01-01-13';
+const VERSION = 'v2027-01-01-14';
 const CORE_CACHE = 'thakirli-core-' + VERSION;
 const RUNTIME_CACHE = 'thakirli-runtime-' + VERSION;
 
@@ -35,11 +35,6 @@ const CORE = [
   'organic-chemistry-sections.html',
   'plant-kingdom.html',
   'plant-kingdom-sections.html',
-  'english-sections.html',
-  'agricultural-economics-sections.html',
-  'analytical-chemistry-sections.html',
-  'critical-thinking-sections.html',
-  'subject-sections.html',
   'subject.html',
   'questions.js',
   'insects-questions.js',
