@@ -158,11 +158,11 @@ footer{
 /* ============================================================
    صفحات القراية (الشرح / أهم النقط / بنك الأسئلة) — داكنة
    ============================================================ */
-body.light{
+body.read{
   font-family:var(--reading);
   font-size:17.5px;line-height:2;
 }
-@media(min-width:760px){body.light{font-size:18px;line-height:1.95}}
+@media(min-width:760px){body.read{font-size:18px;line-height:1.95}}
 .wrap{max-width:min(1440px,100%);margin:0 auto;padding:16px clamp(14px,2.4vw,40px) calc(92px + env(safe-area-inset-bottom))}
 
 .sheet{
@@ -706,3 +706,8 @@ html.theme-light .tk-more{color:#12457a}
 .why.now{background:#1c6fa81f;border:1px dashed #4fc3f780;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.8;color:var(--text)}
 .why.now b{color:var(--blue-tx)}
 html.theme-light .why.now{background:#e8f4fb;border-color:#8ec9e6;color:#13212e}
+
+/* الزر المختار في الإعدادات */
+.ap-btn.on{background:linear-gradient(100deg,#12457a,#1c6fa8);color:#fff;border:1px solid #7fd8ff88;box-shadow:0 0 0 2px #7fd8ff33 inset}
+.ap-btn.ghost.on{background:linear-gradient(100deg,#12457a,#1c6fa8);color:#fff}
+html.theme-light .ap-btn.on{background:linear-gradient(100deg,#12457a,#1c6fa8);color:#fff}

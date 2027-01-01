@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -27,7 +27,7 @@
 <section class="ap-card">
   <h2 class="ap-h">شكل التطبيق</h2>
   <div class="ap-row">
-    <button class="ap-btn" id="stNight" type="button">الوضع الليلي</button>
+    <button class="ap-btn ghost" id="stNight" type="button">الوضع الليلي</button>
     <button class="ap-btn ghost" id="stDay" type="button">الوضع النهاري</button>
   </div>
 </section>
@@ -64,9 +64,17 @@ document.addEventListener('DOMContentLoaded',function(){
   function theme(v){
     if(v==='light'){ localStorage.setItem(TH,'light'); document.documentElement.classList.add('theme-light'); }
     else { localStorage.setItem(TH,'dark'); document.documentElement.classList.remove('theme-light'); }
+    paintTheme();
+  }
+  function paintTheme(){
+    var light = document.documentElement.classList.contains('theme-light');
+    var n=document.getElementById('stNight'), d=document.getElementById('stDay');
+    n.classList.toggle('on', !light); n.setAttribute('aria-pressed', String(!light));
+    d.classList.toggle('on', light); d.setAttribute('aria-pressed', String(light));
   }
   document.getElementById('stDay').addEventListener('click',function(){theme('light');});
   document.getElementById('stNight').addEventListener('click',function(){theme('dark');});
+  paintTheme();
   document.querySelectorAll('[data-fs]').forEach(function(b){
     b.addEventListener('click',function(){
       var v=this.getAttribute('data-fs');
