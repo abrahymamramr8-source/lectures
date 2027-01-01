@@ -6,7 +6,7 @@
    الكاش القديم يتمسح ويتحمّل الجديد.
    ========================================================== */
 
-const VERSION = 'v2027-01-01-19';
+const VERSION = 'v2027-01-01-20';
 const CORE_CACHE = 'thakirli-core-' + VERSION;
 const RUNTIME_CACHE = 'thakirli-runtime-' + VERSION;
 
@@ -185,6 +185,23 @@ async function assetStrategy(request, cacheName) {
   return new Response('', { status: 504, statusText: 'Offline' });
 }
 
+/* ---------- ملفات التنسيق والسكربتات: الشبكة الأول عشان التحديث يبان فورًا ---------- */
+
+async function codeStrategy(request, cacheName) {
+  const key = cacheKey(request.url);
+  const c = await caches.open(cacheName);
+  try {
+    const res = await withTimeout(fetch(request), 3000);
+    if (res && res.ok) {
+      c.put(key, res.clone()).catch(function () {});
+      return stamp(res, 'network');
+    }
+  } catch (e) { /* الشبكة وقعت — نكمّل على الكاش */ }
+  const cached = await c.match(key);
+  if (cached) return stamp(cached, 'cache');
+  return new Response('', { status: 504, statusText: 'Offline' });
+}
+
 /* ---------- التوجيه ---------- */
 
 self.addEventListener('fetch', function (event) {
@@ -199,6 +216,10 @@ self.addEventListener('fetch', function (event) {
   }
 
   if (url.origin === self.location.origin) {
+    if (/\.(css|js)$/.test(url.pathname)) {
+      event.respondWith(codeStrategy(req, CORE_CACHE));
+      return;
+    }
     event.respondWith(assetStrategy(req, CORE_CACHE));
     return;
   }
