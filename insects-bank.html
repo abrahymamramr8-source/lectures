@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  ==========================================================
+  بنك الأسئلة — الصفحة دي هي «المحرك» بتاع الأسئلة.
+  مش محتاج تعدّل فيها حاجة.
+  عايز تضيف أو تغيّر أسئلة؟ افتح ملف insects-questions.js.
+  ==========================================================
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك الأسئلة — حشرات: الباب الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+
+<header>
+  <h1>بنك الأسئلة — الباب الأول: أهمية الحشرات</h1>
+  <p class="sub">اختبر نفسك واعرف درجتك</p>
+</header>
+
+<div class="wrap">
+  <div class="sheet" id="app">جاري التحميل…</div>
+</div>
+
+<a class="back" href="insects.html">‹ رجوع</a>
+
+<script src="insects-questions.js"></script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var bank = [], idx = 0, right = 0, wrongs = [], answered = false;
+
+  function clean(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.q || !it.options || !it.options.length) continue;
+      var c = Number(it.correct);
+      if (!(c >= 1 && c <= it.options.length)) continue;
+      var opts = [];
+      for (var j = 0; j < it.options.length; j++) opts.push(String(it.options[j]));
+      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '' });
+    }
+    return out;
+  }
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  var raw = (typeof QUESTIONS === 'undefined') ? null : QUESTIONS;
+
+  if (!raw || !raw.length) {
+    app.innerHTML = '<div class="error">مفيش أسئلة اتقرت. اتأكد إن ملف <b>questions.js</b> موجود في نفس المجلد، وإن الأسئلة مكتوبة صح.</div>';
+    return;
+  }
+
+  bank = clean(raw);
+
+  if (!bank.length) {
+    app.innerHTML = '<div class="error">الأسئلة مش مكتوبة صح. راجع ملف <b>questions.js</b>: كل سؤال لازم يكون فيه q و options و correct.</div>';
+    return;
+  }
+
+  var skipped = raw.length - bank.length;
+
+  function start() {
+    idx = 0; right = 0; wrongs = [];
+    render();
+  }
+
+  function render() {
+    answered = false;
+    var item = bank[idx];
+    var pct = Math.round((idx / bank.length) * 100);
+
+    var html = '';
+    html += '<div class="bank-top">';
+    html += '<span>سؤال ' + (idx + 1) + ' من ' + bank.length + '</span>';
+    html += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
+    html += '<span>صح: ' + right + '</span>';
+    html += '</div>';
+    if (skipped > 0) {
+      html += '<div class="error" style="margin-bottom:14px">فيه ' + skipped + ' سؤال مش اتقرا لأن شكله مش مظبوط في ملف questions.js — راجعهم.</div>';
+    }
+    html += '<p class="qtext">' + esc(item.q) + '</p>';
+    html += '<div class="opts">';
+    for (var i = 0; i < item.options.length; i++) {
+      html += '<button class="opt" type="button" data-i="' + i + '">' +
+              '<span class="num">' + (i + 1) + '</span>' + esc(item.options[i]) + '</button>';
+    }
+    html += '</div>';
+    html += '<div id="fb"></div>';
+    app.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function pick(i) {
+    if (answered) return;
+    answered = true;
+    var item = bank[idx];
+    var chosen = i + 1;
+    var opts = app.querySelectorAll('.opt');
+
+    for (var k = 0; k < opts.length; k++) {
+      opts[k].disabled = true;
+      var n = Number(opts[k].getAttribute('data-i')) + 1;
+      if (n === item.correct) opts[k].classList.add('right');
+      if (n === chosen && chosen !== item.correct) opts[k].classList.add('wrong');
+    }
+
+    var fb = document.getElementById('fb');
+    var isRight = (chosen === item.correct);
+    var last = (idx === bank.length - 1);
+
+    if (isRight) {
+      right++;
+      fb.innerHTML = '<div class="verdict ok">إجابة صح ✔' +
+        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+    } else {
+      wrongs.push({ q: item.q, your: item.options[chosen - 1], correct: item.options[item.correct - 1], why: item.why });
+      fb.innerHTML = '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) +
+        (item.why ? '<div class="why">' + esc(item.why) + '</div>' : '') + '</div>';
+    }
+
+    fb.innerHTML += '<div class="btnrow"><button class="btn" type="button" id="next">' +
+      (last ? 'شوف نتيجتك' : 'السؤال اللي بعده') + '</button></div>';
+  }
+
+  function next() {
+    if (idx < bank.length - 1) {
+      idx++;
+      render();
+    } else {
+      renderEnd();
+    }
+  }
+
+  function renderEnd() {
+    var total = bank.length;
+    var pct = Math.round((right / total) * 100);
+    var msg = pct === 100 ? 'كامل، ما شاء الله. جاهز للامتحان.' :
+              pct >= 80 ? 'نتيجة حلوة، راجع بس الغلطات اللي تحت.' :
+              pct >= 50 ? 'نص نص، راجع الأسئلة اللي غلطت فيها تاني.' :
+                          'محتاج ترجع للشرح تاني، وبعدين جرّب من جديد.';
+
+    var html = '';
+    html += '<h2 style="margin-top:0">النتيجة</h2>';
+    html += '<div class="score">' + right + ' <small>من ' + total + ' — <span dir="ltr">' + pct + '%</span></small></div>';
+    html += '<p>' + msg + '</p>';
+
+    if (wrongs.length) {
+      html += '<h3>الأسئلة اللي غلطت فيها (' + wrongs.length + ')</h3>';
+      html += '<div class="review">';
+      for (var i = 0; i < wrongs.length; i++) {
+        var w = wrongs[i];
+        html += '<div class="item">';
+        html += '<p class="q"><span dir="ltr">' + (i + 1) + '.</span> ' + esc(w.q) + '</p>';
+        html += '<p class="you">إجابتك: ' + esc(w.your) + '</p>';
+        html += '<p class="a">الصح: ' + esc(w.correct) + '</p>';
+        if (w.why) html += '<p class="why">' + esc(w.why) + '</p>';
+        html += '</div>';
+      }
+      html += '</div>';
+    } else {
+      html += '<p><b>مفيش ولا غلطة.</b></p>';
+    }
+
+    html += '<div class="btnrow"><button class="btn" type="button" id="again">ابدأ من جديد</button>' +
+            '<a class="btn ghost" href="insects.html" style="text-decoration:none">رجوع للمادة</a></div>';
+
+    app.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  app.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if (opt && !opt.disabled) { pick(Number(opt.getAttribute('data-i'))); return; }
+    if (e.target.closest && e.target.closest('#next')) { next(); return; }
+    if (e.target.closest && e.target.closest('#again')) { start(); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key >= '1' && e.key <= '9') {
+      var n = Number(e.key) - 1;
+      var item = bank[idx];
+      if (!answered && item && n < item.options.length) pick(n);
+    } else if (e.key === 'Enter') {
+      if (answered && idx < bank.length - 1) next();
+    }
+  });
+
+  start();
+})();
+</script>
+
+</body>
+</html>
