@@ -2058,4 +2058,600 @@ var QUESTIONS = [
     why: "غلط — الهيبودرمس هي اللي بتفرز الكيوتيكل وسائل الإنسلاخ."
   },
 
+  /* ================= الباب الثالث — تحاليق مناطق الجسم ================= */
+  {
+    q: "يتكون جسم الحشرة في الحالة المثالية من:",
+    options: ["١٠ حلقات", "٢٠ حلقة", "٢٤ حلقة", "١١ حلقة"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "٦ حلقات رأس + ٣ صدر + ١١ بطن = ٢٠ حلقة."
+  },
+  {
+    q: "الصفيحة الظهرية في حلقة جسم الحشرة تسمى:",
+    options: ["الأسْترنة sternum", "الترجة tergum", "البلورا pleuron", "الدرقة clypeus"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "tergum وجمعها terga، وتقابلها الأسْترنة sternum من أسفل."
+  },
+  {
+    q: "الصفيحة السفلية في حلقة الجسم تسمى:",
+    options: ["الترجة", "البلورا", "الأسْترنة", "الحقة"],
+    correct: 3,
+    lvl: "easy",
+    ch: 3,
+    why: "sternum، وتتصل بالترجة عن طريق أغشية البلورا."
+  },
+  {
+    q: "المنطقة الجانبية الغشائية في الحلقة تسمى:",
+    options: ["البلورا pleuron", "الترجة tergum", "الأسْترنة sternum", "الأبوديم apodeme"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "pleuron وجمعها pleura، وهي المرنة اللي بتسمح بالحركة."
+  },
+  {
+    q: "الأجنحة تتصل بالحلقة عند منطقة:",
+    options: ["sterno-pleural", "tergo-pleural", "الأسْترنة مباشرة", "الحقة"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "tergo-pleural region، أما الأرجل فـ sterno-pleural region."
+  },
+  {
+    q: "الأرجل تتصل بالصدر عند منطقة:",
+    options: ["tergo-pleural", "sterno-pleural", "الترجة", "البلورا الخلفية"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "sterno-pleural region كما هو الحال في اتصال الأرجل بالصدر."
+  },
+  {
+    q: "الأغشية التي تصل بين حلقات الجسم المتتالية تسمى:",
+    options: ["intersegmental membranes", "pleural membranes", "tentorium", "phragma"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "بتسمح بتداخل الحلقات فتطول البطن أو تقصر."
+  },
+  {
+    q: "عدد حلقات الرأس التي تُلاحظ في المرحلة الجنينية:",
+    options: ["٣ حلقات", "٦ حلقات", "٩ حلقات", "١١ حلقة"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "الرأس ٦ والصدر ٣ والبطن ١١."
+  },
+  {
+    q: "الثقب المؤخري في الرأس يسمى:",
+    options: ["occipital foramen", "antennal socket", "posterior tentorial pit", "phallotreme"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "ومن خلاله يمر الحبل العصبي والمريء والأورطة والقصبات."
+  },
+  {
+    q: "أي مما يلي لا يمر من الثقب المؤخري occipital foramen؟",
+    options: ["المريء", "الأورطة", "العيون المركبة", "القصبات الهوائية"],
+    correct: 3,
+    lvl: "hard",
+    ch: 3,
+    why: "العيون المركبة على سطح الرأس نفسه، واللي بيمر هو الحبل العصبي والمريء والأورطة والغدد اللعابية والقصبات والدم."
+  },
+  {
+    q: "الهيكل الداخلي لعلبة الرأس يسمى:",
+    options: ["tentorium", "telson", "furca", "corpotentorium"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "tentorium، ومكون من ثلاثة أزواج من الأذرع الداخلية."
+  },
+  {
+    q: "عدد أزواج الأذرع في الهيكل الداخلي للرأس:",
+    options: ["زوجان", "ثلاثة أزواج", "أربعة أزواج", "زوج واحد"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "أمامية anterior · خلفية posterior · ظهرية dorsal."
+  },
+  {
+    q: "القرنان الأماميان للهيكل الداخلي anterior tentorial pits يظهران عند:",
+    options: ["الدرز المؤخري", "الدرز الجبهي الدرفي epistomal suture", "الدرز الجداري", "درز تحت الجبهة"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "نتجتا عن إنبعاج الجبهة الدرفية epistomal suture."
+  },
+  {
+    q: "قطرة الهيكل الداخلي tentorial bridge تصل بين:",
+    options: ["الأذرع الأمامية والظهرية", "الأذرع الخلفية", "الأذرع الظهرية والبلورا", "الرأس والصدر"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "الدرعان الخلفيان بيصلا خلفياً في مستوى السطح الخلفي للرأس على هيئة شريط = tentorial bridge."
+  },
+  {
+    q: "الأذرع الظهرية dorsal arms تنشأ من:",
+    options: ["إنبعاج الكيوتيكل من الخارج", "امتدادات ثانوية من جسم الهيكل الداخلي", "الغشاء القاعدي", "الرقبة"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "secondary protrusions من corpotentorium، ومالهاش أثر ظاهر على سطح الرأس."
+  },
+  {
+    q: "وضع الرأس في الجراد والجنادب:",
+    options: ["Prognathous", "Hypognathous", "Opisthognathous", "انعدام الوضع"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "Hypognathous: المحور الطولي للرأس عمودي على محور الجسم وأجزاء الفم سفلية."
+  },
+  {
+    q: "وضع الرأس في الخنافس المائية المفترسة:",
+    options: ["Prognathous", "Hypognathous", "Opisthognathous", "داخلي الوضع"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "Prognathous: أجزاء الفم أمامية، وهو الوضع كذلك في يرقات Coleoptera."
+  },
+  {
+    q: "وضع الرأس في المن aphids والذباب الأبيض:",
+    options: ["Prognathous", "Hypognathous", "Opisthognathous", "entognathous"],
+    correct: 3,
+    lvl: "medium",
+    ch: 3,
+    why: "Opisthognathous: الرأس مائل للخلف وأجزاء الفم متجهة لأسفل، وكذلك البق Hemiptera."
+  },
+  {
+    q: "عدد العيون البسيطة ocelli على رأس الحشرة:",
+    options: ["واحدة", "اثنتان", "ثلاث", "خمس"],
+    correct: 3,
+    lvl: "easy",
+    ch: 3,
+    why: "ثلاث عيون بسيطة مع زوج من العيون المركبة."
+  },
+  {
+    q: "الرتبة التي لا تحمل قرون إستشعار:",
+    options: ["Protura", "Collembola", "Thysanura", "Orthoptera"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "جميع الحشرات عدا رتبة Protura تحمل زوجاً من قرون الإستشعار."
+  },
+  {
+    q: "عقل قرن الإستشعار بالترتيب من القاعدة:",
+    options: ["flagellum ثم pedicel ثم scape", "scape ثم pedicel ثم flagellum", "pedicel ثم scape ثم flagellum", "scape ثم flagellum ثم pedicel"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "الأصل scape ثم العقل pedicel ثم الشموخ flagellum."
+  },
+  {
+    q: "الجزء الخالي من العضلات في قرن الإستشعار في Pterygota وThysanura:",
+    options: ["الأصل scape", "العقل pedicel", "الشموخ flagellum", "النقرة antennal socket"],
+    correct: 3,
+    lvl: "hard",
+    ch: 3,
+    why: "العضلات في عقلة الأصل وتمتد إلى العقل، أما الشموخ فخالٍ منها."
+  },
+  {
+    q: "عدد أنواع قرون الإستشعار الموضحة في الكتاب:",
+    options: ["٧ أنواع", "١٠ أنواع", "١٣ نوعاً", "٢٠ نوعاً"],
+    correct: 3,
+    lvl: "hard",
+    ch: 3,
+    why: "منها الرأسى والدبوسى والصولجانى والعقدى والخيطى والشعرى والريشى والمشطى والمنشارى والورقى والمروحى والأسترى والمركّزى."
+  },
+  {
+    q: "أجزاء الفم داخلية الوضع entognathous توجد في:",
+    options: ["الجراد", "Protura وDiplura وCollembola", "الخنافس", "الفراشات"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "فيها أجزاء الفم منطوية داخل تجويف في مقدمة الرأس عند عدم الاستعمال."
+  },
+  {
+    q: "الرقبة cervix تمتد من:",
+    options: ["الثقب المؤخري إلى الصدر الأول الأمامي", "الرأس إلى البطن", "الصدر الأوسط إلى الخلفي", "الفم إلى الحلق"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "من occipital foramen إلى prothorax."
+  },
+  {
+    q: "عدد الصفائح الرقبية cervical sclerites عادة على كل جانب من غشاء الرقبة:",
+    options: ["صفيحة واحدة", "زوج", "ثلاثة أزواج", "أربعة"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "زوج من الصفائح على كل جانب كما في نطاطات الحشائش."
+  },
+  {
+    q: "العضلات التي تمتد بالرأس إلى الأمام تسمى:",
+    options: ["retractor muscles", "protractor muscles", "longitudinal muscles", "dorsal muscles"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "protractor تقدّم الرأس، وretractor ترده للخلف."
+  },
+  {
+    q: "الصدر في الحشرات يتكون من:",
+    options: ["حلقتين", "ثلاث حلقات", "أربع حلقات", "ست حلقات"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "prothorax وmesothorax وmetathorax."
+  },
+  {
+    q: "الصدر المجنح pterothorax يشمل:",
+    options: ["الأمامي والأوسط", "الأوسط والخلفي", "الأمامي والخلفي", "الثلاث حلقات"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "الأجنحة على الأوسط والخلفي فقط، والأمامي غير مجنح دائماً."
+  },
+  {
+    q: "في رتبة ذات الجناحين Diptera يتحول الجناح الخلفي إلى:",
+    options: ["elytron", "tegmen", "haltere دبوس توازن", "hemelytron"],
+    correct: 3,
+    lvl: "medium",
+    ch: 3,
+    why: "زوج واحد فقط هو الأمامي، والخلفي بقى دبوس توازن."
+  },
+  {
+    q: "الحشرات عديمة الأرجل apodous تشمل:",
+    options: ["كل الحشرات الكاملة", "يرقات Apocrita وبعض يرقات غمدية الأجنحة", "الجراد فقط", "الفراشات الكاملة"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "كذلك يرقات رتبة ذات الجناحين وعدد قليل من الحشرات الكاملة."
+  },
+  {
+    q: "عدد أجزاء الرجل الرئيسية:",
+    options: ["أربعة", "خمسة", "ستة", "ثمانية"],
+    correct: 3,
+    lvl: "easy",
+    ch: 3,
+    why: "حقة · مدور · فخذ · ساق · رسغ · مخلب."
+  },
+  {
+    q: "أضخم أجزاء الرجل:",
+    options: ["الحقة coxa", "المدور trochanter", "الفخذ femur", "الساق tibia"],
+    correct: 3,
+    lvl: "easy",
+    ch: 3,
+    why: "الفخذ هو أضخم أجزاء الرجل ويتصل قاعدته بالمدور اتصالاً ثابتاً."
+  },
+  {
+    q: "عدد عقل الرسغ tarsus في معظم الحشرات:",
+    options: ["عقلة واحدة فقط", "٢ إلى ٥ عقل", "٦ إلى ٨ عقل", "١٠ عقل"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "عقلة واحدة في أغلب اليرقات وبعض الكاملة، و٢–٥ في معظم الحشرات."
+  },
+  {
+    q: "الكيس الغشائي الموجود بين المخلبي في الرسغ الأقصى يسمى:",
+    options: ["pulvillus", "arolium", "empodium", "plantula"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "arolium بين المخلبي، أما pulvillus فتحت كل مخلب في متشابهة الأجنحة ومعها empodium."
+  },
+  {
+    q: "حشرة السكادا (متشابهة الأجنحة) تتميز في الرسغ الأقصى بوجود:",
+    options: ["arolium فقط", "pulvillus تحت كل مخلب وشوكة empodium بينهما", "مخلب واحد", "لا مخالب"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "رسغها الأقصى مكون من مخلبي جانبين تحت كل منهما pulvillus وبينهما empodium."
+  },
+  {
+    q: "رمز عرق الراديوس في تعريق الجناح:",
+    options: ["C", "Sc", "R", "M"],
+    correct: 3,
+    lvl: "medium",
+    ch: 3,
+    why: "C costa · Sc subcosta · R radius · M media · Cu cubitus · A anal."
+  },
+  {
+    q: "الحافة الأمامية للجناح تسمى:",
+    options: ["costal margin", "apical margin", "anal margin", "humeral angle"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "والقمية apical والخلفية anal."
+  },
+  {
+    q: "الزاوية الموجودة عند قاعدة الجناح وحافته الأمامية:",
+    options: ["apical angle", "anal angle", "humeral angle", "axillary angle"],
+    correct: 3,
+    lvl: "hard",
+    ch: 3,
+    why: "humeral angle، والقمية apical، والخلفية anal."
+  },
+  {
+    q: "الجناح الغمدي الصلب في الخنافس يسمى:",
+    options: ["tegmen", "elytron", "hemelytron", "haltere"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "elytron، والجلدي tegmen، والنصفي hemelytron، والحرشفي scaly."
+  },
+  {
+    q: "الجناح النصفي hemelytron يوجد في:",
+    options: ["الخنافس", "نصفية الأجنحة Hemiptera", "الفراشات", "الجراد"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "نصفه صلب ونصفه غشائي، ومنه اسم الرتبة."
+  },
+  {
+    q: "عدد حلقات البطن نموذجياً:",
+    options: ["٨ حلقات", "٩ حلقات", "١١ حلقة", "٢٠ حلقة"],
+    correct: 3,
+    lvl: "easy",
+    ch: 3,
+    why: "١١ حلقة، ويقل العدد في الحشرات كاملة التطور."
+  },
+  {
+    q: "التطور الذي يزيد فيه عدد حلقات البطن بعد القفس يوجد في:",
+    options: ["Collembola", "Protura", "Thysanura", "Diptera"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "anamorphic or abnormal development في رتبة Protura (٨ حلقات + telson ثم يزيد)."
+  },
+  {
+    q: "عدد حلقات البطن في رتبة الكولمبولا Collembola:",
+    options: ["٤ حلقات", "٦ حلقات", "٩ حلقات", "١١ حلقة"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "ست حلقات فقط."
+  },
+  {
+    q: "الـ propodeum في Apocrita ناتج عن اتحاد:",
+    options: ["حلقتي البطن الأولى والثانية", "الحلقة الصدرية الثالثة مع البطنية الأولى", "الرأس مع الصدر", "الصدر الأوسط مع الخلفي"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "وباقي البطن يسمى gaster."
+  },
+  {
+    q: "الزوائد القلمية styli توجد في رتبة:",
+    options: ["Thysanura", "Collembola", "Orthoptera", "Hemiptera"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "على أستونات الحلقات البطنية ومحمولة على coxites."
+  },
+  {
+    q: "عضو القفز furcula يوجد في:",
+    options: ["Thysanura", "Collembola", "Dermaptera", "Ephemeroptera"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "على الحلقة البطنية الرابعة، ومعه collophore في الأولى وretinaculum في الثالثة."
+  },
+  {
+    q: "زوائد cornicles في المن تختص بـ:",
+    options: ["التنفس", "إفراز فيرومونات تحذير", "القفز", "وضع البيض"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "أنابيب على الجهة الظهرية للحلقة السادسة تفرز فيرومونات تحذير من الأعداء."
+  },
+  {
+    q: "الصمامات السفلية ventral valves في آلة وضع البيض تخرج من أسْترنة الحلقة:",
+    options: ["السابعة", "الثامنة", "التاسعة", "العاشرة"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "v1v1 من الثامنة، والصمامات الداخلية والظهرية من التاسعة."
+  },
+  {
+    q: "فتحة endophallus الطرفية تسمى:",
+    options: ["phallotreme", "paramere", "clasper", "aedeagus"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "phallotreme، ويحيط بها فصان جانبيان هما parameres."
+  },
+  {
+    q: "المخرجان المتحركان claspers في آلة السفاد يقعان على:",
+    options: ["جانبي الحافة الخلفية لأسْترنة الحلقة التاسعة", "الترجة العاشرة", "أسْترنة الحلقة السابعة", "الغشاء بين الحلقتين الثامنة والتاسعة"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "ومن عضو التذكير aedeagus في الوسط بينهما."
+  },
+
+  /* ---- صح وغلط — الباب الثالث ---- */
+  {
+    q: "مناطق البلورا غشائية مرنة تساعد على حركة الجسم وتمدده.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "صح — وهي اللي بتسمح للبطن إنها تتسع بالغذاء أو بالبيض."
+  },
+  {
+    q: "الرأس يتكون من ١١ حلقة في المرحلة الجنينية.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "غلط — الرأس ٦ حلقات، والصدر ٣، والبطن ١١."
+  },
+  {
+    q: "الهيكل الداخلي للرأس tentorium يكون نامياً في تحت صف Apterygota.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "غلط — يكون نامياً في Pterygota وغير نامٍ في Apterygota."
+  },
+  {
+    q: "الأذرع الظهرية dorsal arms في tentorium تنشأ من إنبعاج الكيوتيكل إلى الداخل.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "غلط — هي امتدادات ثانوية من جسم الهيكل الداخلي corpotentorium ومالهاش أثر ظاهر على السطح."
+  },
+  {
+    q: "وضع Prognathous معناه أن أجزاء الفم سفلية.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "غلط — Prognathous أجزاء الفم أمامية؛ والسفلي هو Hypognathous."
+  },
+  {
+    q: "الجراد مثال على وضع الرأس Hypognathous.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "صح — نباتي التغذية ورأسه عمودي على محور الجسم."
+  },
+  {
+    q: "كل الحشرات بدون استثناء تحمل زوجاً من قرون الإستشعار.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "غلط — ما عدا رتبة Protura."
+  },
+  {
+    q: "الشموخ flagellum خالٍ من العضلات في Pterygota وThysanura.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "صح — العضلات في الأصل وتمتد للعقل."
+  },
+  {
+    q: "الرقبة cervix تمتد من الثقب المؤخري إلى الصدر الأول الأمامي.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — وهي المنطقة الغشائية بين الرأس والصدر."
+  },
+  {
+    q: "الصدر الأمامي prothorax يحمل زوج أجنحة في كل الحشرات.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "easy",
+    ch: 3,
+    why: "غلط — الصدر الأمامي دائماً غير مجنح."
+  },
+  {
+    q: "pterothorax هو الصدران الأوسط والخلفي معاً.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "easy",
+    ch: 3,
+    why: "صح — لأنهما الحلقتان اللي بيحملوا الأجنحة."
+  },
+  {
+    q: "الحقة coxa قد تتحد مع صفائح الصدر في بعض الحشرات.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — كما في الرجل الوسطى والخلفية لغشائية الأجنحة."
+  },
+  {
+    q: "الرسغ tarsus في معظم الحشرات يتكون من عقلتين إلى خمس عقل.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — وعقلة واحدة في أغلب اليرقات."
+  },
+  {
+    q: "الكيس الغشائي arolium يوجد بين مخلبي الرسغ الأقصى.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — وفي متشابهة الأجنحة يوجد pulvillus تحت كل مخلب وempodium بينهما."
+  },
+  {
+    q: "عروق الجناح نشأت أصلاً من قصبات هوائية دخلت الجناح أثناء النمو.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "صح — ثم تحللت وانفصلت وأصبحت دعامة للجناح."
+  },
+  {
+    q: "البطن في الحشرات كاملة التطور يزيد عدد حلقاته بعد القفس من البيضة.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "غلط — العدد ثابت منذ القفس (epimorphic)، والزيادة تحدث في Protura فقط."
+  },
+  {
+    q: "في Apocrita تتحد الحلقة الصدرية الثالثة مع البطنية الأولى مكوّنة propodeum.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "صح — وباقي البطن يسمى gaster."
+  },
+  {
+    q: "زوائد cornicles في المن تفرز فيرومونات تحذير من الأعداء.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — وهي أنابيب على الجهة الظهرية للحلقة السادسة."
+  },
+  {
+    q: "آلة وضع البيض في Apocrita تحورت إلى آلة لسع.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "medium",
+    ch: 3,
+    why: "صح — الصمامات اتحولت لغمد ورمحين مزودين بأسنان معكوسة."
+  },
+  {
+    q: "الصمامات الظهرية dorsal valves تخرج من أسْترنة الحلقة البطنية الثامنة.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "hard",
+    ch: 3,
+    why: "غلط — تخرج من التاسعة، واللي من الثامنة هي السفلية ventral valves."
+  },
+  {
+    q: "قطرة الهيكل الداخلي tentorial bridge شريط يصل الأذرع الخلفية في السطح الخلفي للرأس.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "صح — وبتتكون من الدراعين الخلفيين."
+  },
+  {
+    q: "عضو التذكير phallus ناتج عن اندماج الزائدتين الداخليتين للأسْترنة التاسعة.",
+    options: ["صح", "غلط"],
+    correct: 1,
+    lvl: "hard",
+    ch: 3,
+    why: "صح — ما عدا ذكور ذبابة مايو فجزآن منفصلان."
+  },
+  {
+    q: "القرون الشرجية cerci أعضاء تناسلية في الحشرات.",
+    options: ["صح", "غلط"],
+    correct: 2,
+    lvl: "medium",
+    ch: 3,
+    why: "غلط — هي أعضاء حسية ميكانيكية (وقد تعمل كمستقبلات صوتية)."
+  },
+
 ];
