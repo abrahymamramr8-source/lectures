@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -28,6 +28,7 @@
 <section class="ap-card"><h2 class="ap-h">الأوسمة</h2><div id="acBadges"></div></section>
 <section class="ap-card"><h2 class="ap-h">اختباراتك</h2><div id="acQuiz"></div></section>
 <script>
+document.addEventListener('DOMContentLoaded',function(){
 (function(){
   var A=window.ThakirliApp, K=A.K;
   var p=A.progress(), q=A.quizzes(), days=A.read(K.days,[]), favs=A.favList(), plan=A.read(K.plan,[]);
@@ -64,6 +65,7 @@
     document.getElementById('acQuiz').innerHTML=h2+'</ul>';
   }
 })();
+});
 </script>
 </main>
 </body>
