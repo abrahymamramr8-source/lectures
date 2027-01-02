@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=101">
+<link rel="stylesheet" href="style.css?v=102">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=101" defer></script>
+<script src="counter.js?v=102" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -562,12 +562,94 @@
     <details class="qq"><summary>ليه بنضيف NaHCO₃ في معايرة الزرنيخ باليود؟</summary><p class="ans">الإجابة: لضبط pH عند ٨؛ فقاقيع CO₂ تطرد الأكسجين الذائب وتكوّن حاجزاً يمنع أكسدة I⁻ بالهواء، وفي نفس الوقت النشا ما يتحطمش زي ما بيحصل في الحامضي القوي.<span class="why">ليه: الكتاب ص ١١٧.</span></p></details>
   </section>
 
+
+  <section class="sheet chapter" id="ch6">
+    <h2 class="chead">الباب السادس — الطرق الكهروكيميائية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>تقسيم الطرق الطبيعية الثلاث.</li><li>الطرق الكهروكيميائية الخمس.</li><li>القطب الكشاف والمرجع وشروط القطب القياسي.</li><li>الهيدروجين والكالومل والفضة/كلوريد الفضة بأرقامهم.</li><li>قطب الزجاج وتركيبه ومعادلته.</li><li>منحنيات نقطة الانتهاء الثلاثة.</li><li>قانونا فاراداي وحساب الترسيب.</li><li>البولاروجرام: I_d وE½.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التقسيم السريع</h3>
+    <div class="gt"><table>
+      <tr><th>المجموعة</th><th>تقيس</th><th>أمثلة</th></tr>
+      <tr><td>كهروكيميائية</td><td>خاصية كهربية تتغير بالتركيز</td><td>Electrogravimetry، Potentiometry، Conductimetry، Coulometry، Polarography</td></tr>
+      <tr><td>طيفية</td><td>الطيف بعد تعرض المركب لطاقة</td><td>تحت الحمراء، MS، NMR</td></tr>
+      <tr><td>كروماتوجرافية</td><td>اختلاف الذوبان والادمصاص</td><td>HPLC, LLC (سائل) — GSC, GLC (غاز)</td></tr>
+    </table></div>
+    <div class="note">التوصيل = <b>١ ÷ المقاومة</b> ووحدته <b>ملليموز</b> — وطريقة التوصيل <b>غير متخصصة</b> لأن كل أيونات المحلول تشارك فيها.</div>
+
+    <h3 class="sec"><span class="n">٢</span> البوتنشيومترية</h3>
+    <div class="note">تطبيق مباشر لـ<b>نرنست</b>: قطب <b>كشاف</b> (جهده يتغير بالتركيز) + قطب <b>مرجع</b> (جهد ثابت) تحت <b>تيار = صفر</b>.</div>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>شروط القطب القياسي</td><td>سهل التركيب — تفاعله طردي عكسي (يعمل كاثود وأنود) — جهد ثابت ومتكرر تحت الظروف القياسية</td></tr>
+      <tr><td>قطب الهيدروجين</td><td>بلاتين + بلاتين أسود، H⁺ نشاط ١ (١ M)، H₂ ضغط ١ جوي ← <b>E° = صفر</b> عند كل درجات الحرارة</td></tr>
+      <tr><td>الرمز</td><td><b dir="ltr">Pt / H₂ (1 atm), H⁺ (1 M)</b></td></tr>
+      <tr><td>إشارة الجهد المقاس</td><td>سالب إذا كان الهيدروجين <b>كاثود</b>، وموجب إذا كان <b>أنود</b> — لأن <b dir="ltr">E<sub>cell</sub> = E<sub>cathode</sub> − E<sub>anode</sub></b></td></tr>
+      <tr><td>الكالومل المشبع</td><td><b dir="ltr">Hg/Hg₂Cl₂ (sat.), KCl</b> — جهده <b>٠٫٢٤٢ فولت</b> (وفي المثالين ٠٫٢٤٦)</td></tr>
+      <tr><td>الفضة/كلوريد الفضة</td><td><b dir="ltr">Ag/AgCl (sat.), KCl</b> — أنبوبة بيركس + قرص مسامي + أجار مشبع + بلورات KCl + سلك فضة</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> قطب الزجاج</h3>
+    <div class="note">تركيبه: <b>CaO ٦٪ + Na₂O ٢٢٪ + SiO₂ ٧٢٪</b>، وداخله <b>HCl ١ عياري</b>، والغشاء يمتص ماء <b>٥٠ مجم/سم²</b> فيتكون <b>جيل</b> يتبادل <b dir="ltr">Na⁺(glass) ⇌ H⁺(aq)</b>. والمعادلة: <b dir="ltr">E = K − 0.0591 pH</b>، و<b>K</b> = <b>جهد عدم التماثل</b> يُقدَّر بمحلول منظم.</div>
+    <div class="gt"><table>
+      <tr><th>القطب</th><th>الدرجة</th><th>لماذا</th></tr>
+      <tr><td>فضة لتقدير Ag⁺</td><td><b>الأولى</b></td><td>Ag⁺ تشارك في نقل الإلكترونات</td></tr>
+      <tr><td>فضة لتقدير Cl⁻</td><td><b>الثانية</b></td><td>Cl⁻ لا تشارك مباشرة — <b dir="ltr">E = E° − 0.0591 log[Cl⁻]</b></td></tr>
+      <tr><td>كالومل</td><td>الأولى والثانية</td><td>حسب الأيون المقدَّر</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> المعايرات بفرق الجهد</h3>
+    <div class="note"><b>لماذا البوتنشيومتر؟</b> الفولتميتر العادي يسحب تياراً فيقلل الجهد، والمقاومة الداخلية للخلية تخفضه أيضاً؛ فتُستخدم بطارية + <b>مقاومة متغيرة</b> لتسجيل الجهد بأقل خطأ. والخلية <b>تصل إلى الاتزان</b> بعكس الخلية الفولتية.</div>
+    <div class="gt"><table>
+      <tr><th>الموضع</th><th>المعادلة</th></tr>
+      <tr><td>قبل التكافؤ</td><td><b dir="ltr">E = E°<sub>A</sub> − 0.0591 log([A²⁺]/[A³⁺])</b></td></tr>
+      <tr><td>عند التكافؤ</td><td><b dir="ltr">E = (E°<sub>A</sub> + E°<sub>B</sub>)/2</b></td></tr>
+      <tr><td>بعد التكافؤ</td><td><b dir="ltr">E = E°<sub>B</sub> − 0.0591 log([B²⁺]/[B³⁺])</b></td></tr>
+      <tr><td>المنحنى (أ)</td><td>نقطة الانتهاء = <b>نقطة الانقلاب</b></td></tr>
+      <tr><td>الاشتقاق الأول ΔE/ΔV</td><td>نقطة الانتهاء = <b>قمة المنحنى</b></td></tr>
+      <tr><td>الاشتقاق الثاني Δ²E/Δ²V</td><td>نقطة الانتهاء = <b>تقاطع المنحنى مع الصفر</b></td></tr>
+    </table></div>
+    <div class="note"><b>أرقام المثالين:</b> pH = ٩٫١ مع كالومل ٠٫٢٤٦ ← <b dir="ltr">e.m.f. = 0.246 + 0.537 = 0.823 V</b>. و<b dir="ltr">[H⁺] = 3.6×10⁻³</b> ← pH = <b>٢٫٤٤٣</b> وpOH = <b>١١٫٥٥٦</b> وe.m.f. = <b>٠٫٣٩٠ فولت</b>.</div>
+
+    <h3 class="sec"><span class="n">٥</span> الترسيب الكهربي</h3>
+    <div class="note">ترسيب المعدن بتأثير <b>تيار كهربائي</b> على <b>الكاثود</b> وحساب الكمية من <b>فرق وزن الكاثود</b> — بلا ترشيح. وقلة تترسب على الأنود: <b>Mn → MnO₂</b> و<b>Pb → PbO₂</b>.</div>
+    <div class="gt"><table>
+      <tr><th>القانون</th><th>المعادلة</th><th>ملاحظة</th></tr>
+      <tr><td>أوم</td><td><b dir="ltr">E = IR</b></td><td>—</td></tr>
+      <tr><td>فاراداي الأول</td><td><b dir="ltr">Q = It</b></td><td>المادة المترسبة ∝ كمية الكهرباء</td></tr>
+      <tr><td>فاراداي الثاني</td><td><b dir="ltr">1 F = 96,500 C</b></td><td>الكميات ∝ الأوزان المكافئة</td></tr>
+      <tr><td>الجامعة</td><td><b dir="ltr">q = (e/F)·I·t</b></td><td>e = الوزن المكافئ</td></tr>
+    </table></div>
+    <div class="note"><b>شروط الإلكترود:</b> خامل لا يتآكل — يلتصق به المعدن بقوة — لا يتغير في الهواء — <b>سطح نوعي كبير ووزن قليل</b>. والجهاز: بطارية ٣–١٥ فولت، مقاومة متغيرة، أميتر &gt; ١٠ أمبير، فولتميتر ١٠–١٥ فولت، قطبَا بلاتين، مقلّب. والكاثود أسطوانة شبكية قطر <b>٢ سم</b> وطول <b>٦ سم</b>. وتقدير النحاس: وسط <b>حامضي بنتريك</b> (أكثر دقة)، تسخين ٥٠–٧٠°م، تيار ٢–٤ أمبير، ثم ٠٫٥–١ أمبير ١٥–٢٠ دقيقة.</div>
+
+    <h3 class="sec"><span class="n">٦</span> البولاروجرافي</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>الأقطاب الثلاثة</td><td><b>كشاف</b> (Working) — <b>مرجع</b> (Reference) — <b>مساعد</b> (Auxiliary)</td></tr>
+      <tr><td>الكاثود</td><td>قطرة زئبق <span dir="ltr">DME</span>، قطرها <b>٠٫١–٠٫٥ مم</b></td></tr>
+      <tr><td>الأنود</td><td>بركة زئبق سطحها كبير فلا استقطاب عليها</td></tr>
+      <tr><td>جهد التفكك</td><td>أقل فرق جهد لإحداث تحلل مستمر للمحلول</td></tr>
+      <tr><td>الاستقطاب</td><td>فرق جهد إضافي من تدرج التركيز قرب الكاثود</td></tr>
+      <tr><td>التيار المتبقي</td><td>من شوائب المحلول لا من المعدن</td></tr>
+      <tr><td><b>تيار الانتشار I_d</b></td><td>∝ التركيز ← <b>التقدير الكمي</b></td></tr>
+      <tr><td><b>جهد نصف الموجة E½</b></td><td>مميز لكل معدن ← <b>التعرف الوصفي</b></td></tr>
+      <tr><td>المدى</td><td><b dir="ltr">10⁻²–10⁻⁴</b> جزيئي، مائي أو عضوي</td></tr>
+      <tr><td>التقدير الكمي</td><td>منحنى معايرة <b>خطي</b> أو <b>الإضافة القياسية</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه قياس التوصيل مش متخصص؟</summary><p class="ans">الإجابة: لأن كل أيونات المحلول بتشارك في التوصيل، فمش بنقدر نعزل أيون واحد؛ فبتستخدم في نقاء المياه والثوابت الكهربية ونقطة انتهاء التفاعل.<span class="why">ليه: الكتاب ص ١٤٧.</span></p></details>
+    <details class="qq"><summary>ليه البوتنشيومتر مش فولتميتر عادي؟</summary><p class="ans">الإجابة: الفولتميتر بيسحب تيار فيقلل الجهد، والمقاومة الداخلية للخلية بتخفضه كمان؛ فبنستخدم بطارية ومقاومة متغيرة عشان نسجل الجهد بأقل خطأ.<span class="why">ليه: الكتاب ص ١٥٥.</span></p></details>
+    <details class="qq"><summary>إمتى أستخدم الاشتقاق الأول بدل المنحنى العادي؟</summary><p class="ans">الإجابة: لما القفزة في المنحنى العادي تبقى مش حادة، فالاشتقاق الأول (ΔE/ΔV) بيدي قمة واضحة، والثاني (Δ²E/Δ²V) بيدي تقاطع مع الصفر.<span class="why">ليه: الكتاب ص ١٥٧.</span></p></details>
+    <details class="qq"><summary>ليه الكاثود في الترسيب الكهربي شبكة بلاتين مش صفيحة؟</summary><p class="ans">الإجابة: عشان السطح النوعي يبقى كبير والوزن قليل، وكمان لتلافي الاستقطاب الكهربي؛ والأنود بيدور جوه الكاثود لتقليب المحلول.<span class="why">ليه: الكتاب ص ١٦٢.</span></p></details>
+    <details class="qq"><summary>إزاي أعرف المعدن وأنا مش عارف تركيزه من البولاروجرام؟</summary><p class="ans">الإجابة: من <b>جهد نصف الموجة E½</b> لأنه قيمة مميزة لكل معدن (تعرف وصفي)، والتركيز من <b>تيار الانتشار I_d</b> لأنه متناسب مع التركيز.<span class="why">ليه: الكتاب ص ١٦٧–١٦٨.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=101" defer></script>
-<script src="menu.js?v=101" defer></script>
+<script src="app.js?v=102" defer></script>
+<script src="menu.js?v=102" defer></script>
 </body>
 </html>
