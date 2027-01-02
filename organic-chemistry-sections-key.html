@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=93">
+<link rel="stylesheet" href="style.css?v=94">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=93" defer></script>
+<script src="counter.js?v=94" defer></script>
 <style>
 /* كيمياء عضوية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -41,6 +41,7 @@
     <ul class="kp">
       <li><a href="#ch1">إرشادات المعمل — أهم النقط</a></li>
       <li><a href="#ch2">الباب الأول — استراتيجية التعرف على مركب عضوي</a></li>
+      <li><a href="#ch3">الباب الثاني — الطرق العامة للتنقية</a></li>
     </ul>
   <section class="sheet chapter" id="ch1">
     <h2 class="chead">إرشادات المعمل — أهم النقط <span class="pg">ص ١٠–١٥</span></h2>
@@ -172,12 +173,93 @@
     <details class="qq"><summary>عايز أبرد لـ−٧٠°م؟</summary><p class="ans">الإجابة: خليط CO₂ الجاف مع كحول الإيثايل يعطي −٧٢°م.<span class="why">ليه: الكتاب ص ٢٦.</span></p></details>
     <details class="qq"><summary>استخدمت ٣ مول فورمالدهيد والناتج النظري ٧٠ جم وحصلت على ٥٦ جم — النسبة؟</summary><p class="ans">الإجابة: ٥٦ ÷ ٧٠ × ١٠٠ = ٨٠٪، والشوائب ٢٠٪.<span class="why">ليه: الكتاب ص ٢٩.</span></p></details>
   </section>
+  <section class="sheet chapter" id="ch3">
+    <h2 class="chead">الباب الثاني — الطرق العامة للتنقية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>اختيار الطريقة حسب الحالة.</li><li>خطوات البلورة واشتراطات المذيب.</li><li>التسامي والنقطة الثالثية.</li><li>أنواع التقطير الأربعة.</li><li>الاستخلاص ومعامل التوزيع.</li><li>نقطة الانصهار والغليان.</li><li>مجاميع الذوبان السبعة.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> اختيار الطريقة</h3>
+    <div class="gt"><table>
+      <tr><td><b>ناتج صلب</b></td><td><b>بلورة</b> أو <b>تسامي</b> (حسب اختلاف الخواص بين الناتج والشوائب)</td></tr>
+      <tr><td><b>ناتج سائل</b></td><td><b>تقطير</b> بأنواعه أو <b>استخلاص</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> البلورة</h3>
+    <div class="note"><b>الخطوات</b>: إذابة ساخنة ← ترشيح ساخن ← تبريد بطيء (تبلور) ← فصل البلورات عن <b>السائل الأم</b>.</div>
+    <div class="gt"><table>
+      <tr><th>شرط المذيب</th><th>التفصيل</th></tr>
+      <tr><td>الإذابة</td><td><b>عالية ساخنة</b> و<b>ضئيلة باردة</b></td></tr>
+      <tr><td>الشوائب</td><td>ذائبة على البارد (تُفصل بالترشيح) أو <b>غير ذائبة</b> حتى بالسخانة (تُفصل بالترشيح الأول)</td></tr>
+      <tr><td>التطاير</td><td><b>متوسط/سريع</b> لتجفيف البلورات</td></tr>
+      <tr><td>الأمان</td><td>غير سام وقليل الاشتعال</td></tr>
+      <tr><td>عدم التفاعل</td><td>لا يتفاعل مع المادة</td></tr>
+    </table></div>
+    <div class="note"><b>الشبيه يذيب شبيهه</b>: قطبي في قطبي، وغير قطبي في غير قطبي. وبزيادة طول السلسلة تقل الذوبان في الماء وتزيد في غير القطبية.</div>
+    <div class="gt"><table>
+      <tr><td><b>بلورة جزئية</b></td><td>للخليط: تشبيع لأحد المكونات ← بلوراته تنفصل ← سخِّن الراشح للتشبع بمكون آخر ← تبريد ← وهكذا، مع <b>إعادة بلورة</b> لكل ناتج</td></tr>
+      <tr><td><b>عدم انفصال البلورات</b></td><td>١ <b>بذر</b> ببلورات نقية، ٢ <b>احتكاك</b> بجدار الدورق بساق زجاجية، ٣ <b>مخلوط مذيبات</b> (مذيب ممتزج يقل فيه ذوبان المركب)</td></tr>
+      <tr><td><b>الخطوات العملية</b></td><td>إذابة مع تسخين ← ترشيح ساخن ← تركيز وتبريد بطيء ← ترشيح وغسل بقليل من المذيب ← تجفيف</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> التسامي</h3>
+    <div class="note">انتقال <b>صلب ← بخار</b> مباشرة دون المرور بالسائل. أمثلة: <b>حمض البنزويك، الأنثراكينون، النفتالين، الكافور</b>.</div>
+    <div class="gt"><table>
+      <tr><td><b>النقطة الثالثية</b></td><td>حالات المادة الثلاث في اتزان؛ وكلما كان <b>ضغطها عالياً</b> سهل الانتقال المباشر تحت الضغط الجوي</td></tr>
+      <tr><td><b>الخطوات</b></td><td>جفنة صيني على لهب/حمام/سخان ← غطاء <b>ورق مثقوب</b> أو رقائق ألومنيوم ← <b>قمع زجاجي أو زجاجة ساعة</b> فوقه ← تسخين <b>هين</b> ← تتسامى المادة وتتكثف على الزجاجة و<b>الشوائب تبقى</b> في الجفنة</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> التقطير</h3>
+    <div class="note"><b>الشروط</b>: سهلة التطاير، ثابتة على غليانها، وزن جزيئي غير مرتفع، قوى تجاذب ضعيفة.</div>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>المتى</th></tr>
+      <tr><td><b>عادي</b></td><td>شوائب <b>غير متطايرة</b> والسائل لا يتحطم على غليانه</td></tr>
+      <tr><td><b>بخاري</b></td><td>سائل <b>غير ممتزج</b> بالماء، متطاير مع بخاره، وغليانه <b>أعلى من الماء</b> ← خفض الغليان (بروموبنزين ١٥٥° + ماء ١٠٠° ← الخليط ٩٥٫٣°)</td></tr>
+      <tr><td><b>تحت ضغط منخفض</b></td><td>غليان <b>مرتفع</b> أو مادة <b>تتحطم</b> بالحرارة</td></tr>
+      <tr><td><b>تجزيئي</b></td><td>شوائب متطايرة <b>متقاربة</b> (≤ ١٠ درجات) ← <b>عمود تجزئة</b></td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><td><b>جهاز العادي</b></td><td>دورق + <b>ترمومتر</b> بفوهته + <b>مكثف جانبي</b>؛ وتذبذب الحرارة يعني <b>سائلاً آخر</b> فيجب تغيير دورق الاستقبال</td></tr>
+      <tr><td><b>جهاز البخاري</b></td><td>غلاية + <b>أنبوبة أمان</b> (لمعادلة الضغط) + بخار تحت سطح السائل + استقبال ثم <b>قمع فصل</b></td></tr>
+      <tr><td><b>نهاية التقطير البخاري</b></td><td><b>قطرات ماء رائقة</b></td></tr>
+      <tr><td><b>الترتيب الآمن</b></td><td><b>افصل الوصلة أولاً</b> ثم أطفئ اللهب ← منعاً لل<b>امتصاص العكسي</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> الاستخلاص</h3>
+    <div class="note">مذيب عضوي + <b>رج في قمع فصل</b> ← طبقتان ← تخلص من المائية ← <b>تبخير المذيب</b>. والاستخلاص على <b>مرات</b> أفضل من مرة واحدة.</div>
+    <div class="note"><b>معامل التوزيع</b>: <b dir="ltr">Wn = Wo [v/(v+KS)]<sup>n</sup></b> — Wn المتبقي، Wo الكلي، K معامل التوزيع، n عدد المرات، v حجم المحلول، S المذيب لكل مرة.</div>
+
+    <h3 class="sec"><span class="n">٦</span> النقاء: الانصهار والغليان</h3>
+    <div class="gt"><table>
+      <tr><td><b>نقطة الانصهار</b></td><td>اتزان الصلب مع السائل؛ <b>مجهرية</b> (قالب معدني كهربائي وأنبوبة شعرية ١–٢ سم، للمواد عالية الانصهار) أو <b>أنبوبة شعرية</b> في حمام سائل/أنبوبة ثايل؛ والمادة النقية تنصهر <b>مباشرة</b> وفي حدود <b>±٠٫٥°م</b></td></tr>
+      <tr><td><b>درجة الغليان</b></td><td>الضغط البخاري = الضغط الجوي؛ بال<b>تقطير</b> لو المادة كثيرة، أو <b>أنبوبة زجاجية + أنبوبة شعرية + ترمومتر + حمام زيتي</b> لو الكمية <b>&lt; ٣ مل</b> (سخِّن حتى الفقاعات ثم اخفض اللهب وانتظر صعود السائل)</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> الذوبان والمجاميع</h3>
+    <div class="gt"><table>
+      <tr><td><b>فيزيائي</b></td><td>تداخل بلا تفاعل، ويمكن <b>استرجاع المذاب</b></td></tr>
+      <tr><td><b>كيميائي</b></td><td>تفاعل وتكسير وتكوين روابط، و<b>لا يُسترجع</b> المذاب</td></tr>
+    </table></div>
+    <div class="note"><b>عوامل الذوبان الطبيعي</b>: الوزن الجزيئي، المجاميع الفعالة، طريقة تجمع البلورات (امتصاص طاقة)، <b>التأدرت</b>.</div>
+    <div class="note"><b>المذيبات بالتتابع</b>: ماء ← إثير ← <b>NaOH ٥٪</b> ← <b>NaHCO₃ ٥٪</b> ← <b>HCl ٥٪</b> ← <b>H₂SO₄</b> مركز ← <b>H₃PO₄ ٨٥٪</b>. والخطوات: أنبوبة نظيفة جافة + <b>٠٫١ جم</b> (أو ٤–٥ نقاط سائل) + <b>٢ مل</b> مذيب + رج + ملاحظة اختفاء البلورات.</div>
+    <div class="gt"><table>
+      <tr><td><b>I وII</b></td><td>يذوبان في <b>الماء</b></td></tr>
+      <tr><td><b>IIIA وIIIB</b></td><td>يذوبان في <b>NaOH</b> (IIIA أيضاً في <b>NaHCO₃</b> = أحماض)</td></tr>
+      <tr><td><b>IV</b></td><td>يذوب في <b>HCl</b> (قواعد)</td></tr>
+      <tr><td><b>VA وVB</b></td><td>يذوبان في <b>H₂SO₄</b> (VA في <b>H₃PO₄</b> أيضاً)</td></tr>
+      <tr><td><b>VI وVII</b></td><td>لا يذوبان في شيء؛ <b>VI</b> بلا S أو N، و<b>VII</b> يحتوي <b>S أو N</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٨</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه بنرشح والمحلول سخن؟</summary><p class="ans">الإجابة: عشان نشيل الشوائب غير الذائبة قبل ما البلورات تنفصل، ولو رشحناه بارد كان المركب نفسه هيترسب مع الشوائب.<span class="why">ليه: الكتاب ص ٣٣.</span></p></details>
+    <details class="qq"><summary>ليه بنقطع الوصلة قبل ما نطفي اللهب في التقطير البخاري؟</summary><p class="ans">الإجابة: عشان الضغط في الغلاية يقل بعد إطفاء اللهب فيحصل امتصاص عكسي للسائل من الدورق للغلاية.<span class="why">ليه: الكتاب ص ٣٨.</span></p></details>
+    <details class="qq"><summary>إمتى أستخدم التقطير التجزيئي مش العادي؟</summary><p class="ans">الإجابة: لما الشوائب تكون متطايرة وغليانها قريب من السائل (١٠ درجات أو أقل).<span class="why">ليه: الكتاب ص ٣٩.</span></p></details>
+    <details class="qq"><summary>مركب ما ذابش في الماء ولا الإثير ولا NaOH ولا NaHCO₃ — يبقى إيه؟</summary><p class="ans">الإجابة: نكمل بالـHCl ثم H₂SO₄ ثم H₃PO₄؛ لو ذاب في HCl يبقى قاعدة (IV)، ولو في H₂SO₄ بس يبقى متعادل بلا S أو N (VA/VB/VI)، ولو ما ذابش خالص يبقى VII لو فيه S أو N.<span class="why">ليه: جدول المجاميع ص ٤٨.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="organic-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=93" defer></script>
-<script src="menu.js?v=93" defer></script>
+<script src="app.js?v=94" defer></script>
+<script src="menu.js?v=94" defer></script>
 </body>
 </html>
