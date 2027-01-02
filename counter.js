@@ -16,7 +16,7 @@
   'use strict';
 
   var API = 'https://abacus.jasoncameron.dev';
-  var NS = 'hema-sketch-app';
+  var NS = 'hema-sketch-v1';
   var SELF_KEY = 'thakirli.counter.self.v1'; /* 'exclude' | 'count' | مش موجود */
 
   /* الحالة: مستبعد / محسوب / لسه مااتقررش */
