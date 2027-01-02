@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=94">
+<link rel="stylesheet" href="style.css?v=95">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=94" defer></script>
+<script src="counter.js?v=95" defer></script>
 <style>
 /* كيمياء عضوية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -42,6 +42,7 @@
       <li><a href="#ch1">إرشادات المعمل — أهم النقط</a></li>
       <li><a href="#ch2">الباب الأول — استراتيجية التعرف على مركب عضوي</a></li>
       <li><a href="#ch3">الباب الثاني — الطرق العامة للتنقية</a></li>
+      <li><a href="#ch4">الباب الثالث — التحليل الوصفي للعناصر</a></li>
     </ul>
   <section class="sheet chapter" id="ch1">
     <h2 class="chead">إرشادات المعمل — أهم النقط <span class="pg">ص ١٠–١٥</span></h2>
@@ -254,12 +255,68 @@
     <details class="qq"><summary>إمتى أستخدم التقطير التجزيئي مش العادي؟</summary><p class="ans">الإجابة: لما الشوائب تكون متطايرة وغليانها قريب من السائل (١٠ درجات أو أقل).<span class="why">ليه: الكتاب ص ٣٩.</span></p></details>
     <details class="qq"><summary>مركب ما ذابش في الماء ولا الإثير ولا NaOH ولا NaHCO₃ — يبقى إيه؟</summary><p class="ans">الإجابة: نكمل بالـHCl ثم H₂SO₄ ثم H₃PO₄؛ لو ذاب في HCl يبقى قاعدة (IV)، ولو في H₂SO₄ بس يبقى متعادل بلا S أو N (VA/VB/VI)، ولو ما ذابش خالص يبقى VII لو فيه S أو N.<span class="why">ليه: جدول المجاميع ص ٤٨.</span></p></details>
   </section>
+  <section class="sheet chapter" id="ch4">
+    <h2 class="chead">الباب الثالث — التحليل الوصفي للعناصر <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>اختبار الاحتراق.</li><li>C وH في اختبار واحد.</li><li>لاسين وميدلتون وعيوب لاسين.</li><li>خطوات ميدلتون.</li><li>الكشف عن S وN والهالوجينات ونتائج كل اختبار.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الاحتراق</h3>
+    <div class="note"><b>٠٫١ جم</b> على خزف/بلاتين/بوتقة ← تسخين <b>لطيف</b> ثم تدريجي ← لاحظ <b>الغازات والأبخرة</b> و<b>طبيعة المتبقي وكميته</b>، وأضف <b>ماء + عباد شمس</b>، وأضف <b>HCl</b> ولاحظ <b>الفوران</b>.</div>
+
+    <h3 class="sec"><span class="n">٢</span> الكربون والهيدروجين</h3>
+    <div class="gt"><table>
+      <tr><td><b>الطريقة</b></td><td>تسخين مع <b>CuO جاف</b> في أنبوبة جافة، متصلة بأنبوبة <b>ماء الجير</b> (Ca(OH)₂ مشبع)</td></tr>
+      <tr><td><b>الكربون</b></td><td>← <b>CO₂</b> ← <b>تعكير ماء الجير</b> براسب أبيض <b>CaCO₃</b></td></tr>
+      <tr><td><b>الهيدروجين</b></td><td>← <b>ماء</b> يتكثف أعلى الأنبوبة ويُمتص بـ<b>CuSO₄ اللامائي</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> لاسين وميدلتون</h3>
+    <div class="note">الهدف: تحويل العناصر من الصورة <b>الجزيئية</b> إلى <b>متأينة</b> لتُكشف باختبارات غير عضوية.</div>
+    <div class="gt"><table>
+      <tr><th></th><th>لاسين</th><th>ميدلتون</th></tr>
+      <tr><td><b>الصهر مع</b></td><td><b>صوديوم</b></td><td><b>Mg أو Zn + كربونات صوديوم لامائية</b> (مخلوط الصهر)</td></tr>
+      <tr><td><b>النواتج</b></td><td><b>NaCN</b> و<b>Na₂S</b> و<b>NaX</b> و<b>NaOH</b></td><td>الكل <b>ذائب</b> إلا <b>الكبريت</b> = <b>ZnS</b> غير ذائب (راسب ميدلتون)</td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>عيوب لاسين</th><th>التفصيل</th></tr>
+      <tr><td><b>١ خطورة الصوديوم</b></td><td>ينفجر مع الماء أو الرطوبة وينتج <b>H₂ مفرقع</b></td></tr>
+      <tr><td><b>٢ الثيوسيانات</b></td><td>صوديوم غير كافٍ + N وS ← <b>NaSCN</b> الذي <b>يتداخل</b> مع أزرق بروسيا. الحل: صوديوم <b>كافٍ</b> ثم <b>كحول إيثانول</b> للتخلص من الزائد</td></tr>
+      <tr><td><b>٣ مركبات لا ينجح معها</b></td><td><b>المتطايرة</b>، والقواعد النيتروجينية، <b>الأميدات</b>، <b>ثنائي الأزور</b>، <b>النيترو</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> خطوات ميدلتون</h3>
+    <div class="note">١ المادة بين <b>طبقتين من مخلوط الصهر</b> في أنبوبة جافة نظيفة. ٢ تسخين <b>مائل ٤٥°</b> ثم <b>رأسي</b> حتى الاحمرار (بلا استنشاق أبخرة). ٣ إلقاء <b>قاع الأنبوبة ساخناً</b> في <b>١٠ مل ماء مقطر</b>. ٤ تسخين <b>لإذابة الأيونات</b>. ٥ <b>ترشيح/إزاحة</b>: الراسب للكبريت والراشح للنيتروجين والهاليدات.</div>
+    <div class="note"><b>الراشح الرائق</b> = صهر جيد، و<b>الملون</b> = صهر غير جيد.</div>
+
+    <h3 class="sec"><span class="n">٥</span> الكشف عن الكبريت</h3>
+    <div class="note">الراسب + <b>HCl</b> ← <b>H₂S</b> يغطى بورقة مبللة بـ<b>خلات رصاص</b> ← <b>PbS</b> بقع <b>بني/أسود</b> = موجب.</div>
+    <div class="note"><b dir="ltr">ZnS + 2HCl → H₂S + ZnCl₂</b> ثم <b dir="ltr">H₂S + Pb(CH₃COO)₂ → PbS + 2CH₃COOH</b></div>
+
+    <h3 class="sec"><span class="n">٦</span> الكشف عن النيتروجين</h3>
+    <div class="note"><b>١ مل راشح</b> + <b>بلورة كبريتات حديدوز</b> ← غليان ← تبريد جزئي ← <b>H₂SO₄ (١:١)</b> ← <b>أزرق بروسيا</b> = موجب (وقد يتأخر دقيقتين).</div>
+    <div class="note"><b dir="ltr">6NaCN + FeSO₄ → Na₄[Fe(CN)₆]</b> ثم مع <b>Fe₂(SO₄)₃</b> (من أكسدة الحديدوز بالهواء) ← <b>Fe₄[Fe(CN)₆]₃</b> = أزرق بروسيا.</div>
+
+    <h3 class="sec"><span class="n">٧</span> الكشف عن الهالوجينات</h3>
+    <div class="gt"><table>
+      <tr><th>AgNO₃</th><th>اللون والذوبان في الأمونيا</th></tr>
+      <tr><td>لا راسب</td><td>لا هاليد</td></tr>
+      <tr><td><b>كلور</b></td><td><b>أبيض</b> يذوب في الأمونيا</td></tr>
+      <tr><td><b>بروم</b></td><td><b>أصفر باهت/أبيض مصفر</b> يذوب <b>بصعوبة</b></td></tr>
+      <tr><td><b>يود</b></td><td><b>أصفر أو بني مصفر</b> <b>لا يذوب</b></td></tr>
+    </table></div>
+    <div class="note"><b>البقعة الزيتية</b>: ١ مل راشح + <b>H₂SO₄ مخفف</b> + <b>١ مل كلوروفورم/CCl₄</b> + نقاط <b>H₂O₂</b> ← <b>بنفسجي</b> = يود، <b>بني فاتح</b> = بروم، <b>شفاف</b> = كلور.</div>
+    <div class="note warn"><b>لماذا الغليان مع HNO₃ المخفف؟</b> للتخلص من <b>السيانيد والكبريتيد</b> حتى لا يعطيا <b>AgCN</b> أو <b>Ag₂S</b> بدل هاليد الفضة. و<b>البقعة الزيتية مميزة لنوع الهاليد</b> لكنها <b>لا تنفي</b> وجود هاليد (الكلور شفاف).</div>
+
+    <h3 class="sec"><span class="n">٨</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه بنصهر مع صوديوم أو زنك أصلاً؟</summary><p class="ans">الإجابة: لأن العناصر في المركب العضوي جزيئية غير متأينة، فلا تُكشف باختبارات غير عضوية؛ الصهر يحولها لأملاح متأينة ذائبة.<span class="why">ليه: الكتاب ص ٥٢.</span></p></details>
+    <details class="qq"><summary>إزاي أعرف إن الصهر نجح؟</summary><p class="ans">الإجابة: من لون الراشح: رائق = صهر جيد، وملون = صهر غير جيد.<span class="why">ليه: الكتاب ص ٥٤.</span></p></details>
+    <details class="qq"><summary>عندي راسب أبيض ذاب في الأمونيا — إيه الهاليد؟</summary><p class="ans">الإجابة: كلوريد (AgCl أبيض يذوب في الأمونيا).<span class="why">ليه: الكتاب ص ٥٦.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="organic-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=94" defer></script>
-<script src="menu.js?v=94" defer></script>
+<script src="app.js?v=95" defer></script>
+<script src="menu.js?v=95" defer></script>
 </body>
 </html>
