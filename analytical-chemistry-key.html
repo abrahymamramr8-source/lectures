@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=99">
+<link rel="stylesheet" href="style.css?v=100">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=99" defer></script>
+<script src="counter.js?v=100" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -51,6 +51,7 @@
       <li><a href="#ch1">الباب الأول — أقسام الكيمياء التحليلية وطرق التعبير عن تركيز المحاليل</a></li>
       <li><a href="#ch2">الباب الثاني — القواعد النظرية لتفاعلات الحموضة والقلوية</a></li>
       <li><a href="#ch3">الباب الثالث — الدلائل ومنحنيات التعادل</a></li>
+      <li><a href="#ch4">الباب الرابع — تفاعلات الترسيب</a></li>
     </ul>
   </section>
 
@@ -362,12 +363,98 @@
     <details class="qq"><summary>ليه حجم الحمض مع الفينولفثالين نص الحجم مع الميثيل البرتقالي في معايرة الكربونات؟</summary><p class="ans">الإجابة: لأن الفينولفثالين بيقف عند تحويل الكربونات لبيكربونات (نص التفاعل)، والميثيل البرتقالي بيكمل لحد CO₂.<span class="why">ليه: الكتاب ص ٧٦.</span></p></details>
   </section>
 
+  <section class="sheet chapter" id="ch4">
+    <h2 class="chead">الباب الرابع — تفاعلات الترسيب <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>تعريف الترسيب والأيونات الشاهدة.</li><li>القواعد السبع للذوبان بأيوناتها المستثناة.</li><li>خطوات المعادلة الأيونية.</li><li>Ksp وحساب الذوبان ومقارنة Q.</li><li>الأيون المشترك وpH والمعقدات.</li><li>منحنى الترسيب وأرقام pAg⁺.</li><li>فولهارد وفاجان وموهر وشروطها.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأساس</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>التعريف</td><td>اتحاد أيونين في محلول مائي وتكوين مركب <b>غير ذائب</b> (راسب)</td></tr>
+      <tr><td>المثال الشهير</td><td><b dir="ltr">AgNO₃ + NaCl → AgCl(s) + NaNO₃</b></td></tr>
+      <tr><td>الأيونات الشاهدة</td><td><b dir="ltr">Na⁺</b> و<b dir="ltr">NO₃⁻</b> — تُستبعد من المعادلة الأيونية</td></tr>
+      <tr><td>الذائبية</td><td>يُعد <b>ذائباً</b> ما يكوّن محلولاً حتى <b>٠,١ مولر</b> عند ٢٥°م</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> قواعد الذوبان السبع — بالاستثناءات</h3>
+    <div class="gt"><table>
+      <tr><th>الأيون</th><th>ذائب</th><th>غير ذائب (الاستثناءات)</th></tr>
+      <tr><td><b>NH₄⁺</b> والفلزات القلوية</td><td><b>دائماً</b></td><td>—</td></tr>
+      <tr><td><b>NO₃⁻</b> و<b>CH₃COO⁻</b></td><td><b>دائماً</b></td><td>—</td></tr>
+      <tr><td><b>Cl⁻ , Br⁻ , I⁻</b></td><td>مع باقي الكاتيونات</td><td><b>Ag⁺ , Pb²⁺ , Cu⁺ , Hg²⁺</b></td></tr>
+      <tr><td><b>SO₄²⁻</b></td><td>مع باقي الكاتيونات</td><td><b>Ca²⁺ , Sr²⁺ , Ba²⁺ , Pb²⁺</b></td></tr>
+      <tr><td><b>CO₃²⁻ , SO₃²⁻ , Cr₂O₇²⁻ , PO₄³⁻</b></td><td>مع <b>NH₄⁺ والقلوية</b> فقط</td><td>مع باقي الكاتيونات</td></tr>
+      <tr><td><b>OH⁻</b></td><td>مع <b>NH₄⁺ وBa²⁺ والقلوية</b> فقط</td><td>مع باقي الكاتيونات</td></tr>
+      <tr><td><b>S²⁻</b></td><td>مع <b>NH₄⁺ والقلوية وأرض قلوية</b> فقط</td><td>مع باقي الكاتيونات</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> المعادلة الأيونية في ٥ خطوات</h3>
+    <div class="note">١) اكتب النواتج بنظام الاستبدال المزدوج <b dir="ltr">AB + CD → AD + CB</b> — ٢) حدد الذائب والراسب بالقواعد — ٣) ضع <b>(s)</b> و<b>(aq)</b> — ٤) اكتب الأيونية للذائب والصيغة الكاملة للراسب — ٥) استبعد الشواهد ووازن.</div>
+    <div class="gt"><table>
+      <tr><th>التفاعل</th><th>المعادلة الأيونية النهائية</th></tr>
+      <tr><td>AgNO₃ + Na₂S</td><td><b dir="ltr">2Ag⁺ + S²⁻ → Ag₂S(s)</b></td></tr>
+      <tr><td>BaCl₂ + Na₂SO₄</td><td><b dir="ltr">Ba²⁺ + SO₄²⁻ → BaSO₄(s)</b> (يُستخدم في الدهانات وتصوير أشعة إكس)</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> Ksp والذوبان</h3>
+    <div class="note"><b dir="ltr">AnBm(s) ⇌ nAᵐ⁺ + mBⁿ⁻</b> ← <b dir="ltr">Ksp = [Aᵐ⁺]ⁿ[Bⁿ⁻]ᵐ</b> — ثابت عند درجة حرارة ثابتة، والمحلول عند الاتزان <b>مشبع</b>.</div>
+    <div class="gt"><table>
+      <tr><th>الحالة</th><th>النتيجة</th></tr>
+      <tr><td><b>Q &lt; Ksp</b></td><td>لا يحدث ترسيب (المحلول غير مشبع)</td></tr>
+      <tr><td><b>Q = Ksp</b></td><td>حالة التشبع والاتزان</td></tr>
+      <tr><td><b>Q &gt; Ksp</b></td><td><b>يبدأ الترسيب</b> حتى يعود Q = Ksp</td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>المثال</th><th>الناتج</th></tr>
+      <tr><td>KHC₈H₄O₄ ذوبانه ١٠ جم/١٠٠ مل</td><td>C = <b>٠,٤٩ M</b> ← <b>Ksp = ٠,٢٤</b></td></tr>
+      <tr><td>نفس الملح في KCl ٤ جزيئي</td><td><b>x = ٠,٠٦ M</b> ← <b>١٢ جم/لتر</b> = ١,٢ جم/١٠٠ مل</td></tr>
+      <tr><td>AgI من ١٥٠ مل NaI ١ ع + ٢٠٠ مل AgNO₃ ٠,٥ ع</td><td>Ag⁺ هو المحدد ← <b>٠,١ مول</b> ← <b>٢٣,٥ جم</b></td></tr>
+      <tr><td>AgCl (Q = ٩,٤×١٠⁻⁷ &gt; Ksp = ١,٦×١٠⁻¹⁰)</td><td>يترسب ← <b>[Ag⁺] = ٠,٠٠٠٨٧٥ M</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> العوامل المؤثرة على الذوبان</h3>
+    <div class="gt"><table>
+      <tr><th>العامل</th><th>الأثر</th><th>مثال</th></tr>
+      <tr><td><b>أيون مشترك</b></td><td><b>يقلل</b> الذوبان</td><td>CaF₂: ٠,٠١٧ جم/لتر ← <b>٣,٠×١٠⁻⁷</b> في NaF ٠,١ (أقل ٥٠٠٠٠ مرة)</td></tr>
+      <tr><td><b>pH</b></td><td><b>يزيد</b> الذوبان في الحامضي للمركبات التي تنتج OH⁻</td><td>Zn(OH)₂ عند pH ٦: [Zn²⁺] = <b>٠,٤٥ M</b> بدلاً من ٢,٢×١٠⁻⁶</td></tr>
+      <tr><td><b>المعقدات</b></td><td><b>تزيد</b> الذوبان بتكوين معقد</td><td>Ag⁺ + 2NH₃ ← <b dir="ltr">Ag(NH₃)₂⁺</b>، <b>Kf = ١,٧×١٠⁷</b> ← [Ag⁺] = ٩×١٠⁻⁹ و[Ag(NH₃)⁺] = ١,٥×١٠⁻⁵</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> منحنى الترسيب — أرقام المثال</h3>
+    <div class="note"><b dir="ltr">px = −log[x]</b> — ويرسم على المحور الصادي مقابل الحجم المضاف. المثال: ٢٥ مل I⁻ ٠,١ ع بـAg⁺ ٠,٠٥ ع ← <b>Veq = ٥٠ مل</b>، و<b>Ksp(AgI) = ٨,٣×١٠⁻¹⁷</b>.</div>
+    <div class="gt"><table>
+      <tr><th>الحجم المضاف</th><th>pAg⁺</th></tr>
+      <tr><td>١٠ مل</td><td><b>١٤,٨٤</b></td></tr>
+      <tr><td>٤٩ مل</td><td><b>١٢,٩١</b></td></tr>
+      <tr><td><b>٥٠ مل (التكافؤ)</b></td><td><b>٨,٠٤</b></td></tr>
+      <tr><td>٥٢ مل</td><td><b>٢,٨٩</b></td></tr>
+      <tr><td>٦٠ مل</td><td><b>٢,٢٣</b></td></tr>
+    </table></div>
+    <div class="note">في معايرة <b>مخلوط</b>: يترسب <b>الأقل ذوباناً أولاً</b> (AgI قبل AgCl) ← للمنحنى <b>أكثر من نقطة تكافؤ</b>.</div>
+
+    <h3 class="sec"><span class="n">٧</span> طرق نقطة النهاية</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>الفكرة</th><th>أهم نقطة</th></tr>
+      <tr><td><b>فولهارد</b></td><td>معقد لوني ذائب عند التكافؤ: SCN⁻ + Fe³⁺ ← <b>أحمر بني</b></td><td>مشكلة تفاعل <b>AgCl مع SCN⁻</b> (النسبة ١٦٩/١٧٠) تُعالَج بـ: ترشيح الراسب — مادة مجمعة (KNO₃ وغلي ٣ دقائق) — <b>البنزين</b> ١٠٠ مل لكل ٥٠ مل</td></tr>
+      <tr><td><b>فاجان (١٩٢٤)</b></td><td><b>دلائل امتزاز</b>: صبغات حمضية (فلورسين) وقاعدية (رودامين) تُمتز على الراسب فتتغير</td><td>شروطها: راسب <b>غروي</b> — شحنة الدليل <b>مخالفة</b> للعامل المرسب — لا يُمتز قبل التكافؤ. وعيبها: حساسية الضوء ← عاير <b>بعيداً عن الضوء</b></td></tr>
+      <tr><td><b>موهر</b></td><td>راسب ملون: <b>Ag₂CrO₄</b> أحمر عند التكافؤ</td><td><b>K₂CrO₄</b> بتركيز <b>٠,٠٣–٠,٠٤ جزيئي</b>؛ <b dir="ltr">[Cl⁻]/[CrO₄²⁻] = ٩,٢×١٠⁻⁵</b></td></tr>
+      <tr><td><b>التعكير</b> (جاي لوساك ١٨٣٢)</td><td>بدون دليل: عاير لحد ما تضيف قطرة وما يتكوّنش تعكير</td><td>مع HNO₃ وقليل من AgNO₃ لتجلط الراسب</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٨</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>إزاي أتأكد إن الترسيب بدأ ولا لأ؟</summary><p class="ans">الإجابة: أحسب <b>Q</b> (حاصل ضرب التركيزات بعد الخلط) وأقارنه بـ<b>Ksp</b>: لو Q أكبر من Ksp يبدأ الترسيب.<span class="why">ليه: الكتاب ص ٨٧.</span></p></details>
+    <details class="qq"><summary>ليه كلوريد الفضة بيترسب قبل كرومات الفضة في طريقة موهر؟</summary><p class="ans">الإجابة: لأن AgCl <b>أقل ذوباناً</b> من Ag₂CrO₄، وتركيز Cl⁻ كبير في البداية، فالفضة تُستهلك في AgCl أولاً.<span class="why">ليه: الكتاب ص ١٠٠.</span></p></details>
+    <details class="qq"><summary>ليه بنضيف بنزين في طريقة فولهارد؟</summary><p class="ans">الإجابة: ليكسو راسب AgCl بطبقة تمنعه من التفاعل مع أيون الثيوسيانات، لأن AgSCN أقل ذوباناً فيتحول AgCl لـAgSCN ويسبب خطأ كبير.<span class="why">ليه: الكتاب ص ٩٨.</span></p></details>
+    <details class="qq"><summary>ليه ذوبان CaF₂ بيقل ٥٠٠٠٠ مرة في NaF؟</summary><p class="ans">الإجابة: لأن F⁻ أيون مشترك، فوجوده يرفع حاصل الضرب فوق Ksp سريعاً فيحتاج كمية CaF₂ أقل بكتير للوصول للاتزان.<span class="why">ليه: الكتاب ص ٨٩.</span></p></details>
+    <details class="qq"><summary>ليه Zn(OH)₂ بيذوب أكتر في الوسط الحامضي؟</summary><p class="ans">الإجابة: زيادة H⁺ تقلل OH⁻، وللحفاظ على Ksp لازم يزيد Zn²⁺ أي يزيد الذوبان.<span class="why">ليه: الكتاب ص ٩٠.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=99" defer></script>
-<script src="menu.js?v=99" defer></script>
+<script src="app.js?v=100" defer></script>
+<script src="menu.js?v=100" defer></script>
 </body>
 </html>
