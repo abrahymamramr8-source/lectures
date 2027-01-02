@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=52" defer></script>
+<script src="counter.js?v=53" defer></script>
 </head>
 <body class="read">
 
@@ -92,12 +92,67 @@
       </table></div>
     </section>
 
+    <section class="sheet chapter" id="l2">
+      <h2 class="chead">الدرس العملي الثاني — تحليل الوراثة الكلاسيكية في نبات الذرة <span class="pg">أهم النقط</span></h2>
+      <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>أسباب استخدام الذرة في التجارب.</li><li>صفات الاندوسبرم الثلاثة ورموزها وكروموسوماتها.</li><li>الفرق بين تجارب قانون الانعزال وتجارب التوزيع الحر.</li><li>النسب المتوقعة ودرجات الحرية لكل حالة.</li></ul></div>
+
+      <h3 class="sec"><span class="n">١</span> أسباب استخدام الذرة</h3>
+      <div class="gt"><table>
+        <tr><th>#</th><th>السبب</th></tr>
+        <tr><td>١</td><td>سلالات كثيرة في صفات يسهل تمييزها وتحديدها</td></tr>
+        <tr><td>٢</td><td>سهولة إجراء التلقيحات بين السلالات</td></tr>
+        <tr><td>٣</td><td>نسبة نجاح عالية في التلقيحات وعدد كبير من الحبوب</td></tr>
+        <tr><td>٤</td><td>كثرة صفات الاندوسبرم والأليرون</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٢</span> صفات الاندوسبرم الثلاثة</h3>
+      <div class="gt"><table>
+        <tr><th>الصفة</th><th>السائد</th><th>المتنحي</th><th>الكروموسوم</th></tr>
+        <tr><td>الأصفر Yellow</td><td dir="ltr">Y</td><td dir="ltr">y</td><td>السادس</td></tr>
+        <tr><td>المنكمش Shrunken</td><td dir="ltr">Sh</td><td dir="ltr">sh</td><td>الثالث</td></tr>
+        <tr><td>السكري Sugary</td><td dir="ltr">Su</td><td dir="ltr">su</td><td>الرابع</td></tr>
+      </table></div>
+      <p>والاندوسبرم نواته <b>ثلاثية 3n</b> تنشأ من الإخصاب المزدوج: نواتان أنثويتان + نواة القاح.</p>
+
+      <h3 class="sec"><span class="n">٣</span> تجارب قانون الانعزال (زوج واحد)</h3>
+      <div class="gt"><table>
+        <tr><th>التجربة</th><th>الآباء النقيّان</th><th>الجيل الأول</th><th>الجيل الثاني</th><th>النسبة</th><th>درجات الحرية</th></tr>
+        <tr><td>لون الاندوسبرم</td><td>أصفر × أبيض</td><td>كلها صفراء</td><td>صفراء وبيضاء</td><td>3 : 1</td><td>1</td></tr>
+        <tr><td>شكل الاندوسبرم</td><td>منكمشة × غير منكمشة</td><td>كلها غير منكمشة</td><td>الاثنان</td><td>3 : 1</td><td>1</td></tr>
+        <tr><td>الاندوسبرم السكري</td><td>سكرية × غير سكرية</td><td>كلها غير سكرية</td><td>الاثنان</td><td>3 : 1</td><td>1</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٤</span> تجارب التوزيع الحر (زوجان)</h3>
+      <div class="gt"><table>
+        <tr><th>التجربة</th><th>الآباء</th><th>الجيل الأول</th><th>طرز الجيل الثاني</th><th>النسبة</th><th>درجات الحرية</th></tr>
+        <tr><td>لون × سكري</td><td>أصفر غير سكرية × أبيض سكرية</td><td>صفراء غير سكرية</td><td>٤ طرز</td><td>9 : 3 : 3 : 1</td><td>3</td></tr>
+        <tr><td>لون × شكل</td><td>صفراء غير منكمشة × بيضاء منكمشة</td><td>صفراء غير منكمشة</td><td>٤ طرز</td><td>9 : 3 : 3 : 1</td><td>3</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٥</span> القيم الحرجة اللي تحتاجها</h3>
+      <div class="gt"><table>
+        <tr><th>الحالة</th><th>درجات الحرية</th><th>القيمة الحرجة عند 0.05</th></tr>
+        <tr><td>زوج واحد (3:1)</td><td>1</td><td><b>3.841</b></td></tr>
+        <tr><td>زوجان (9:3:3:1)</td><td>3</td><td><b>7.81</b></td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٦</span> أعمدة جدول التحليل الإحصائي</h3>
+      <div class="gt"><table>
+        <tr><th>العمود</th><th>إيه اللي تكتبه</th></tr>
+        <tr><td>المجاميع المظهرية</td><td>اسم كل شكل (حبوب صفراء / بيضاء ...)</td></tr>
+        <tr><td>المشاهد</td><td>العدد اللي عدّيته في الكوز</td></tr>
+        <tr><td>المتوقع</td><td>المجموع × نصيب الشكل من النسبة</td></tr>
+        <tr><td>المشاهد − المتوقع</td><td>الفرق</td></tr>
+        <tr><td>(المشاهد − المتوقع)²</td><td>مربع الفرق</td></tr>
+        <tr><td>(المشاهد − المتوقع)² / المتوقع</td><td>القسمة على المتوقع، ومجموعها = X²</td></tr>
+      </table></div>
+    </section>
 </main>
 
 <a class="back" href="genetics.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=52" defer></script>
-<script src="menu.js?v=52" defer></script>
+<script src="app.js?v=53" defer></script>
+<script src="menu.js?v=53" defer></script>
 </body>
 </html>
