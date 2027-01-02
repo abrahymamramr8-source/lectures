@@ -38,6 +38,18 @@
     try { return !('onLine' in navigator) || navigator.onLine; } catch (e) { return false; }
   }
 
+  var painters = [];
+
+  function refresh() {
+    read('total', function (t) {
+      read(pageKey(), function (p) {
+        for (var i = 0; i < painters.length; i++) {
+          try { painters[i](t, p); } catch (e) {}
+        }
+      });
+    });
+  }
+
   function hit(key) {
     try {
       if (!window.fetch) return;
@@ -64,10 +76,13 @@
      عشان مايبطّأش فتح الصفحة ولا يزاحم حاجة تانية */
   function start() {
     try {
-      if (!online()) return;          /* من غير نت: مفيش عدّ */
-      if (excluded()) return;         /* جهازي: مفيش عدّ */
+      if (!online()) { refresh(); return; }   /* من غير نت: مفيش عدّ */
+      if (excluded()) { refresh(); return; }  /* جهازي: مفيش عدّ */
       hit(pageKey());
       hit('total');
+      /* بعد ما العدّ يوصل، بنعيد قراءة الأرقام عشان الصفحة
+         اللي فيها العدد تعرضه شامل الفتحة دي */
+      setTimeout(refresh, 1200);
     } catch (e) {}
   }
 
@@ -83,6 +98,8 @@
     excluded: excluded,
     setExcluded: setExcluded,
     pageKey: pageKey,
+    onCount: function (fn) { if (typeof fn === 'function') painters.push(fn); },
+    refresh: refresh,
     total: function (cb) { read('total', cb); },
     page: function (cb) { read(pageKey(), cb); }
   };
