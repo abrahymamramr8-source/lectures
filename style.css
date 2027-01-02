@@ -755,3 +755,9 @@ html.theme-light .figrow img{border-color:#dbe5ef}
 .booksay{margin:10px 0 0;padding:10px 12px;border-inline-start:3px solid #8fe6b4;background:#0f2233;border-radius:10px;font-size:14px;line-height:1.9;color:#cfe9dc}
 .booksay .bst{margin-bottom:4px}
 html.theme-light .booksay{background:#eef7f1;color:#14532d;border-inline-start-color:#1f7a4d}
+
+/* أشكال الفصول: تمنع تجاوز الصورة لعرض الشاشة على الموبايل */
+figure{margin:14px 0}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:12px;border:1px solid #ffffff26;background:#fff}
+figure figcaption{margin:8px auto 0;max-width:760px;font-size:13px;line-height:1.9;color:var(--muted);text-align:center}
+html.theme-light figure img{border-color:#dbe5ef}
