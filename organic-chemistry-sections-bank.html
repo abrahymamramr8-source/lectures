@@ -1,0 +1,362 @@
+<!doctype html>
+<!--
+  ==========================================================
+  بنك أسئلة السكاشن — الصفحة دي هي «المحرك» بتاع الأسئلة.
+  مش محتاج تعدّل فيها حاجة.
+  عايز تضيف أو تغيّر أسئلة؟ افتح ملف organic-chemistry-sections-questions.js.
+  ==========================================================
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بنك أسئلة السكاشن — كيمياء عضوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=92">
+<!-- PWA: يخلي الموقع يتثبت كتطبيق على الموبايل ويشتغل أوفلاين -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sketch">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+
+<script src="counter.js?v=92" defer></script>
+</head>
+<body class="read">
+
+<header>
+  <h1>بنك أسئلة السكاشن — التحليل الوصفي للمركبات العضوية</h1>
+  <p class="sub">اختبر نفسك واعرف درجتك</p>
+</header>
+
+<div class="wrap">
+  <section class="sheet" id="pick">
+    <h2>اختار الفصل اللي تحلّه <span class="pg">ص ١٠–٨٣</span></h2>
+    <p>كل باب لوحده، وفي آخر الباب درجتك ومراجعة اللي غلطت فيه. الأسئلة اختيار من متعدد.</p>
+    <div class="btnrow" id="chlist"><span style="opacity:.7">جاري التحميل…</span></div>
+  </section>
+  <div class="sheet" id="app">جاري التحميل…</div>
+</div>
+
+<a class="back" href="organic-chemistry.html">‹ رجوع</a>
+
+<script>window.THAKIRLI_BANK = 'organic-chemistry-sections';</script>
+<script src="organic-chemistry-sections-questions.js?v=92"></script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var bank = [], idx = 0, picks = [];
+
+  function clean(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.q || !it.options || !it.options.length) continue;
+      var c = Number(it.correct);
+      if (!(c >= 1 && c <= it.options.length)) continue;
+      var opts = [];
+      for (var j = 0; j < it.options.length; j++) opts.push(String(it.options[j]));
+      if (opts.length > 2) {
+        var perm = [], k, t, tmp;
+        for (k = 0; k < opts.length; k++) perm.push(k);
+        for (k = perm.length - 1; k > 0; k--) { t = Math.floor(Math.random() * (k + 1)); tmp = perm[k]; perm[k] = perm[t]; perm[t] = tmp; }
+        var sh = [];
+        for (k = 0; k < perm.length; k++) sh.push(opts[perm[k]]);
+        for (k = 0; k < perm.length; k++) if (perm[k] === c - 1) c = k + 1;
+        opts = sh;
+      }
+      out.push({ q: String(it.q), options: opts, correct: c, why: it.why ? String(it.why) : '', lvl: it.lvl || 'med', ch: Number(it.ch) || 1 });
+    }
+    return out;
+  }
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  var raw = (typeof QUESTIONS === 'undefined') ? null : QUESTIONS;
+
+  if (!raw || !raw.length) {
+    app.innerHTML = '<div class="error">مفيش أسئلة اتقرت. اتأكد إن ملف <b>questions.js</b> موجود في نفس المجلد، وإن الأسئلة مكتوبة صح.</div>';
+    return;
+  }
+
+  var TITLES = {
+    1: 'إرشادات المعمل — دليل العمل والسلامة'
+  };
+
+  var NAMES = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع',
+    'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر'];
+
+  function buildPicker() {
+    var all = clean(raw), counts = {};
+    for (var i = 0; i < all.length; i++) counts[all[i].ch] = (counts[all[i].ch] || 0) + 1;
+    var html = '';
+    var keys = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
+    for (var k = 0; k < keys.length; k++) {
+      var n = keys[k];
+      html += '<a class="btn' + (k ? ' ghost' : '') + '" href="organic-chemistry-sections-bank.html?ch=' + n + '">' +
+        'الدرس ' + NAMES[n] + (TITLES[n] ? ' — ' + TITLES[n] : '') + ' (' + counts[n] + ' سؤال)</a>';
+    }
+    var box = document.getElementById('chlist');
+    if (box) box.innerHTML = html || '<span>مفيش أسئلة لسه.</span>';
+  }
+
+  var mch = (location.search || '').match(/[?&]ch=(\d+)/);
+  var chSel = mch ? Number(mch[1]) : 1;
+  bank = clean(raw).filter(function (it) { return it.ch === chSel; });
+
+  if (!bank.length) {
+    app.innerHTML = '<div class="error">الأسئلة مش مكتوبة صح. راجع ملف <b>questions.js</b>: كل سؤال لازم يكون فيه q و options و correct.</div>';
+    return;
+  }
+
+  var broken = raw.length - clean(raw).length;
+
+  buildPicker();
+  if (!mch) { app.style.display = 'none'; return; }
+  var pickBox = document.getElementById('pick');
+  if (pickBox) pickBox.style.display = 'none';
+
+  // خلط أسئلة صح وغلط وسط الاختيار من متعدد بنسبة متساوية التوزيع
+  (function interleave() {
+    var mcq = [], tf = [];
+    for (var i = 0; i < bank.length; i++) {
+      (bank[i].options.length === 2 && bank[i].options[0] === 'صح' ? tf : mcq).push(bank[i]);
+    }
+    if (!tf.length || !mcq.length) return;
+    var out = [], mi = 0, ti = 0;
+    while (mi < mcq.length || ti < tf.length) {
+      if (ti >= tf.length) out.push(mcq[mi++]);
+      else if (mi >= mcq.length) out.push(tf[ti++]);
+      else if ((ti + 1) * mcq.length <= (mi + 1) * tf.length) out.push(tf[ti++]);
+      else out.push(mcq[mi++]);
+    }
+    bank = out;
+  })();
+
+  function answeredCount() {
+    var n = 0;
+    for (var i = 0; i < picks.length; i++) if (picks[i]) n++;
+    return n;
+  }
+
+  function rightCount() {
+    var n = 0;
+    for (var i = 0; i < picks.length; i++) if (picks[i] === bank[i].correct) n++;
+    return n;
+  }
+
+  function firstUnanswered() {
+    for (var i = 0; i < picks.length; i++) if (!picks[i]) return i;
+    return -1;
+  }
+
+  function start() {
+    idx = 0;
+    picks = [];
+    for (var i = 0; i < bank.length; i++) picks.push(null);
+    render();
+  }
+
+  function markOptions(item, chosen) {
+    var opts = app.querySelectorAll('.opt');
+    for (var k = 0; k < opts.length; k++) {
+      opts[k].disabled = true;
+      var n = Number(opts[k].getAttribute('data-i')) + 1;
+      if (n === item.correct) opts[k].classList.add('right');
+      if (n === chosen && chosen !== item.correct) opts[k].classList.add('wrong');
+    }
+  }
+
+  function isTF(item) {
+    return item.options.length === 2 && item.options[0] === 'صح';
+  }
+
+  function whyNow(item) {
+    try {
+      if (localStorage.getItem('thakirli.why.v1') !== 'now') return '';
+    } catch (e) { return ''; }
+    if (!item.why) return '';
+    return '<div class="why now"><b>ليه؟ </b>' + esc(item.why) + '</div>';
+  }
+
+  function feedback(item, chosen) {
+    var why = item.why ? '<div class="why">' + esc(item.why) + '</div>' : '';
+    if (chosen === item.correct) {
+      return '<div class="verdict ok">إجابة صح ✔' + why + '</div>';
+    }
+    if (isTF(item)) {
+      return '<div class="verdict no">غلط — الإجابة الصح: ' +
+        (item.correct === 1 ? 'صح' : 'غلط') + why + '</div>';
+    }
+    return '<div class="verdict no">غلط — الصح هو: ' + esc(item.options[item.correct - 1]) + why + '</div>';
+  }
+
+  function render() {
+    var item = bank[idx];
+    var chosen = picks[idx];
+    var pct = Math.round((idx / bank.length) * 100);
+    var last = (idx === bank.length - 1);
+
+    var html = '';
+    html += '<div class="bank-top">';
+    html += '<span>سؤال ' + (idx + 1) + ' من ' + bank.length + '</span>';
+    html += '<div class="bar"><span style="width:' + pct + '%"></span></div>';
+    html += '<span>صح: ' + rightCount() + '</span>';
+    html += '</div>';
+    if (broken > 0) {
+      html += '<div class="error" style="margin-bottom:14px">فيه ' + broken + ' سؤال مش اتقرا لأن شكله مش مظبوط في ملف questions.js — راجعهم.</div>';
+    }
+    html += '<div class="qmeta"><span class="chip">' +
+      (item.options.length === 2 ? 'صح وغلط' : 'اختيار من متعدد') + '</span></div>';
+    html += '<p class="qtext">' + esc(item.q) + '</p>';
+    if (!chosen) html += whyNow(item);
+    html += '<div class="opts">';
+    for (var i = 0; i < item.options.length; i++) {
+      html += '<button class="opt" type="button" data-i="' + i + '">' +
+              '<span class="num">' + (i + 1) + '</span>' + esc(item.options[i]) + '</button>';
+    }
+    html += '</div>';
+    html += '<div id="fb"></div>';
+    html += '<div class="btnrow" style="margin-top:16px">';
+    html += '<button class="btn ghost" type="button" id="prev"' + (idx === 0 ? ' disabled' : '') + '>‹ اللي قبله</button>';
+    html += '<button class="btn" type="button" id="next">' + (last ? 'شوف نتيجتك' : 'السؤال اللي بعده ›') + '</button>';
+    html += '<span style="opacity:.7;font-size:14px">جاوبت ' + answeredCount() + ' من ' + bank.length + '</span>';
+    html += '</div>';
+
+    app.innerHTML = html;
+    if (chosen) {
+      markOptions(item, chosen);
+      document.getElementById('fb').innerHTML = feedback(item, chosen);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function pick(i) {
+    if (picks[idx]) return;
+    picks[idx] = i + 1;
+    if (window.Thakirli) window.Thakirli.recordAnswer(chSel, bank[idx].q, (i + 1) === bank[idx].correct);
+    render();
+  }
+
+  function next() {
+    if (idx < bank.length - 1) {
+      idx++;
+      render();
+    } else {
+      renderEnd();
+    }
+  }
+
+  function prev() {
+    if (idx > 0) {
+      idx--;
+      render();
+    }
+  }
+
+  function renderEnd() {
+    var total = bank.length;
+    var ans = answeredCount();
+    var right = rightCount();
+    var left = total - ans;
+    var pct = ans ? Math.round((right / ans) * 100) : 0;
+    var msg = !ans ? 'لسه ما جاوبتش ولا سؤال — ارجع وحلّ شوية وأنا أحسبلك الدرجة.' :
+              pct === 100 ? 'كامل، ما شاء الله. جاهز للامتحان.' :
+              pct >= 80 ? 'نتيجة حلوة، راجع بس الغلطات اللي تحت.' :
+              pct >= 50 ? 'نص نص، راجع الأسئلة اللي غلطت فيها تاني.' :
+                          'محتاج ترجع للشرح تاني، وبعدين جرّب من جديد.';
+
+    if (window.Thakirli) window.Thakirli.recordScore(chSel, right, ans, pct);
+
+    var wrongs = [];
+    for (var i = 0; i < total; i++) {
+      if (picks[i] && picks[i] !== bank[i].correct) {
+        wrongs.push({ q: bank[i].q, your: bank[i].options[picks[i] - 1], correct: bank[i].options[bank[i].correct - 1], why: bank[i].why });
+      }
+    }
+
+    var html = '';
+    html += '<h2 style="margin-top:0">النتيجة</h2>';
+    if (ans) {
+      html += '<div class="score">' + right + ' <small>من ' + ans + ' — <span dir="ltr">' + pct + '%</span></small></div>';
+      html += '<p>حليت <b>' + ans + '</b> من <b>' + total + '</b> سؤال في الفصل ده، والدرجة محسوبة على اللي جاوبته بس.</p>';
+    } else {
+      html += '<div class="score">0 <small>من ' + total + '</small></div>';
+    }
+    html += '<p>' + msg + '</p>';
+    if (left > 0) {
+      html += '<p><b>فيه ' + left + ' سؤال مش جاوبتهم</b> — مش مشكلة، تقدر ترجعهم في أي وقت.</p>';
+    }
+
+    if (wrongs.length) {
+      html += '<h3>الأسئلة اللي غلطت فيها (' + wrongs.length + ')</h3>';
+      html += '<div class="review">';
+      for (var k = 0; k < wrongs.length; k++) {
+        var w = wrongs[k];
+        html += '<div class="item">';
+        html += '<p class="q"><span dir="ltr">' + (k + 1) + '.</span> ' + esc(w.q) + '</p>';
+        html += '<p class="you">إجابتك: ' + esc(w.your) + '</p>';
+        html += '<p class="a">الصح: ' + esc(w.correct) + '</p>';
+        if (w.why) html += '<p class="why">' + esc(w.why) + '</p>';
+        html += '</div>';
+      }
+      html += '</div>';
+    } else if (ans) {
+      html += '<p><b>مفيش ولا غلطة في اللي حلته.</b></p>';
+    }
+
+    html += '<div class="btnrow" style="margin-top:18px">';
+    if (left > 0) html += '<button class="btn" type="button" id="unans">رجّعني للأسئلة اللي مش جاوبتها</button>';
+    html += '<button class="btn ghost" type="button" id="again">ابدأ من جديد</button>';
+    html += '<a class="btn ghost" href="organic-chemistry.html" style="text-decoration:none">رجوع للمادة</a>';
+    html += '</div>';
+
+    app.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  app.addEventListener('click', function (e) {
+    var opt = e.target.closest ? e.target.closest('.opt') : null;
+    if (opt && !opt.disabled) { pick(Number(opt.getAttribute('data-i'))); return; }
+    if (e.target.closest && e.target.closest('#next')) { next(); return; }
+    if (e.target.closest && e.target.closest('#prev')) { prev(); return; }
+    if (e.target.closest && e.target.closest('#again')) { start(); return; }
+    if (e.target.closest && e.target.closest('#unans')) {
+      var f = firstUnanswered();
+      if (f >= 0) { idx = f; render(); }
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key >= '1' && e.key <= '9') {
+      var n = Number(e.key) - 1;
+      var item = bank[idx];
+      if (item && !picks[idx] && n < item.options.length) pick(n);
+    } else if (e.key === 'Enter') {
+      next();
+    } else if (e.key === 'ArrowLeft') {
+      next();
+    } else if (e.key === 'ArrowRight') {
+      prev();
+    }
+  });
+
+  start();
+})();
+</script>
+
+<script src="app.js?v=92" defer></script>
+<script src="menu.js?v=92" defer></script>
+</body>
+</html>
