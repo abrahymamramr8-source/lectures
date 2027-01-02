@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=100">
+<link rel="stylesheet" href="style.css?v=105">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=100" defer></script>
+<script src="counter.js?v=105" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -48,15 +48,82 @@
   <section class="sheet" id="toc">
     <h2 class="grph">محتوى الصفحة</h2>
     <ul class="kp">
+      <li><a href="#ch1">الباب الأول — الأدوات وأساسيات التحليل الكمي</a> (ص ٤–١٦)</li>
     </ul>
   </section>
-CHAPTERS
+  <section class="sheet chapter" id="ch1">
+    <h2 class="chead">الباب الأول — الأدوات وأساسيات التحليل الكمي <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>أقسام التحليل الكمي.</li><li>خطوات المعايرة وشرط القراءتين.</li><li>كل وحدات التركيز ومعادلات التحويل.</li><li>الوزن المكافئ في الأنواع الثلاثة.</li><li>شروط المادة القياسية الأولية.</li><li>الدلائل واختيارها.</li><li>أدوات المعمل وأرقامها.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التقسيم والمعايرة</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>وصفية / كمية</td><td>الوصفية: نوعية المكونات وفصلها — الكمية: كمية كل مكون</td></tr>
+      <tr><td>الحجمي</td><td>تعادل + أكسدة واختزال + ترسيب</td></tr>
+      <tr><td>الكيميائي الفيزيائي</td><td>كهربي + لوني + كروماتوجرافي (<b>أدق وأكثر حساسية</b>)</td></tr>
+      <tr><td>المعايرة</td><td>حجم معين في <b>دورق مخروطي</b> + المحلول القياسي في <b>سحاحة</b> مضبوطة على <b>صفر</b> + بضع نقط دليل + تنقيط ببطء</td></tr>
+      <tr><td>شرط القبول</td><td><b>قراءتان متتاليتان متفقان في حدود ٠٫١ مل</b>، والدورق على <b>ورق أبيض</b> تحت السحاحة</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> التركيز بمعادلاته</h3>
+    <div class="gt"><table>
+      <tr><th>الوحدة</th><th>المعنى</th></tr>
+      <tr><td>٪</td><td>أجزاء المذاب في <b>١٠٠</b> جزء</td></tr>
+      <tr><td>جم/لتر</td><td>في <b>١٠٠٠</b> جزء</td></tr>
+      <tr><td>المعيار Titer</td><td>في <b>جزء واحد</b></td></tr>
+      <tr><td>ppm</td><td>في <b>مليون</b> جزء</td></tr>
+      <tr><td>الجزيئية M</td><td>الجرامات الجزيئية في لتر</td></tr>
+      <tr><td>العيارية N</td><td>الجرامات المكافئة في لتر</td></tr>
+    </table></div>
+    <div class="note"><b dir="ltr">N = (10 × d × ٪) ÷ الوزن المكافئ</b> &nbsp;|&nbsp; <b dir="ltr">M = (10 × d × ٪) ÷ الوزن الجزيئي</b> &nbsp;|&nbsp; <b dir="ltr">N = M × التكافؤ</b> &nbsp;|&nbsp; <b dir="ltr">Titer = N × الوزن المكافئ</b> &nbsp;|&nbsp; عند التكافؤ <b dir="ltr">N₁V₁ = N₂V₂</b></div>
+    <div class="note"><b>مثال محفوظ:</b> <b dir="ltr">H₂SO₄</b> كثافة ١٫٨٤ و٨٦٪ ← <b dir="ltr">N = (10 × 1.84 × 86) ÷ 49 = 32.29 N</b>.</div>
+
+    <h3 class="sec"><span class="n">٣</span> الوزن المكافئ</h3>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>القسمة على</th><th>أمثلة</th></tr>
+      <tr><td>حامض</td><td>عدد ذرات H القابلة للإحلال</td><td>HCl = <b>٣٦٫٥</b> — H₂SO₄ = ٩٨÷٢ = <b>٤٩</b> — H₃PO₄ ÷ ٣</td></tr>
+      <tr><td>قاعدة</td><td>عدد مجموعات OH⁻</td><td>NaOH = <b>٤٠</b> — Ca(OH)₂ ÷ ٢</td></tr>
+      <tr><td>ملح / ترسيب</td><td><b>التكافؤ</b></td><td>AgCl من NaCl + AgNO₃</td></tr>
+      <tr><td>أكسدة واختزال</td><td><b>عدد الإلكترونات</b></td><td>Fe²⁺→Fe³⁺ ÷ ١ — برمنجانات حامضي ÷ <b>٥</b></td></tr>
+    </table></div>
+    <div class="note"><b>الملح الحامضي</b> (حامض قوي + قاعدة ضعيفة) يُعاير <b>بقاعدة</b> — و<b>الملح القاعدي</b> (قاعدة قوية + حامض ضعيف) يُعاير <b>بحامض</b>. والقوي يتأين <b>تاماً</b> (HCl, HNO₃, H₂SO₄ / NaOH, KOH) والضعيف <b>جزئياً</b> (فورميك، خليك، أكساليك / NH₄OH).</div>
+
+    <h3 class="sec"><span class="n">٤</span> المادة القياسية والدلائل</h3>
+    <div class="note"><b>شروط المادة القياسية الأولية:</b> وزن مكافئ <b>كبير</b> (لتقليل خطأ الوزن) — غير <b>متميعة</b> ولا تتغير أثناء الوزن — عالية <b>النقاوة</b>.</div>
+    <div class="gt"><table>
+      <tr><th>الدليل</th><th>حامضي</th><th>متعادل</th><th>قاعدي</th></tr>
+      <tr><td>فينولفثالين (حامضي)</td><td>عديم اللون</td><td>وردي فاتح</td><td>أحمر قرمزي</td></tr>
+      <tr><td>برتقالي الميثيل (قاعدي)</td><td>أحمر</td><td>برتقالي</td><td>أصفر</td></tr>
+    </table></div>
+    <div class="note">اختيار الدليل من <b>منحنى التعادل</b>: قوي+قوي ← <b>أي دليل</b> — ضعيف+قوي ← دليل <b>حامضي</b> — قوي+ضعيف ← دليل <b>قاعدي</b> — قاعدة ضعيفة+حامض قوي ← <b>مزيج دلائل</b>.</div>
+    <div class="note"><b>redox:</b> برمنجنات = <b>دليل ذاتي</b> — النشا لليود (<b>أزرق غامق</b>) — ثاني فينيل أمين لثاني الكرومات (<b>بنفسجي غامق</b>). ونقطة انتهاء الترسيب: <b>موهر</b> (راسب ملون) — <b>فولهارد</b> (مركب ملون ذائب) — <b>فاجان</b> (أدلة إدمصاص) — <b>التعكير</b>.</div>
+
+    <h3 class="sec"><span class="n">٥</span> الأدوات وأرقامها</h3>
+    <div class="gt"><table>
+      <tr><th>الأداة</th><th>الرقم المهم</th></tr>
+      <tr><td>الميزان الحساس</td><td>يعمل في مدى <b>٠٫٠٠١ – ٠٫٠٠٠١ جم</b>؛ وزن دقيق للرقم الرابع العشري (٠٫١ مجم)</td></tr>
+      <tr><td>الركاب</td><td>يزن <b>٠٫٠١ جم</b></td></tr>
+      <tr><td>نقطة الارتكاز</td><td>مثال: (١٥٫٨ + ٥٫٢) ÷ ٢ = <b>١٠٫٥</b></td></tr>
+      <tr><td>الدورق المعياري</td><td><b>٥–١٠٠ مل</b> ويصل إلى <b>لتر</b>، وعلامة واحدة على الرقبة</td></tr>
+      <tr><td>الماصة</td><td>من <b>٠٫١ مل</b> إلى أكثر — Mohr / volumetric / serological / Ostwald-Folin</td></tr>
+      <tr><td>السحاحة</td><td>مدرجة إلى <b>٥٠</b> أو <b>٢٥ مل</b>، ١٠ أقسام ← <b>٠٫١ مل</b>، وبدقة <b>٠٫٠٥ مل</b></td></tr>
+      <tr><td>المجفف</td><td>مادة ماصة للرطوبة مثل <b>كلوريد الكالسيوم</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه بنكرر المعايرة لحد ما قراءتين يتفقوا في ٠٫١ مل؟</summary><p class="ans">الإجابة: لأن أي خطأ في القراءة أو في نقطة النهاية بيظهر كفرق بين القراءتين؛ اتفاقهم في حدود ٠٫١ مل معناه إن النتيجة ثابتة.<span class="why">ليه: الكتاب ص ٥.</span></p></details>
+    <details class="qq"><summary>إيه الفرق بين الوزن الجزيئي والوزن المكافئ؟</summary><p class="ans">الإجابة: الوزن الجزيئي مجموع الأوزان الذرية وثابت للمركب، أما الوزن المكافئ فيتغير بنوع التفاعل: ÷ عدد ذرات H للحمض، ÷ OH للقاعدة، ÷ التكافؤ للملح، ÷ عدد الإلكترونات في redox.<span class="why">ليه: الكتاب ص ٩–١١.</span></p></details>
+    <details class="qq"><summary>ليه الفينولفثالين بيتحسب دليل حامضي؟</summary><p class="ans">الإجابة: لأنه بيفقد بروتون ويتأين في الوسط القاعدي، فلونه في الحالة المتأينة (وردي/أحمر) مختلف عن غير المتأينة (عديم اللون).<span class="why">ليه: الكتاب ص ١١.</span></p></details>
+    <details class="qq"><summary>ليه بنبدأ بأكبر صنج في الوزن؟</summary><p class="ans">الإجابة: لتوفير وقت الوزن، ثم ننزل للصنج الأصغر لحد ما يبقى الفرق حوالي ٠٫٠١ جم ونكمّل بالركاب.<span class="why">ليه: الكتاب ص ١٣.</span></p></details>
+    <details class="qq"><summary>إمتى أستخدم دليل ذاتي؟</summary><p class="ans">الإجابة: لما يكون المحلول المنقَّط نفسه ملون ويتغير لونه بعد التكافؤ، زي البرمنجنات اللي أول زيادة منها بتلوّن المحلول وردي فاتح.<span class="why">ليه: الكتاب ص ١٢.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=100" defer></script>
-<script src="menu.js?v=100" defer></script>
+<script src="app.js?v=105" defer></script>
+<script src="menu.js?v=105" defer></script>
 </body>
 </html>
