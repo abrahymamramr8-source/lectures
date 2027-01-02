@@ -594,6 +594,13 @@ html.fs-sm .wrap,html.fs-sm main{zoom:.93}
   box-shadow:0 8px 20px #00000080;
 }
 
+/* إظهار/إخفاء شريط الأقسام — الاختيار محفوظ زي الوضع الليلي */
+@media(min-width:1100px){
+  body.tk-hasrail.tk-railoff .tk-rail{display:none}
+  body.tk-hasrail.tk-railoff .tk-railhead{display:none}
+  body.tk-hasrail.tk-railoff .tk-railbtn{display:block}
+  body.tk-hasrail.tk-railoff .wrap{padding-right:0}
+}
 @media(min-width:1100px){
   body.tk-hasrail .tk-rail{display:flex}
   body.tk-hasrail .tk-railhead{display:flex}

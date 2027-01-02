@@ -264,10 +264,33 @@
     }, { passive: true });
     spy();
 
+    /* إظهار/إخفاء الشريط: الاختيار بيتحفظ في localStorage زي الوضع الليلي */
+    var LS_RAIL = 'thakirli.rail.v1';
+    var desk = window.matchMedia ? window.matchMedia('(min-width:1100px)') : null;
+    function railPref() { try { return localStorage.getItem(LS_RAIL); } catch (e) { return null; } }
+    function setRailPref(v) { try { localStorage.setItem(LS_RAIL, v); } catch (e) {} }
+    function applyRailPref() {
+      var off = railPref() === 'off' && (!desk || desk.matches);
+      if (off) document.body.classList.add('tk-railoff');
+      else document.body.classList.remove('tk-railoff');
+      railBtn.setAttribute('aria-expanded', off ? 'false' : 'true');
+    }
+    applyRailPref();
+    if (desk) {
+      if (desk.addEventListener) desk.addEventListener('change', applyRailPref);
+      else if (desk.addListener) desk.addListener(applyRailPref);
+    }
+
     function openRail() { rail.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('tk-lock'); }
     function closeRail() { rail.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('tk-lock'); }
-    railBtn.addEventListener('click', openRail);
-    rail.querySelector('.tk-x').addEventListener('click', closeRail);
+    railBtn.addEventListener('click', function () {
+      if (desk && desk.matches) { setRailPref('on'); applyRailPref(); }
+      else openRail();
+    });
+    rail.querySelector('.tk-x').addEventListener('click', function () {
+      if (desk && desk.matches) { setRailPref('off'); applyRailPref(); }
+      else closeRail();
+    });
     scrim.addEventListener('click', closeRail);
     list.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a') : null;
