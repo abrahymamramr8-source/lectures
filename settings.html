@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,6 +17,7 @@
 <script src="pwa.js" defer></script>
 <script src="app.js" defer></script>
 <script src="menu.js" defer></script>
+<script src="counter.js?v=28" defer></script>
 </head>
 <body class="hub app">
 <header>
@@ -46,6 +47,14 @@
     <button class="ap-btn ghost" id="stWhyAfter" type="button">بعد ما أجاوب بس</button>
   </div>
   <p class="ap-empty" id="stWhyNote"></p>
+</section>
+<section class="ap-card">
+  <h2 class="ap-h">عدد الفتحات</h2>
+  <p class="ap-empty" id="stCount">بيتحسب…</p>
+  <div class="ap-row">
+    <button class="ap-btn ghost" id="stCountToggle" type="button">جهازي مش محسوب</button>
+  </div>
+  <p class="ap-empty" id="stCountNote"></p>
 </section>
 <section class="ap-card">
   <h2 class="ap-h">بياناتي</h2>
@@ -106,6 +115,31 @@ document.addEventListener('DOMContentLoaded',function(){
   arm(document.getElementById('stClearFav'),'متأكد؟ اضغط تاني',function(){ A.write(K.fav,[]); });
   arm(document.getElementById('stClearPlan'),'متأكد؟ اضغط تاني',function(){ A.write(K.plan,[]); });
 })();
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var C = window.SketchCounter; if(!C) return;
+  var box = document.getElementById('stCount');
+  var note = document.getElementById('stCountNote');
+  var tg = document.getElementById('stCountToggle');
+  function paint(){
+    var ex = C.excluded();
+    tg.textContent = ex ? 'جهازي مش محسوب — اضغط عشان يتحسب' : 'جهازي بيتحسب — اضغط عشان يتشال';
+    tg.classList.toggle('on', ex);
+    note.textContent = ex
+      ? 'فتحات جهازك مش بتتحسب. العدد اللي فوق فتحات باقي الأجهزة.'
+      : 'جهازك بقى بيتحسب معاهم من الفتحة الجاية.';
+  }
+  function show(t, p){
+    var parts = [];
+    if (t !== null) parts.push('فتحات التطبيق: ' + t);
+    if (p !== null) parts.push('فتحات الصفحة دي: ' + p);
+    box.textContent = parts.length ? parts.join(' · ') : 'مش متاح دلوقتي.';
+  }
+  tg.addEventListener('click', function(){ C.setExcluded(!C.excluded()); paint(); });
+  paint();
+  C.total(function(t){ C.page(function(p){ show(t, p); }); });
 });
 </script>
 </main>

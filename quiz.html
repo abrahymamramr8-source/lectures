@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,6 +17,7 @@
 <script src="pwa.js" defer></script>
 <script src="app.js" defer></script>
 <script src="menu.js" defer></script>
+<script src="counter.js?v=28" defer></script>
 </head>
 <body class="hub app">
 <header>
@@ -29,6 +30,7 @@
   <div class="ap-row">
     <select id="qzSub" class="ap-input">
       <option value="insects">حشرات</option>
+      <option value="genetics">وراثة</option>
       <option value="general">باقي المواد</option>
     </select>
     <select id="qzCh" class="ap-input"></select>
@@ -68,9 +70,9 @@ document.addEventListener('DOMContentLoaded',function(){
   var data=null, qs=[], i=0, right=0, timer=null, left=0, secs=45, sub='insects', ch='';
   var CH={1:'أهمية الحشرات',2:'الهيكل الخارجي',3:'تحاليق مناطق الجسم',4:'عادات التغذية',5:'الحركة',6:'التنفس',7:'الجهاز الدوري',8:'الجهاز الهضمي',9:'الإخراج',10:'الجهاز العصبي',11:'أعضاء الحس',12:'التكون والتبدل الشكلي',13:'الغدد غير الصماء',14:'الجهاز التناسلي'};
   function load(subject, cb){
-    var src = subject==='insects' ? 'insects-questions.js' : 'questions.js';
+    var src = subject==='insects' ? 'insects-questions.js' : (subject==='genetics' ? 'genetics-questions.js' : 'questions.js');
     var s=document.createElement('script');
-    s.src=src+'?v=27';
+    s.src=src+'?v=28';
     s.onload=function(){ cb(window.QUESTIONS||[]); };
     s.onerror=function(){ cb([]); };
     document.head.appendChild(s);
@@ -154,7 +156,7 @@ document.addEventListener('DOMContentLoaded',function(){
       '<div><b>'+(qs.length-right)+'</b><span>غلط</span></div>'+
       '<div><b>'+pct+'%</b><span>النسبة</span></div>';
     var hist=A.quizzes();
-    hist.unshift({t:Date.now(), sub:sub==='insects'?'حشرات':'باقي المواد', ch:ch?('الباب '+ch):'كل الأبواب', right:right, total:qs.length, pct:pct});
+    hist.unshift({t:Date.now(), sub:sub==='insects'?'حشرات':(sub==='genetics'?'وراثة':'باقي المواد'), ch:ch?('الباب '+ch):'كل الأبواب', right:right, total:qs.length, pct:pct});
     A.write(K.quiz, hist.slice(0,30));
     drawHist();
   }
