@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=62" defer></script>
+<script src="counter.js?v=63" defer></script>
 </head>
 <body class="read">
 
@@ -38,6 +38,7 @@
       <li><a href="#l2">الدرس العملي الثاني — تحليل الوراثة الكلاسيكية في نبات الذرة</a></li>
       <li><a href="#l3">الدرس العملي الثالث — تجارب التفوّق الوراثي في الذرة</a></li>
       <li><a href="#l4">الدرس العملي الرابع — التجارب الوراثية المندلية على الدروسوفيلا</a></li>
+      <li><a href="#l5">الدرس العملي الخامس — تحليل الوراثة المرتبطة بالجنس في الدروسوفيلا</a></li>
     </ul>
   </section>
     <section class="sheet chapter" id="l1">
@@ -255,12 +256,49 @@
       <h3 class="sec"><span class="n">٧</span> ليه إناث عذارى؟</h3>
       <p>الأنثى الملقحة تخزّن الأمشاج الحية لعدة أيام، فالطريقة الوحيدة لضمان التحكم في التهجين هي استخدام إناث عذارى غير ملقحة، وتبقى عذراء لمدة 8 ساعات بعد الفقس حتى في وجود الذكور.</p>
     </section>
+    <section class="sheet chapter" id="l5">
+      <h2 class="chead">الدرس العملي الخامس — تحليل الوراثة المرتبطة بالجنس في الدروسوفيلا <span class="pg">أهم النقط</span></h2>
+      <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>معنى الوراثة المرتبطة بالجنس والتصالبية.</li><li>الطفرات الثلاث ونوع كل واحدة.</li><li>الفرق بين تجربة تبدأ بأم حاملة وتجربة تبدأ بأم برية.</li><li>عدد الطرز ودرجات الحرية في كل جدول.</li></ul></div>
+
+      <h3 class="sec"><span class="n">١</span> الطفرات الثلاث</h3>
+      <div class="gt"><table>
+        <tr><th>الطفرة</th><th>النوع</th><th>ملاحظة</th></tr>
+        <tr><td>لون الجسم الأصفر <span dir="ltr">Yellow body</span></td><td>متنحية مرتبطة بالجنس</td><td>تُظهر الوراثة التصالبية</td></tr>
+        <tr><td>العين البيضاء <span dir="ltr">White eye</span></td><td>متنحية مرتبطة بالجنس</td><td>تماثل في سلوكها الأصفر</td></tr>
+        <tr><td>العين القضيبية <span dir="ltr">Club eye</span></td><td>سائدة مرتبطة بالجنس</td><td>تسلك عكس الطفرتين السابقتين</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٢</span> التجارب ونتائجها</h3>
+      <div class="gt"><table>
+        <tr><th>التجربة</th><th>الآباء</th><th>الجيل الأول</th><th>طرز الجيل الثاني</th><th>درجات الحرية</th></tr>
+        <tr><td>أصفر ١</td><td>أنثى صفراء × ذكر رمادي</td><td>ذكور صفراء، إناث رمادية</td><td>4</td><td>3</td></tr>
+        <tr><td>أصفر ٢</td><td>أنثى رمادية × ذكر أصفر</td><td>الكل رمادي</td><td>3</td><td>2</td></tr>
+        <tr><td>أبيض ١</td><td>أنثى بيضاء × ذكر أحمر</td><td>إناث حمراء، ذكور بيضاء</td><td>4</td><td>3</td></tr>
+        <tr><td>أبيض ٢</td><td>أنثى حمراء × ذكر أبيض</td><td>الكل أحمر</td><td>3</td><td>2</td></tr>
+        <tr><td>قضيبي ١</td><td>أنثى قضيبية × ذكر مستدير</td><td>الكل قضيبي</td><td>3</td><td>2</td></tr>
+        <tr><td>قضيبي ٢</td><td>أنثى مستديرة نقية × ذكر قضيبي</td><td>بنات قضيبية، أبناء مستديرة</td><td>4</td><td>3</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٣</span> الوراثة التصالبية</h3>
+      <p>في التجربتين الأوليين للطفرتين المتنحيتين تظهر الصفة في <b>الأبناء الذكور</b> وتختفي في <b>البنات</b>، لأن الأب يعطي بناته كروموسومه السائد والأم تعطي أبناءها كروموسومها الحامل للطفرة. وهذا هو معنى <b>الوراثة التصالبية</b>.</p>
+
+      <h3 class="sec"><span class="n">٤</span> القيم الحرجة</h3>
+      <div class="gt"><table>
+        <tr><th>عدد الطرز</th><th>درجات الحرية</th><th>القيمة الحرجة 0.05</th></tr>
+        <tr><td>4</td><td>3</td><td>7.81</td></tr>
+        <tr><td>3</td><td>2</td><td>5.99</td></tr>
+        <tr><td>2</td><td>1</td><td>3.841</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٥</span> قاعدة سريعة</h3>
+      <p>لو الأم هي اللي بتحمل الصفة (متنحية) والأب سائد ← البنات سائدة والأبناء متنحون. ولو الأم سائدة والأب متنحٍ ← الكل سائد في الجيل الأول. ولو الصفة سائدة مرتبطة بالجنس ← الأب القضيبي يعطي بناته الصفة وأبناءه لا يأخذونها منه.</p>
+    </section>
 </main>
 
 <a class="back" href="genetics.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=62" defer></script>
-<script src="menu.js?v=62" defer></script>
+<script src="app.js?v=63" defer></script>
+<script src="menu.js?v=63" defer></script>
 </body>
 </html>
