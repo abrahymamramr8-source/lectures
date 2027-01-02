@@ -188,6 +188,7 @@
     if (!chs.length) return;
 
     document.body.classList.add('tk-hasrail');
+    if (!document.querySelector('.wrap')) document.body.classList.add('tk-nwrap');
     var railBtn = el('button', 'tk-railbtn', '☰ أقسام الباب');
     railBtn.type = 'button';
     document.body.appendChild(railBtn);
