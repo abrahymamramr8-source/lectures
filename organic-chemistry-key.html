@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=89">
+<link rel="stylesheet" href="style.css?v=90">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=89" defer></script>
+<script src="counter.js?v=90" defer></script>
 <style>
 /* كيمياء عضوية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -45,6 +45,7 @@
       <li><a href="#ch4">الباب الرابع — الكحولات</a></li>
       <li><a href="#ch5">الباب الخامس — كيمياء مجموعة الكربونيل</a></li>
       <li><a href="#ch6">الباب السادس — الأحماض الكربوكسيلية الأليفاتية</a></li>
+      <li><a href="#ch7">الباب السابع — الأمينات الأليفاتية</a></li>
     </ul>
   </section>
 CHAPTERS
@@ -677,12 +678,92 @@ CHAPTERS
     <details class="qq"><summary>ليه كلوريد الأسيل ما يذوبش في الماء؟</summary><p class="ans">الإجابة: لأنه يتفاعل معه بشدة (تحلل مائي) بدل ما يذوب.<span class="why">ليه: الكتاب ص ١٤٧ ينص على ذلك.</span></p></details>
     <details class="qq"><summary>إزاي أحوّل حمض لكحول أولي من غير ما أقف عند الألدهيد؟</summary><p class="ans">الإجابة: بـLiAlH₄؛ التفاعل يمر بالألدهيد لكن لا يمكن إيقافه عنده لأن الألدهيد يُختزل أسهل من الحمض.<span class="why">ليه: الكتاب ص ١٤٦ يذكر ذلك صراحة.</span></p></details>
   </section>
+  <section class="sheet chapter" id="ch7">
+    <h2 class="chead">الباب السابع — الأمينات الأليفاتية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>التقسيم إلى ١° و٢° و٣° وأليفاتي/عطري.</li><li>التسمية وأولوية المجاميع.</li><li>الروابط الهيدروجينية والغليان.</li><li>القاعدية وترتيبها.</li><li>خمس طرق تحضير.</li><li>التفاعلات واختبار هينسبرغ.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التركيب والتقسيم</h3>
+    <div class="note">الأمين = <b>أمونيا</b> بُدِّل فيها هيدروجين بـ<b>ألكيل</b> أو <b>أريل</b>. والنيتروجين <b dir="ltr">sp³</b> <b>هرمي</b>، زاوية <b dir="ltr">C–N–C</b> نحو <b dir="ltr">108°–109°</b>، والزوج الوحيد في الرأس الرابع.</div>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>عدد الهيدروجينات المستبدلة</th></tr>
+      <tr><td>أولي <b>١°</b></td><td><b>واحد</b></td></tr>
+      <tr><td>ثانوي <b>٢°</b></td><td><b>اثنان</b></td></tr>
+      <tr><td>ثالثي <b>٣°</b></td><td><b>ثلاثة</b></td></tr>
+    </table></div>
+    <div class="note"><b>أليفاتي</b> = كل ما على النيتروجين <b>ألكيل</b>. <b>عطري</b> = واحد أو أكثر منها <b>أريل</b>.</div>
+
+    <h3 class="sec"><span class="n">٢</span> التسمية</h3>
+    <div class="gt"><table>
+      <tr><th>النظام</th><th>القاعدة</th></tr>
+      <tr><td>شائع</td><td>ترتيب <b>أبجدي</b> لبدائل الألكيل + <b dir="ltr">-amine</b> (إيثيل ميثيل أمين)</td></tr>
+      <tr><td>IUPAC</td><td>حذف <b dir="ltr">-e</b> من أطول ألكان + <b dir="ltr">-amine</b> + رقم الموضع</td></tr>
+      <tr><td>على النيتروجين</td><td>رقم الموضع <b dir="ltr">N</b></td></tr>
+      <tr><td>غير رئيسية</td><td>بادئة <b dir="ltr">amino</b></td></tr>
+    </table></div>
+    <div class="note"><b>الأولوية:</b> أحماض <b>&gt;</b> ألدهيدات <b>&gt;</b> كيتونات <b>&gt;</b> كحولات <b>&gt;</b> أمينات.</div>
+
+    <h3 class="sec"><span class="n">٣</span> التشابه</h3>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>سببه</th></tr>
+      <tr><td>سلسلي</td><td>اختلاف سلسلة الكربون</td></tr>
+      <tr><td>موضعي</td><td>اختلاف موضع مجموعة الأمين (١°/٢°/٣°)</td></tr>
+      <tr><td>داخلي <span dir="ltr">metamerism</span></td><td>في <b>الثانوية</b>: موضع المجموعة داخل السلسلة</td></tr>
+      <tr><td>اختلاف مجموعة الألكيل</td><td>يغيّر <b>نوع</b> الأمين</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> الخواص الفيزيائية</h3>
+    <div class="gt"><table>
+      <tr><th>الخاصية</th><th>التفصيل</th></tr>
+      <tr><td><b>الروابط الهيدروجينية</b></td><td><b>١°</b> و<b>٢°</b> نعم، و<b>٣° لا</b> (لا هيدروجين على النيتروجين)</td></tr>
+      <tr><td><b>الغليان</b></td><td>حمض <b>&gt;</b> كحول <b>&gt;</b> أمين <b>١°</b>/<b>٢°</b> <b>&gt;</b> أمين <b>٣°</b> ≈ ألكان — لأن <b dir="ltr">N–H</b> أقل قطبية وأضعف من <b dir="ltr">O–H</b></td></tr>
+      <tr><td><b>الذوبان</b></td><td>الثلاثة تكوّن روابط هيدروجينية <b>مع الماء</b>؛ والمنخفض الوزن يذوب</td></tr>
+      <tr><td><b>الرائحة</b></td><td>حادة نفاذة (مثل الأمونيا) للمنخفض، و<b>سمك متعفن</b> للأعلى</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> القاعدية</h3>
+    <div class="note">تعتمد على <b>توافر</b> الزوج الوحيد: <b>الرنين يقلله</b> و<b>الإيحائي الدافع يزيده</b>. و<b dir="ltr">pKb</b> للأليفاتية <b>٣–٤</b> (أقوى قليلاً من الأمونيا).</div>
+    <div class="gt"><table>
+      <tr><th>الوسط</th><th>الترتيب</th></tr>
+      <tr><td>غازي</td><td><b dir="ltr">NH₃ &lt; RNH₂ &lt; R₂NH &lt; R₃N</b></td></tr>
+      <tr><td>مائي</td><td><b dir="ltr">NH₃ &lt; R₃N &lt; RNH₂ &lt; R₂NH</b> (الثانوي الأقوى)</td></tr>
+    </table></div>
+    <div class="note">الأمينات <b>العطرية</b> أضعف بكثير، والمجاميع <b>الساحبة</b> (هالوجين، نيترو، كربونيل) تُضعف القاعدة.</div>
+
+    <h3 class="sec"><span class="n">٦</span> التحضير — ٥ طرق</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>المفتاح</th></tr>
+      <tr><td><b>ألكلة مباشرة</b></td><td><b dir="ltr">NH₃ + R–X</b> ← أمين أولي + ملح؛ <b>تلوث</b> بالثانوي والثالثي والرباعي، ويُقلَّل بزيادة الأمونيا</td></tr>
+      <tr><td><b>الأزيد</b></td><td><b dir="ltr">N₃⁻ + R–X</b> ← ألكيل أزيد ← اختزال بـ<b dir="ltr">Na/كحول</b> أو <b dir="ltr">LiAlH₄</b>؛ <b>الأزيدات متفجرة</b></td></tr>
+      <tr><td><b>غابرييل</b></td><td>أنيون <b>الفثاليميد</b> + <b dir="ltr">R–X</b> (<b dir="ltr">S<sub>N</sub>2</b>) ← تحلل مائي ← <b>أمين أولي نقي</b></td></tr>
+      <tr><td><b>اختزال</b></td><td>نيترو (Fe/Zn/Sn + HCl) ← أنيلين؛ <b>أمينة اختزالية</b> للكربونيل مع أمين؛ نتريل/أوكسيم/أميد بـ<b dir="ltr">LiAlH₄</b> أو هدرجة</td></tr>
+      <tr><td><b>هوفمان</b></td><td>أميد أولي + <b dir="ltr">Br₂/Cl₂</b> + وسط <b>قلوي</b> ← أمين أولي <b>حصري</b> بعدد كربون أقل</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> التفاعلات</h3>
+    <div class="gt"><table>
+      <tr><th>التفاعل</th><th>الناتج</th></tr>
+      <tr><td>كقاعدة بروتون</td><td><b>ملح أمونيوم</b></td></tr>
+      <tr><td>مع ألدهيد/كيتون</td><td><b>إيمين</b> <span dir="ltr">C=N–Z</span></td></tr>
+      <tr><td>مع هاليد ألكيل (فائض)</td><td>ألكلة متسلسلة حتى <b>الملح الرباعي</b></td></tr>
+      <tr><td>مع كلوريد حمض / حمض كربوكسيلي</td><td><b>أميد</b> — و<b>٣° لا يتفاعل</b></td></tr>
+      <tr><td>مع كلوريد السلفونيل</td><td><b>هينسبرغ</b>: <b>١°</b> يذوب في القلويات، <b>٢°</b> لا يذوب، <b>٣°</b> لا يتفاعل</td></tr>
+      <tr><td>مع <b dir="ltr">CS₂</b></td><td>يتفاعل مع <b>١°</b> و<b>٢°</b> فقط</td></tr>
+      <tr><td><b>H₂O₂</b></td><td><b>١°</b> ← ألكيل هيدروكسيل أمين؛ <b>٢°</b> ← داي ألكيل هيدروكسيل أمين؛ <b>٣°</b> ← أكسيد نيتروجين ثلاثي الألكيل</td></tr>
+      <tr><td><b>KMnO₄</b></td><td><b>١°</b> ← رابطة مزدوجة أو مشتق نيترو؛ <b>٢°</b> ← رباعي ألكيل هيدرازين؛ <b>٣° لا يتأكسد</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٨</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه الأمين الثالثي غليانه أقل من الأولي؟</summary><p class="ans">الإجابة: لأنه لا يحمل هيدروجيناً على النيتروجين فلا يكوّن روابط هيدروجينية مع نفسه، فيقترب غليانه من الألكان المماثل.<span class="why">ليه: الكتاب ص ١٦٥ ينص على ذلك.</span></p></details>
+    <details class="qq"><summary>ليه الأمين الثانوي أقوى قاعدة من الثالثي في الماء؟</summary><p class="ans">الإجابة: لأن أيون الأمونيوم الثانوي أكثر استقراراً بالترطيب من الثالثي، فأقل عدد من مجموعات الألكيل الكارهة للماء يعطي ترطيباً أفضل.<span class="why">ليه: الكتاب ص ١٦٦ يعطي ترتيب الماء NH₃ &lt; R₃N &lt; RNH₂ &lt; R₂NH.</span></p></details>
+    <details class="qq"><summary>إمتى أستخدم غابرييل بدل الألكلة المباشرة؟</summary><p class="ans">الإجابة: لما أكون عايز أميناً أولياً نقياً من غير ثانوي وثالثي.<span class="why">ليه: النيتروجين في الفثاليميد بعد الألكلة لا يحمل هيدروجيناً فيتوقف التفاعل.</span></p></details>
+    <details class="qq"><summary>إزاي أفرّق بين أمين أولي وثانوي وثالثي في المعمل؟</summary><p class="ans">الإجابة: باختبار هينسبرغ بكلوريد بنزين السلفونيل: الأولي يعطي سلفوناميد يذوب في القلويات، والثانوي سلفوناميد لا يذوب، والثالثي لا يتفاعل.<span class="why">ليه: الكتاب ص ١٧٢.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="organic-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=89" defer></script>
-<script src="menu.js?v=89" defer></script>
+<script src="app.js?v=90" defer></script>
+<script src="menu.js?v=90" defer></script>
 </body>
 </html>
