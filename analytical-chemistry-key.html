@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=103">
+<link rel="stylesheet" href="style.css?v=104">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=103" defer></script>
+<script src="counter.js?v=104" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -736,12 +736,95 @@
     <details class="qq"><summary>ليه قانون بيير بيتكسر في التركيزات العالية؟</summary><p class="ans">الإجابة: لأن ε بيعتمد على معامل الانكسار n، وفي التركيزات العالية n بيتغير مع التركيز، وللتصحيح بنعوّض بـεn²/(n²+2)² بدل ε.<span class="why">ليه: الكتاب ص ١٧٧.</span></p></details>
   </section>
 
+
+  <section class="sheet chapter" id="ch8">
+    <h2 class="chead">الباب الثامن — التحليل الكروماتوجرافي <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>تعريف الكروماتوجرافي والطوران.</li><li>الأقسام الخمسة وقوة الفصل في كل قسم.</li><li>المصطلحات: K وt_R وR_f وR.</li><li>العمود وعوامله الستة.</li><li>الورق: الخطوط والطرق الأربع.</li><li>TLC والفرق عن العمود.</li><li>GC: GLC/GSC والجهاز والكشافات.</li><li>HPLC ومكوناته.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأساس والأقسام</h3>
+    <div class="note"><b>الكروماتوجرافي:</b> فصل وتنقية مخلوط بتوزيع مكوناته بين <b>طور ثابت</b> (صلب/سائل) و<b>طور متحرك</b> (سائل/غاز). <b>تسويت ١٩٠٣</b> فصل صبغات نباتية على عمود كربونات كالسيوم؛ والاسم = <b>chroma</b> (لون) + <b>graphic</b> (رسم).</div>
+    <div class="gt"><table>
+      <tr><th>القسم</th><th>قوة الفصل</th><th>مفتاح</th></tr>
+      <tr><td>امتزاز Adsorption</td><td>قوى الامتزاز</td><td>ألومينا / سيليكا جيل</td></tr>
+      <tr><td>توزيع Partition</td><td>معامل التوزيع</td><td>سائل على دعامة صلبة</td></tr>
+      <tr><td>تبادل أيوني Ion exchange</td><td>تبادل الأيونات</td><td>راتنج في عمود</td></tr>
+      <tr><td>استبعاد جزيئي</td><td>حجم الجزيء</td><td>مسام الجل — الكبير أسرع</td></tr>
+      <tr><td>ارتباط Affinity</td><td>ارتباط نوعي</td><td><b>الأقوى</b> — خطوة واحدة (جسم مضاد + تغيير pH)</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> المصطلحات بالأرقام</h3>
+    <div class="gt"><table>
+      <tr><th>المصطلح</th><th>النقطة</th></tr>
+      <tr><td>الطور المتحرك</td><td>يحمل العينة في اتجاه معين</td></tr>
+      <tr><td>معامل التوزيع K</td><td><b>تركيز المذاب في الثابت ÷ تركيزه في المتحرك</b></td></tr>
+      <tr><td>زمن الاحتجاز t_R</td><td>من <b>الحقن</b> حتى <b>قمة المنحنى</b></td></tr>
+      <tr><td>حجم الاحتجاز</td><td>حجم الغاز من الحقن حتى القمة (في GC)</td></tr>
+      <tr><td><b>R_f</b></td><td>مسافة المذاب ÷ مسافة المذيب (من الخط القاعدي للخط الأمامي)</td></tr>
+      <tr><td>الكروماتوجرام</td><td>الرسم الناتج من الكشاف على صورة <b>قمم</b></td></tr>
+      <tr><td>Resolution R</td><td><b dir="ltr">R = 2[(t<sub>R</sub>)<sub>B</sub> − (t<sub>R</sub>)<sub>A</sub>] / (W<sub>A</sub> + W<sub>B</sub>)</b></td></tr>
+      <tr><td>تحضيري / تحليلي</td><td>Preparative = تنقية كميات كافية ثم تقدير — Analytical = تقدير التركيز</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> العمود والورق وTLC</h3>
+    <div class="note"><b>العمود:</b> زجاج + مادة مادصة (<b>سيليكا جيل، ألومينا، فلورسيل، سلليت</b>)؛ هدفه <b>تحضيري</b>. وعوامله الستة: طبيعة المادة المادصة (حجم الحبيبات/المساحة/القطبية) — طبيعة المذيب (قطبية/لزوجة) — طبيعة المادة المذابة — <b>معدل السريان</b> — <b>هندسة التعبئة</b> — <b>درجة الحرارة</b>.</div>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>الورق</th><th>TLC</th></tr>
+      <tr><td>الطور الثابت</td><td>ورق <b>سليلوز</b></td><td>طبقة رقيقة: أكسيد ألومنيوم/سيليكا/ألومينا/تربة دياتومية/سليكات ماغنسيوم</td></tr>
+      <tr><td>الميكانيكية</td><td><b>توزيع</b></td><td>إدمصاص أو تجزئة حسب المذيب</td></tr>
+      <tr><td>الخطوط</td><td>قاعدي <b>٣ سم</b> — أمامي <b>١٥ سم</b> — نقط ببعد <b>٣ سم</b></td><td>تنقيط على <b>١–٢ سم</b> من الحرف القاعدي</td></tr>
+      <tr><td>الطرق</td><td>صاعدة / هابطة / ذات اتجاهين <b>٩٠°</b> / دائرية</td><td>تنك محكم — وضع <b>قائم</b></td></tr>
+      <tr><td>السرعة</td><td>أبطأ</td><td><b>٥ دقائق</b></td></tr>
+      <tr><td>الكمية</td><td>—</td><td><b>نقطة واحدة</b> تكفي</td></tr>
+    </table></div>
+    <div class="note">مذيب TLC: <b>مائي</b> للمركبات القطبية (تجزئة) و<b>لامائي</b> لغير القطبية (إدمصاص). والأكثر امتزازاً يتحرك <b>أبطأ</b>.</div>
+
+    <h3 class="sec"><span class="n">٤</span> الكروماتوجرافي الغازي</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>يكشف كميات</td><td>عدة <b>بيكروجرامات</b> (<b dir="ltr">10⁻¹² جم</b>)</td></tr>
+      <tr><td>النوعان</td><td><b>GLC</b> (طور ثابت سائل على دعامة) — <b>GSC</b> (طور ثابت صلب)</td></tr>
+      <tr><td>الغاز الحامل</td><td>نيتروجين/هيدروجين/هيليوم/أرجون؛ ضغط الجهاز <b>٤٠ رطل/بوصة²</b> بدل ١٣٠٠–١٤٠٠</td></tr>
+      <tr><td>مقياس السريان</td><td><b>صفر – ٢٠٠ مل/دقيقة</b></td></tr>
+      <tr><td>حجم العينة</td><td><b>١–١٠ ميكروليتر</b> — حقن <b>On column</b> أو <b>Off column</b></td></tr>
+      <tr><td>العمود</td><td>صلب غير قابل للصدأ/زجاج/نحاس/تفلون/ألومنيوم؛ أشكال: ملفوف/شعري/<b>U</b>؛ نصف القطر <b>٠٫٠٦–٠٫٢٥ بوصة</b>، الطول حتى <b>مئات الأمتار</b></td></tr>
+      <tr><td>معبأ / شعري</td><td>المعبأ سعته <b>أكبر</b>؛ وللشعري نستخدم <b>مجزئ الغازات</b></td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>الكشاف</th><th>لماذا</th><th>حساسية</th></tr>
+      <tr><td><b>TCD</b></td><td>أسلاك تسخن، تغير المقاومة — أشهر وأشمل لكن غير متخصص وغير حساس للأعمدة الشعرية</td><td><b>1 ng</b></td></tr>
+      <tr><td><b>FID</b></td><td>تأين باللهب — أي مادة عضوية، بسيط وثابت</td><td><b>100 pg</b></td></tr>
+      <tr><td><b>ECD</b></td><td>تريتيوم/نيكل مشع وأشعة β — للهالوجينات والنترو</td><td><b>50 fg</b></td></tr>
+      <tr><td><b>FPD</b></td><td>كيمولومنسنس في اللهب — للفوسفور <b>٥٢٦ nm</b> والكبريت <b>٣٩٤ nm</b></td><td><b>100 pg</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> HPLC</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>الهدف</td><td>أفضل تحليل في <b>أقل فترة</b> مع كفاءة فصل عالية</td></tr>
+      <tr><td>استخداماته</td><td>متبقيات المبيدات، الأحماض الأمينية، الكربوهيدرات، الفيتامينات، السموم، والمركبات المتشابهة</td></tr>
+      <tr><td>العمود</td><td>لدائن أو صلب غير قابل للصدأ؛ قطر <b>٢–٣ مم</b> (و٢–٦ في موضع آخر)؛ <b>مستقيم</b>؛ تعبئة <b>جافة</b></td></tr>
+      <tr><td>السريان</td><td><b>٣٠–١٢٠ مل/دقيقة</b> بمضخات ضغط</td></tr>
+      <tr><td>حجم العينة</td><td><b>٠٫٠٠١–٠٫٥ مل</b></td></tr>
+      <tr><td>المكونات</td><td>خزان المذيب — نظام الضخ — نظام الحقن — الأعمدة — الكشاف — المسجل</td></tr>
+      <tr><td>المضخات</td><td>دافعة للسائل / دافعة للغاز / كابسة ميكانيكية / حاقنة</td></tr>
+      <tr><td>الحقن</td><td>حقنة عالية الضغط / <b>خية العينة</b> / إيقاف التدفق</td></tr>
+      <tr><td>الكشاف الأشهر</td><td><b>UV</b> يبدأ عند <b>٢٥٤ nm</b>، مع IR وFID ومعامل الانكسار</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه الكروماتوجرافي أحسن من الترشيح والتقطير؟</summary><p class="ans">الإجابة: لأن الطرق التقليدية بتاخد وقت وكواشف كتير وبيفقد جزء من المادة، والمركبات البيولوجية زي بروتينات الدم بتتغير؛ أما الكروماتوجرافي فسريع وسهل وب يحافظ على كيان المركبات.<span class="why">ليه: الكتاب ص ١٩٦.</span></p></details>
+    <details class="qq"><summary>إيه أسرع قسم في الفصل الجزيئي وأكبر جزيء بيطلع الأول؟</summary><p class="ans">الإجابة: الاستبعاد الجزيئي (ترشيح الجل): الجزيئات الكبيرة بتُستبعد من المسام فتعدّي أسرع، والصغيرة بتدخل المسام فتتأخر.<span class="why">ليه: الكتاب ص ١٩٨.</span></p></details>
+    <details class="qq"><summary>إمتى أستخدم TLC بدل العمود؟</summary><p class="ans">الإجابة: لما أكون عايز فصل أسرع (٥ دقائق) وأدق وبكمية عينة صغيرة (نقطة واحدة)، لكن لو عايز أحصل على المواد نفسها منفصلة لازم العمود.<span class="why">ليه: الكتاب ص ٢٠٤.</span></p></details>
+    <details class="qq"><summary>ليه بنستخدم مجزئ الغازات في الأعمدة الشعرية؟</summary><p class="ans">الإجابة: لأن سعة العمود الشعري صغيرة، فلو دخلت العينة كلها ممكن نوصل لما فوق طاقة العمود؛ فالمجزئ بيحوّل جزء كبير من العينة للخارج ويسمح بمرور جزء صغير.<span class="why">ليه: الكتاب ص ٢٠٨.</span></p></details>
+    <details class="qq"><summary>إيه أهم كشاف في HPLC؟</summary><p class="ans">الإجابة: كشاف UV اللي بيبدأ عند ٢٥٤ نانومتر، لأنه أكثر كشافات القياس الضوئي شيوعاً، مع IR ومعامل الانكسار وFID.<span class="why">ليه: الكتاب ص ٢١٦.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=103" defer></script>
-<script src="menu.js?v=103" defer></script>
+<script src="app.js?v=104" defer></script>
+<script src="menu.js?v=104" defer></script>
 </body>
 </html>
