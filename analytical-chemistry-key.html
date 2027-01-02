@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=97">
+<link rel="stylesheet" href="style.css?v=98">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=97" defer></script>
+<script src="counter.js?v=98" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -49,6 +49,7 @@
     <h2 class="grph">محتوى الصفحة</h2>
     <ul class="kp">
       <li><a href="#ch1">الباب الأول — أقسام الكيمياء التحليلية وطرق التعبير عن تركيز المحاليل</a></li>
+      <li><a href="#ch2">الباب الثاني — القواعد النظرية لتفاعلات الحموضة والقلوية</a></li>
     </ul>
   </section>
 
@@ -159,12 +160,119 @@
     <details class="qq"><summary>امتى أستخدم جمع المولات بدل قانون التخفيف؟</summary><p class="ans">الإجابة: لما أخلط <b>محلولين من نفس المادة</b>: أجمع مولات كل واحد (M×V÷1000) وأجمع الحجوم ثم أقسم.<span class="why">ليه: الكتاب ص ١٠.</span></p></details>
   </section>
 
+  <section class="sheet chapter" id="ch2">
+    <h2 class="chead">الباب الثاني — القواعد النظرية لتفاعلات الحموضة والقلوية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>K وKa وKb وصيغهم.</li><li>تأين الأحماض متعددة القاعدية على مراحل.</li><li>قانون أستوالد وα.</li><li>الأيون المشترك وآثاره الأربعة.</li><li>النظريات الثلاث + تعريف الملح + الأوزان المكافئة.</li><li>Kw وpH وpOH.</li><li>جدول التحلل المائي للمجاميع الأربع.</li><li>هندرسون-هاسلبالش والسعة المنظمة.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الثوابت — جدول واحد</h3>
+    <div class="gt"><table>
+      <tr><th>الثابت</th><th>الصيغة</th><th>ملاحظة</th></tr>
+      <tr><td><b>K</b> الاتزان</td><td><b dir="ltr">K = [C]ⁿ[D]ᵐ / ([A]ˣ[B]ʸ)</b></td><td>يعتمد على درجة الحرارة ونوع المواد فقط (جولدبيرج ١٨٦٧)</td></tr>
+      <tr><td><b>Ka</b></td><td><b dir="ltr">Ka = [H⁺][A⁻] / [HA]</b></td><td>حامض الخليك <b>١٫٨×١٠⁻⁵</b> عند ٢٥°م — ويسمى Affinity constant</td></tr>
+      <tr><td><b>Kb</b></td><td><b dir="ltr">Kb = [M⁺][OH⁻] / [MOH]</b></td><td>هيدروكسيد الأمونيوم <b>١٫٨×١٠⁻⁵</b></td></tr>
+      <tr><td><b>Kw</b></td><td><b dir="ltr">Kw = [H⁺][OH⁻] = 1×10⁻¹⁴</b></td><td>عند ٢٥°م (Heydweill &amp; Kohlrausch ١٨٩٤)</td></tr>
+    </table></div>
+    <div class="note">قانون فعل الكتلة يُطبَّق على <b>الضعيف فقط</b>؛ القوي يتأين كلياً فلا ثابت له.</div>
+
+    <h3 class="sec"><span class="n">٢</span> متعدد القاعدية + أستوالد</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>الصيغة</th></tr>
+      <tr><td>مراحل التأين</td><td><b dir="ltr">H₃A → H₂A⁻ → HA²⁻ → A³⁻</b> ولكل مرحلة ثابت: <b>K₁ &gt; K₂ &gt; K₃</b></td></tr>
+      <tr><td>قانون أستوالد</td><td><b dir="ltr">K = α²/((1−α)V)</b> ← وبإهمال α ← <b dir="ltr">K = α²C</b> ← <b dir="ltr">α = √(K/C)</b></td></tr>
+      <tr><td>معنى القانون</td><td>درجة التأين <b>تزيد</b> بالتخفيف (تتناسب مع <b>√V</b>)</td></tr>
+      <tr><td>النشاط</td><td><b dir="ltr">a = y·c</b>؛ وبالتخفيف <b>y → ١</b> فيتساوى النشاط مع التركيز</td></tr>
+      <tr><td>عوامل y</td><td>التركيز — تركيب الجزيء — تكافؤ الأيونات — أيونات غريبة — درجة الحرارة</td></tr>
+    </table></div>
+    <div class="note"><b>الحساب السريع لـ[H⁺]</b> في حامض ضعيف: <b dir="ltr">[H⁺] = √(Ka × C)</b>، وللقاعدة الضعيفة: <b dir="ltr">[OH⁻] = √(Kb × C)</b>.</div>
+
+    <h3 class="sec"><span class="n">٣</span> الأيون المشترك — ٤ آثار</h3>
+    <div class="gt"><table>
+      <tr><th>#</th><th>الأثر</th></tr>
+      <tr><td>أ</td><td>زيادة تركيز الأيون المشترك نفسه</td></tr>
+      <tr><td>ب</td><td>انخفاض درجة التأين α</td></tr>
+      <tr><td>ج</td><td>نقص الأيون المصاحب</td></tr>
+      <tr><td>د</td><td>زيادة الجزء غير المتأين</td></tr>
+    </table></div>
+    <div class="note">مثال ٥-٢: NH₄OH ٠٫١ + NH₄Cl ٠٫١ ← [OH⁻] من <b>١٫٣×١٠⁻³</b> إلى <b>١٫٨×١٠⁻⁵</b>، وα من <b>٠٫٠١٣</b> إلى <b>٠٫٠٠٠١٨</b>.</div>
+
+    <h3 class="sec"><span class="n">٤</span> النظريات الثلاث + الملح</h3>
+    <div class="gt"><table>
+      <tr><th>النظرية</th><th>الحامض</th><th>القاعدة</th></tr>
+      <tr><td><b>أرهينيوس</b></td><td>يعطي <b>H⁺</b> في الماء وهو الأيون الموجب الوحيد</td><td>تعطي <b>OH⁻</b> وهو الأيون السالب الوحيد</td></tr>
+      <tr><td><b>برونستد-لوري</b></td><td><b>مانح بروتون</b></td><td><b>مستقبل بروتون</b></td></tr>
+      <tr><td><b>لويس (١٩٢٣)</b></td><td><b>مستقبل</b> زوج إلكترونات (مسار فارغ)</td><td><b>مانح</b> زوج إلكترونات</td></tr>
+    </table></div>
+    <div class="note"><b>الزوج المترافق:</b> CH₃COOH/CH₃COO⁻ وH₃O⁺/H₂O. و<b>الماء أمفوتيري</b>: قاعدة مع الخليك وحامض مع الأمونيا. و<b>الملح</b> = شق حامضي + شق قاعدي.</div>
+
+    <h3 class="sec"><span class="n">٥</span> الأوزان المكافئة</h3>
+    <div class="gt"><table>
+      <tr><th>الصنف</th><th>القاعدة</th><th>أرقام</th></tr>
+      <tr><td>حامض أحادي</td><td>= الوزن الجزيئي</td><td>HCl <b>٣٦٫٥</b> — خليك <b>٦٠</b></td></tr>
+      <tr><td>حامض ثنائي</td><td>÷ ٢</td><td>H₂SO₄ <b>٤٩</b> — أوكساليك <b>٤٥</b></td></tr>
+      <tr><td>حامض ثلاثي</td><td>÷ ٣</td><td>H₃PO₄ <b>٢٢٫٦٩</b></td></tr>
+      <tr><td>قاعدة</td><td>÷ عدد مجموعات OH</td><td>NaOH <b>٤٠</b> — Ca(OH)₂ <b>٣٧٫٠٥</b></td></tr>
+      <tr><td>ملح</td><td>حسب التفاعل والدليل</td><td>Na₂CO₃: <b>١٠٦</b> مع الفينولفثالين، <b>٥٣</b> مع الميثيل البرتقالي</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> pH وpOH — كل الصيغ</h3>
+    <div class="gt"><table>
+      <tr><th>الصيغة</th><th>الشكل</th></tr>
+      <tr><td>pH</td><td><b dir="ltr">pH = −log[H⁺]</b> و<b dir="ltr">[H⁺] = 10^(−pH)</b></td></tr>
+      <tr><td>pOH</td><td><b dir="ltr">pOH = −log[OH⁻]</b> و<b dir="ltr">[OH⁻] = 10^(−pOH)</b></td></tr>
+      <tr><td>العلاقة</td><td><b dir="ltr">pH + pOH = 14</b> (عند ٢٥°م)</td></tr>
+      <tr><td>التحويل</td><td><b dir="ltr">[H⁺] = Kw/[OH⁻]</b> و<b dir="ltr">[OH⁻] = Kw/[H⁺]</b></td></tr>
+    </table></div>
+    <div class="note">pH = ٧ متعادل — أقل من ٧ حامضي — أكبر من ٧ قلوي. (سورنسن ١٩٠٩)</div>
+
+    <h3 class="sec"><span class="n">٧</span> التحلل المائي — الجدول الذهبي</h3>
+    <div class="gt"><table>
+      <tr><th>المجموعة</th><th>المحلول</th><th>Kh</th><th>درجة التحلل</th><th>pH</th></tr>
+      <tr><td><b>١</b> قوي+قوي</td><td><b>متعادل ٧</b></td><td><b>لا يوجد</b></td><td>لا يتميأ</td><td>٧ ولا يتأثر بالتركيز</td></tr>
+      <tr><td><b>٢</b> ضعيف+قوي</td><td><b>قلوي</b> &gt; ٧</td><td><b dir="ltr">Kw/Ka</b></td><td><b dir="ltr">X²C/(1−X)</b></td><td><b dir="ltr">½pKw + ½pKa + ½logC</b></td></tr>
+      <tr><td><b>٣</b> قوي+ضعيف</td><td><b>حامضي</b> &lt; ٧</td><td><b dir="ltr">Kw/Kb</b></td><td><b dir="ltr">X²C/(1−X)</b></td><td><b dir="ltr">½pKw − ½pKb − ½logC</b></td></tr>
+      <tr><td><b>٤</b> ضعيف+ضعيف</td><td>حسب <b>Ka وKb</b></td><td><b dir="ltr">Kw/(Ka·Kb)</b></td><td><b dir="ltr">X²/(1−X)²</b></td><td><b dir="ltr">½pKw + ½pKa − ½pKb</b></td></tr>
+    </table></div>
+    <div class="note"><b>المجموعة الرابعة:</b> Ka &gt; Kb ← حامضي، Kb &gt; Ka ← قلوي، Ka = Kb ← متعادل، و<b>pH لا يتأثر بتركيز الملح</b> ودرجة التحلل لا تعتمد على التخفيف.</div>
+
+    <h3 class="sec"><span class="n">٨</span> المحاليل المنظمة</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>الصيغة / القيمة</th></tr>
+      <tr><td>حامض ضعيف + ملحه</td><td><b dir="ltr">pH = pKa + log([Salt]/[Acid])</b> — هندرسون-هاسلبالش</td></tr>
+      <tr><td>قاعدة ضعيفة + ملحها</td><td><b dir="ltr">pH = pKw − pKb − log([Salt]/[Base])</b></td></tr>
+      <tr><td>Buffer ratio</td><td><b>[Salt]/[Acid]</b> — وعند التساوي <b>pH = pKa</b></td></tr>
+      <tr><td>المدى</td><td><b>pKa ± ١</b> (النسبة من ١/١٠ إلى ١٠/١)</td></tr>
+      <tr><td>السعة المنظمة</td><td>عدد مكافئات الحامض/القاعدة القوية لتغيير pH بمقدار <b>وحدة</b> في لتر — تتوقف على <b>التركيز الكلي</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٩</span> أرقام الأمثلة</h3>
+    <div class="gt"><table>
+      <tr><th>المثال</th><th>الناتج</th></tr>
+      <tr><td>١-٢ / ٢-٢</td><td>[H⁺] = <b>١٫٣×١٠⁻³</b> — [OH⁻] = <b>٣×١٠⁻³</b></td></tr>
+      <tr><td>٤-٢</td><td>α = <b>٣×١٠⁻²</b> — [H⁺] = <b>٦×١٠⁻⁴</b></td></tr>
+      <tr><td>٦-٢ / ٧-٢</td><td>pH = <b>٤٫٣٩٨</b> ← pOH <b>٩٫٦٠٢</b> — وpH: <b>١</b> (HCl) و<b>٢٫٨٧</b> (خليك) و<b>٦٫٣</b> (هيدروكسيل ٢×١٠⁻⁸)</td></tr>
+      <tr><td>٨-٢</td><td>pH = <b>٢</b> ← وبعد التخفيف <b>٢٫٣</b></td></tr>
+      <tr><td>٩-٢</td><td>Kh = <b>٥٫٥×١٠⁻¹⁰</b> — X = <b>١٫٤٩×١٠⁻⁴</b> — pH = <b>٨٫٥٧</b></td></tr>
+      <tr><td>١١-٢</td><td>خلات أمونيوم (Ka = Kb) ← <b>pH = ٧</b></td></tr>
+      <tr><td>١٢-٢</td><td><b>٤٫٧</b> — و<b>٩٫٥٦١</b></td></tr>
+      <tr><td>١٣-٢</td><td>[Salt] = <b>٠٫٩١ M</b> ← <b>٧٤٫٦٢ جم</b></td></tr>
+      <tr><td>١٤-٢</td><td>النسبة <b>٠٫٣٨</b></td></tr>
+      <tr><td>١٥-٢</td><td>pH من ٤٫٧٤ إلى <b>٤٫٦٥</b> ← التغير <b>٠٫٠٩</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">١٠</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه قانون فعل الكتلة ما بيتطبقش على HCl؟</summary><p class="ans">الإجابة: لأنه إلكتروليت <b>قوي</b> يتأين كلياً، فمفيش اتزان بين المتأين وغير المتأين.<span class="why">ليه: الكتاب ص ١٣.</span></p></details>
+    <details class="qq"><summary>إزاي أفرق بين محلول ملح مجموعة ثانية وثالثة من الـ pH؟</summary><p class="ans">الإجابة: الثانية (حامض ضعيف + قاعدة قوية) <b>قلوية</b> pH &gt; ٧، والثالثة (حامض قوي + قاعدة ضعيفة) <b>حامضية</b> pH &lt; ٧.<span class="why">ليه: الكتاب ص ٢٩ و٣٣.</span></p></details>
+    <details class="qq"><summary>ليه خلات الأمونيوم متعادلة؟</summary><p class="ans">الإجابة: لأن Ka = Kb = ١٫٨×١٠⁻⁵، فيلغى الأثر، وpH = ½pKw = ٧.<span class="why">ليه: الكتاب ص ٣٨.</span></p></details>
+    <details class="qq"><summary>إيه اللي يحدد قيمة pH المنظم وإيه اللي يحدد سعته؟</summary><p class="ans">الإجابة: <b>النسبة</b> بين الملح والحامض (أو القاعدة) تحدد قيمة pH، و<b>التركيز الكلي</b> يحدد السعة.<span class="why">ليه: الكتاب ص ٤١.</span></p></details>
+    <details class="qq"><summary>ليه الوزن المكافئ لكربونات الصوديوم بيتغير؟</summary><p class="ans">الإجابة: لأنه بيتوقف على التفاعل: مع الفينولفثالين بيوصل لحد البيكربونات (÷١ = ١٠٦)، ومع الميثيل البرتقالي بيكمل لـ CO₂ (÷٢ = ٥٣).<span class="why">ليه: الكتاب ص ٢٤.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=97" defer></script>
-<script src="menu.js?v=97" defer></script>
+<script src="app.js?v=98" defer></script>
+<script src="menu.js?v=98" defer></script>
 </body>
 </html>
