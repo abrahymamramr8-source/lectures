@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=105">
+<link rel="stylesheet" href="style.css?v=106">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=105" defer></script>
+<script src="counter.js?v=106" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -49,6 +49,7 @@
     <h2 class="grph">محتوى الصفحة</h2>
     <ul class="kp">
       <li><a href="#ch1">الباب الأول — الأدوات وأساسيات التحليل الكمي</a> (ص ٤–١٦)</li>
+      <li><a href="#ch2">الباب الثاني — تفاعلات الحموضة والقلوية</a> (ص ١٧–٣٥)</li>
     </ul>
   </section>
   <section class="sheet chapter" id="ch1">
@@ -118,12 +119,52 @@
     <details class="qq"><summary>إمتى أستخدم دليل ذاتي؟</summary><p class="ans">الإجابة: لما يكون المحلول المنقَّط نفسه ملون ويتغير لونه بعد التكافؤ، زي البرمنجنات اللي أول زيادة منها بتلوّن المحلول وردي فاتح.<span class="why">ليه: الكتاب ص ١٢.</span></p></details>
   </section>
 
+  <section class="sheet chapter" id="ch2">
+    <h2 class="chead">الباب الثاني — تفاعلات الحموضة والقلوية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>قانون واحد لكل التجارب: N₁V₁ = N₂V₂.</li><li>دليل كل تجربة ولون التغير.</li><li>معادلات التجارب الست.</li><li>ح₁ وح₂ وح₃ وح₄ في المخلوطين.</li><li>لماذا طريقة الأمونيا غير مباشرة.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التجارب الست في جدول</h3>
+    <div class="gt"><table>
+      <tr><th>التجربة</th><th>المعايرة</th><th>الدليل</th><th>تغير اللون</th></tr>
+      <tr><td>١ — عيارية وقوة HCl</td><td>HCl مجهول ← <b>Na₂CO₃ قياسي</b></td><td>برتقالي الميثايل</td><td>أحمر ← <b>برتقالي</b></td></tr>
+      <tr><td>٢ — تقدير NaOH</td><td>NaOH مجهول ← <b>HCl قياسي ٠٫١ ع</b></td><td>برتقالي الميثايل / فينولفثالين</td><td>أصفر ← أحمر برتقالي / <b>وردي خفيف</b></td></tr>
+      <tr><td>٣ — أحماض ضعيفة (خليك وفورميك)</td><td>حامض ← <b>NaOH قياسي</b></td><td>فينولفثالين</td><td><b>وردي خفيف</b></td></tr>
+      <tr><td>٤ — كربونات + بيكربونات</td><td>المخلوط ← <b>HCl قياسي</b></td><td>فينولفثالين ثم برتقالي الميثايل</td><td>وردي ← عديم ← برتقالي</td></tr>
+      <tr><td>٥ — كربونات + هيدروكسيد</td><td>المخلوط ← <b>HCl قياسي</b></td><td>فينولفثالين ثم برتقالي الميثايل</td><td>وردي ← عديم ← برتقالي</td></tr>
+      <tr><td>٦ — أمونيا وكلوريد أمونيوم</td><td>زيادة NaOH تُعاير بـ<b>HCl</b></td><td>برتقالي الميثايل</td><td>أصفر ← <b>برتقالي</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> معادلات تحفظها</h3>
+    <div class="note"><b>١)</b> <b dir="ltr">Na₂CO₃ + HCl → NaCl + NaHCO₃</b> ثم <b dir="ltr">NaHCO₃ + HCl → NaCl + CO₂ + H₂O</b> — <b>٢)</b> <b dir="ltr">NaOH + HCl → NaCl + H₂O</b> — <b>٣)</b> <b dir="ltr">CH₃COOH + NaOH → CH₃COONa + H₂O</b> و<b dir="ltr">HCOOH + NaOH → HCOONa + H₂O</b> — <b>٥)</b> <b dir="ltr">Na₂CO₃ + NaOH + 2HCl → NaHCO₃ + 2NaCl + H₂O</b></div>
+
+    <h3 class="sec"><span class="n">٣</span> المخلوطان: إزاي تفرّق بينهم</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>كربونات + بيكربونات</th><th>كربونات + هيدروكسيد</th></tr>
+      <tr><td><b>ح₁</b> (فينولفثالين)</td><td><b>نصف</b> الكربونات</td><td><b>نصف</b> الكربونات <b>+ كل</b> الهيدروكسيد</td></tr>
+      <tr><td><b>ح₂</b> (برتقالي)</td><td><b>نصف</b> الكربونات <b>+ كل</b> البيكربونات</td><td><b>نصف</b> الكربونات</td></tr>
+      <tr><td>العلاقة</td><td><b>ح₂ أكبر من ح₁</b></td><td><b>ح₁ أكبر من ح₂</b></td></tr>
+      <tr><td>الكربونات</td><td><b>٢ × ح₁</b></td><td><b>٢ × ح₂</b></td></tr>
+      <tr><td>المكوِّن الثاني</td><td>البيكربونات = <b>ح₂ − ح₁</b></td><td>الهيدروكسيد = <b>ح₁ − ح₂</b></td></tr>
+    </table></div>
+    <div class="note">وفي التجربتين: <b>الفينولفثالين أولاً ثم برتقالي الميثايل في نفس الدورق</b>، و<b>لا يتم استبدال الدلائل</b>.</div>
+
+    <h3 class="sec"><span class="n">٤</span> طريقة الأمونيا غير المباشرة</h3>
+    <div class="note">تُضاف <b>١٠ مل NaOH</b> معلومة القوة → تُسخَّن حتى تتصاعد الأمونيا تماماً (<b>اختبار الساق المبللة بـHCl: لا سحاب أبيض</b>) → تُبرَّد → <b>٥–٧ نقط برتقالي ميثايل</b> → تُعاير الزيادة بـ<b>HCl ٠٫١ ع</b> حتى اللون البرتقالي. ثم: <b>المتفاعل = (حجم NaOH × عياريته) − (حجم HCl × عياريته)</b>، و<b>١ مل ١ ع NaOH ≡ ٥٧٫٥ جم NH₄Cl</b>.</div>
+
+    <h3 class="sec"><span class="n">٥</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه بنستخدم دليلين في تجربة المخلوط؟</summary><p class="ans">الإجابة: لأن الفينولفثالين بيقف عند تحويل الكربونات لبيكربونات (فيعطي نصف الكربونات + أي هيدروكسيد موجود)، وبرتقالي الميثايل بيكمّل لحد CO₂ فيعطي النصف الباقي + البيكربونات.<span class="why">ليه: الكتاب ص ٢٥–٢٩.</span></p></details>
+    <details class="qq"><summary>إزاي أعرف إن المخلوط كربونات وبيكربونات ولا كربونات وهيدروكسيد؟</summary><p class="ans">الإجابة: من مقارنة الحجمين: لو ح₂ أكبر من ح₁ يبقى فيه بيكربونات (ح₂ − ح₁)، ولو ح₁ أكبر من ح₂ يبقى فيه هيدروكسيد (ح₁ − ح₂).<span class="why">ليه: الكتاب ص ٢٦ و٢٩.</span></p></details>
+    <details class="qq"><summary>ليه طريقة الأمونيا اسمها غير مباشرة؟</summary><p class="ans">الإجابة: لأننا مش بنعاير الأمونيا نفسها، بل بنضيف زيادة معلومة من القاعدة ونعاير الزيادة اللي ما تفاعلتش، وبنحسب المتفاعل بالفرق.<span class="why">ليه: الكتاب ص ٣٢.</span></p></details>
+    <details class="qq"><summary>إمتى أتأكد إن الأمونيا خرجت كلها؟</summary><p class="ans">الإجابة: لما أقرب ساق مبللة بحامض الهيدروكلوريك من فوهة الدورق وما يتكونش سحاب أبيض.<span class="why">ليه: الكتاب ص ٣٢.</span></p></details>
+    <details class="qq"><summary>ليه الفينولفثالين أنسب للأحماض الضعيفة؟</summary><p class="ans">الإجابة: لأن نقطة تكافؤ حامض ضعيف مع قاعدة قوية بتبقى في الوسط القاعدي، ومدى الفينولفثالين قاعدي، فبيتغير عند نقطة النهاية بالوردي الخفيف.<span class="why">ليه: الكتاب ص ٢٢.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=105" defer></script>
-<script src="menu.js?v=105" defer></script>
+<script src="app.js?v=106" defer></script>
+<script src="menu.js?v=106" defer></script>
 </body>
 </html>
