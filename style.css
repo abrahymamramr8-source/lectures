@@ -733,3 +733,8 @@ html.theme-light .figrow img{border-color:#dbe5ef}
   border-inline-start:5px solid var(--blue2);font-size:1.08rem;font-weight:900;color:var(--blue-tx)}
 .theme-light .part{background:linear-gradient(100deg,rgba(46,111,191,.10),rgba(46,111,191,0));color:var(--blue)}
 .figrow.one{grid-template-columns:1fr}
+@media(max-width:430px){
+  .gt table{font-size:12.2px;line-height:1.6}
+  .gt th,.gt td{padding:5px 5px}
+  .gt th{font-size:11.4px}
+}
