@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=100">
+<link rel="stylesheet" href="style.css?v=101">
 <!-- PWA: يخلي الموقع يتثبت كتطبيق على الموبايل ويشتغل أوفلاين -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
@@ -26,7 +26,7 @@
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
 
-<script src="counter.js?v=100" defer></script>
+<script src="counter.js?v=101" defer></script>
 </head>
 <body class="read">
 
@@ -47,7 +47,7 @@
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 
 <script>window.THAKIRLI_BANK = 'analytical-chemistry';</script>
-<script src="analytical-chemistry-questions.js?v=100"></script>
+<script src="analytical-chemistry-questions.js?v=101"></script>
 <script>
 (function () {
   var app = document.getElementById('app');
@@ -110,7 +110,7 @@
     var keys = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; });
     for (var k = 0; k < keys.length; k++) {
       var n = keys[k];
-      html += '<a class="btn' + (k ? ' ghost' : '') + '" href="organic-chemistry-bank.html?ch=' + n + '">' +
+      html += '<a class="btn' + (k ? ' ghost' : '') + '" href="analytical-chemistry-bank.html?ch=' + n + '">' +
         'الباب ' + NAMES[n] + (TITLES[n] ? ' — ' + TITLES[n] : '') + ' (' + counts[n] + ' سؤال)</a>';
     }
     var box = document.getElementById('chlist');
@@ -363,7 +363,7 @@
 })();
 </script>
 
-<script src="app.js?v=100" defer></script>
-<script src="menu.js?v=100" defer></script>
+<script src="app.js?v=101" defer></script>
+<script src="menu.js?v=101" defer></script>
 </body>
 </html>

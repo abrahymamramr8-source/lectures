@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=100">
+<link rel="stylesheet" href="style.css?v=101">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=100" defer></script>
+<script src="counter.js?v=101" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -449,12 +449,125 @@
     <details class="qq"><summary>ليه Zn(OH)₂ بيذوب أكتر في الوسط الحامضي؟</summary><p class="ans">الإجابة: زيادة H⁺ تقلل OH⁻، وللحفاظ على Ksp لازم يزيد Zn²⁺ أي يزيد الذوبان.<span class="why">ليه: الكتاب ص ٩٠.</span></p></details>
   </section>
 
+
+  <section class="sheet chapter" id="ch5">
+    <h2 class="chead">الباب الخامس — تفاعلات الأكسدة والاختزال <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>الأكسدة = فقد إلكترونات، والاختزال = اكتسابها، وهما متلازمتان.</li><li>الفرق بين العامل المؤكسد والمختزل.</li><li>طريقتا الوزن: الأيون-إلكترون ورقم الأكسدة.</li><li>قواعد رقم الأكسدة الست.</li><li>الوزن المكافئ وتغيره بالوسط.</li><li>Iodimetry مقابل Iodometry.</li><li>نرنست وثابت الاتزان والمنحنى.</li><li>الدلائل الثلاثة لنقطة النهاية.</li><li>الخلية الجلفانية وجهود الأقطاب وSHE.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأساس في سطرين</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>الأكسدة</td><td><b>فقد إلكترونات</b> ← حالة الأكسدة تزيد (أكثر إيجابية)</td></tr>
+      <tr><td>الاختزال</td><td><b>اكتساب إلكترونات</b> ← حالة الأكسدة تقل (أكثر سالبية)</td></tr>
+      <tr><td>قاعدة ذهبية</td><td>لا تحدث أكسدة بدون اختزال — الإلكترون المفقود من مادة تُكتسبه الأخرى</td></tr>
+      <tr><td>لماذا الفهم القديم انتهى</td><td>لأن مواد تتأكسد بدون أكسجين أو هيدروجين: <b dir="ltr">SnCl₂ + 2FeCl₃ → SnCl₄ + 2FeCl₂</b></td></tr>
+      <tr><td>العامل المؤكسد</td><td>يكتسب إلكترونات فيُختزل (مثل <b dir="ltr">KMnO₄</b> و<b dir="ltr">K₂Cr₂O₇</b> و<b dir="ltr">Ce⁴⁺</b>)</td></tr>
+      <tr><td>العامل المختزل</td><td>يفقد إلكترونات فيتأكسد (مثل <b dir="ltr">Fe²⁺</b> و<b dir="ltr">Sn²⁺</b> و<b dir="ltr">I⁻</b>)</td></tr>
+      <tr><td>لماذا نزن</td><td>لأن حساب <b>الأوزان المكافئة</b> و<b>الجهود</b> مستحيل بدون وزن redox</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> قواعد رقم الأكسدة الست</h3>
+    <div class="note">١) العنصر الحر = <b>صفر</b> — ٢) الهيدروجين = <b>+١</b> (ما عدا الهيدريدات) — ٣) الأكسجين = <b>−٢</b> (ما عدا فوق الأكاسيد) — ٤) الفلز المرتبط = <b>موجب</b> عادة — ٥) الأيون = <b>شحنته</b> — ٦) المركب المتعادل = <b>صفر</b> ومجموع أرقامه صفر، والرقم لذرة واحدة ويتضاعف بتكرار الذرات.</div>
+    <div class="gt"><table>
+      <tr><th>التغير في O.N.</th><th>المدلول</th><th>نوع العامل</th></tr>
+      <tr><td><b>يزيد</b> (+)</td><td>أكسدة</td><td>عامل مختزل</td></tr>
+      <tr><td><b>يقل</b> (−)</td><td>اختزال</td><td>عامل مؤكسد</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٣</span> طريقتا الوزن</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>خطواتها</th></tr>
+      <tr><td><b>الأيون-إلكترون</b></td><td>صورة أيونية ← شقان ← وزن الذرات ← وزن الشحن بالإلكترون ← ضرب كل شق في عدد إلكترونات الشق الآخر ← الجمع والحذف</td></tr>
+      <tr><td><b>رقم الأكسدة</b></td><td>شقان ← احسب O.N. والتغير والحالة ← اضرب كل شق في مقدار تغير الشق الآخر ← اجمع</td></tr>
+    </table></div>
+    <div class="note">أمثلة الوزن التي يجب أن تعرفها: <b dir="ltr">6Fe²⁺ + Cr₂O₇²⁻ + 14H⁺ ↔ 6Fe³⁺ + 2Cr³⁺ + 7H₂O</b> &nbsp;|&nbsp; <b dir="ltr">5H₂O₂ + 2MnO₄⁻ + 6H⁺ ↔ 5O₂ + 2Mn²⁺ + 8H₂O</b> &nbsp;|&nbsp; <b dir="ltr">2KMnO₄ + 5H₂S → 2Mn²⁺ + 5S</b> &nbsp;|&nbsp; <b dir="ltr">2H₂O₂ ↔ 2H₂O + O₂</b></div>
+
+    <h3 class="sec"><span class="n">٤</span> الوزن المكافئ</h3>
+    <div class="note"><b>التعريف:</b> وزن المادة الذي <b>يفقد أو يكتسب إلكتروناً واحداً</b> = <b dir="ltr">الوزن الجزيئي ÷ عدد الإلكترونات</b> (أو ÷ التغير في O.N.).</div>
+    <div class="gt"><table>
+      <tr><th>المادة</th><th>الوسط / التحول</th><th>الوزن المكافئ</th></tr>
+      <tr><td><b dir="ltr">KMnO₄</b> (158)</td><td>حامضي <b dir="ltr">→ Mn²⁺</b> (٥ إلكترونات)</td><td><b>٣١٫٦</b></td></tr>
+      <tr><td><b dir="ltr">KMnO₄</b></td><td>متعادل <b dir="ltr">→ MnO₂</b> (٣)</td><td><b>٥٢٫٦٧</b></td></tr>
+      <tr><td><b dir="ltr">KMnO₄</b></td><td>قلوي قوي <b dir="ltr">→ MnO₄²⁻</b> (١)</td><td><b>١٥٨</b></td></tr>
+      <tr><td><b dir="ltr">Cl⁻</b></td><td><b dir="ltr">2Cl⁻ → Cl₂ + 2e⁻</b></td><td><b>٣٥٫٥</b></td></tr>
+      <tr><td><b dir="ltr">Sn²⁺</b></td><td><b dir="ltr">Sn²⁺ → Sn⁴⁺ + 2e⁻</b></td><td><b>٥٩٫٣٥</b></td></tr>
+      <tr><td><b dir="ltr">Na₂C₂O₄</b> (134)</td><td>أكسالات (٢)</td><td><b>٦٧</b></td></tr>
+    </table></div>
+    <div class="note">الوزن المكافئ <b>يتغير بتغير ظروف التفاعل</b> لأن عدد الإلكترونات يتغير — وهذا أهم درس في القسم.</div>
+
+    <h3 class="sec"><span class="n">٥</span> معايرات اليود</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>Iodimetry</th><th>Iodometry</th></tr>
+      <tr><td>المنقِّط</td><td><b>I₂</b> (عامل مؤكسد)</td><td><b>ثيوسلفات</b> تُعاير <b>I₂</b> المتحرر</td></tr>
+      <tr><td>يقدّر</td><td>المختزلات القوية</td><td>المؤكسدات القوية</td></tr>
+      <tr><td>الوسط</td><td>متعادل إلى قلوي خفيف <b>pH ٨</b> أو حامضي ضعيف</td><td>حامضي</td></tr>
+      <tr><td>الدليل</td><td>النشا (أزرق)</td><td>النشا — معايرة خلفية</td></tr>
+    </table></div>
+    <div class="note"><b>لماذا لا حامضي قوي في Iodimetry؟</b> (١) <b>النشا يتحلل</b> — (٢) المختزلات تزيد قدرتها في المتعادل — (٣) <b dir="ltr">I⁻</b> يتأكسد بالأكسجين الذائب: <b dir="ltr">4I⁻ + O₂ + 4H⁺ ↔ 2I₂ + 2H₂O</b>. وفي القلوي القوي يتحلل اليود: <b dir="ltr">I₂ + 2OH⁻ ↔ IO⁻ + I⁻ + H₂O</b>.</div>
+    <div class="note"><b>حيلة الزرنيخ:</b> يُضاف <b dir="ltr">NaHCO₃</b> لضبط <b>pH ٨</b>؛ فقاقيع <b dir="ltr">CO₂</b> تطرد الأكسجين الذائب وتكوّن حاجزاً يمنع أكسدة <b dir="ltr">I⁻</b> بالهواء.</div>
+    <div class="note"><b>نسبة تحفظها:</b> <b dir="ltr">Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O</b> ثم <b dir="ltr">I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻</b> ← <b>١ كرومات ≡ ٦ ثيوسلفات</b>.</div>
+
+    <h3 class="sec"><span class="n">٦</span> نرنست وثابت الاتزان والمنحنى</h3>
+    <div class="note"><b dir="ltr">E = E° + (0.0591/n) log([Ox]ᵃ/[Red]ᵇ)</b> عند ٢٥°م — و<b dir="ltr">E°₂ − E°₁ = 0.059 log K</b>.</div>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>الأرقام</th></tr>
+      <tr><td>ثابت اتزان السيريك/الحديدوز</td><td><b dir="ltr">0.7 ÷ 0.059 = 11.86</b> ← <b dir="ltr">K = 7×10¹¹</b> ← التفاعل <b>طردي تام</b></td></tr>
+      <tr><td>قبل التكافؤ (١٠ / ٥٠ / ٩٠ / ٩٩ / ٩٩٫٩ مل)</td><td>E = <b>٠٫٦٩ / ٠٫٧٥ / ٠٫٨١ / ٠٫٨٧ / ٠٫٩٣</b> فولت</td></tr>
+      <tr><td>عند التكافؤ</td><td><b dir="ltr">E = (0.75 + 1.45)/2 = 1.10</b> فولت</td></tr>
+      <tr><td>بعد التكافؤ (١٠٠٫١ / ١٠١ / ١١٠ / ١٩٠ مل)</td><td>E = <b>١٫٢٧ / ١٫٣٣ / ١٫٣٩ / ١٫٤٥</b> فولت</td></tr>
+      <tr><td>pFe²⁺ (قبل / عند / بعد)</td><td><b>٢٫٣ / ٧٫٢ / ١٠</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> نقطة النهاية</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>كيف تعمل</th><th>جهدها</th></tr>
+      <tr><td><b>دليل ذاتي</b></td><td>البرمنجانات نفسها: بنفسجي ← <b dir="ltr">Mn²⁺</b> عديم اللون؛ أول زيادة تعطي <b>وردي فاتح</b>، ويُصحَّح الخطأ بـ<b>محلول ضابط Blank</b></td><td>—</td></tr>
+      <tr><td><b>النشا</b></td><td>معقد أزرق داكن مع <b dir="ltr">I₂</b>، حساس لأقل كمية يود</td><td><b>٠٫٥٣</b></td></tr>
+      <tr><td><b>فيرّوين</b></td><td>أحمر ← أزرق باهت، ممتاز مع السيريك</td><td><b>١٫٠٦</b></td></tr>
+      <tr><td><b>ثنائي فينيل أمين سلفونيك</b></td><td>أحمر بنفسجي ← عديم اللون، لمعايرات ثاني الكرومات (جهدها أقل من فيرّوين لأن <b dir="ltr">Cr₂O₇²⁻/Cr³⁺</b> أقل من <b dir="ltr">Ce⁴⁺/Ce³⁺</b>)</td><td><b>٠٫٨٥</b></td></tr>
+      <tr><td><b>ميثيلين أزرق</b></td><td>أزرق ← عديم اللون</td><td>٠٫٥٢</td></tr>
+    </table></div>
+    <div class="note">شرط الدليل: تغير <b>حاد وسريع وعكسي</b>، ولا بد من تغير جهد لا يقل عن <b dir="ltr">2 × 0.059/n</b> — أي <b>٠٫١٢ فولت</b> عند <b dir="ltr">n = 1</b>.</div>
+
+    <h3 class="sec"><span class="n">٨</span> الخلايا وجهود الأقطاب</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>جلفانية (فولتية)</td><td>تفاعل <b>تلقائي</b> ينتج كهرباء — بطارية السيارة</td></tr>
+      <tr><td>إلكتروليتية</td><td>كهرباء تُحرّك تفاعلاً <b>غير تلقائي</b> — تحلل الماء</td></tr>
+      <tr><td>الأنود / الكاثود</td><td>الأنود = <b>أكسدة</b> (المصعد) — الكاثود = <b>اختزال</b> (المهبط)</td></tr>
+      <tr><td>القنطرة الملحية</td><td>تسمح بانتقال الشحنة و<b>تمنع امتزاج</b> المحلولين</td></tr>
+      <tr><td>جهد الخلية</td><td><b dir="ltr">E<sub>cell</sub> = E<sub>cathode</sub> − E<sub>anode</sub></b> — موجب ← طردي، سالب ← عكسي</td></tr>
+      <tr><td>SHE</td><td>بلاتين مطلي بالبلاتين الأسود في <b>HCl</b> نشاط <b dir="ltr">H⁺</b> = ١ (≈ <b>١٫٨ M</b>) وضغط <b>H₂</b> = ١ جوي عند ٢٥°م ← جهده <b>صفر</b></td></tr>
+      <tr><td>قاعدة الجهود</td><td>أكثر <b>إيجابية</b> ← مؤكسد أقوى — أكثر <b>سالبية</b> ← مختزل أقوى</td></tr>
+      <tr><td>شرط نقطة نهاية واضحة</td><td>فرق جهد <b>٠٫٢–٠٫٣ فولت</b> على الأقل</td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>نصف التفاعل</th><th>E° (فولت)</th></tr>
+      <tr><td dir="ltr">Zn²⁺/Zn</td><td>−0.76</td></tr>
+      <tr><td dir="ltr">2H⁺/H₂</td><td>0.00</td></tr>
+      <tr><td dir="ltr">Sn⁴⁺/Sn²⁺</td><td>+0.15</td></tr>
+      <tr><td dir="ltr">I₂/I⁻</td><td>+0.54</td></tr>
+      <tr><td dir="ltr">Fe³⁺/Fe²⁺</td><td>+0.77</td></tr>
+      <tr><td dir="ltr">Cr₂O₇²⁻/Cr³⁺</td><td>+1.36</td></tr>
+      <tr><td dir="ltr">MnO₄⁻/Mn²⁺</td><td>+1.51</td></tr>
+      <tr><td dir="ltr">Ce⁴⁺/Ce³⁺</td><td>+1.45</td></tr>
+    </table></div>
+    <div class="note"><b>مثال محفوظ:</b> <b dir="ltr">Fe³⁺/Fe²⁺</b> (0.771) مع <b dir="ltr">I₃⁻/I⁻</b> (0.536) ← <b dir="ltr">2Fe³⁺ + 3I⁻ ↔ 2Fe²⁺ + I₃⁻</b> و<b dir="ltr">E°<sub>cell</sub> = +0.235 V</b>. ومثال القصدير: <b dir="ltr">0.771 − 0.154 = 0.627 V</b>.</div>
+
+    <h3 class="sec"><span class="n">٩</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه لازم أوزن redox بطريقة خاصة مش بالطريقة العادية؟</summary><p class="ans">الإجابة: الطريقة العادية تساوي العدد لكنها ما تحددش مين اتأكسد ومين اتختزل، وبدون الوزن الصح ما ينفعش أحسب الوزن المكافئ ولا الجهد.<span class="why">ليه: الكتاب ص ١٠٧.</span></p></details>
+    <details class="qq"><summary>ليه الوزن المكافئ للبرمنجانات بيتغير؟</summary><p class="ans">الإجابة: لأنه = ١٥٨ ÷ عدد الإلكترونات المكتسبة، والوسط بيغير الناتج: Mn²⁺ (٥ إلكترونات ← ٣١٫٦) أو MnO₂ (٣ ← ٥٢٫٦٧) أو MnO₄²⁻ (١ ← ١٥٨).<span class="why">ليه: الكتاب ص ١١٥–١١٦.</span></p></details>
+    <details class="qq"><summary>إيه الفرق بين Iodimetry وIodometry؟</summary><p class="ans">الإجابة: في الأولى اليود هو المنقِّط ويقدّر المختزلات؛ وفي الثانية اليوديد يُضاف زائداً فيتحرر I₂ مكافئ للمؤكسد، ثم نعايره بالثيوسلفات (معايرة خلفية).<span class="why">ليه: الكتاب ص ١١٦–١١٨.</span></p></details>
+    <details class="qq"><summary>ليه بنستخدم دليل بجهد أقل مع ثاني الكرومات؟</summary><p class="ans">الإجابة: لأن جهد Cr₂O₇²⁻/Cr³⁺ (١٫٣٦) أقل من Ce⁴⁺/Ce³⁺ (١٫٤٥)، فدليل الفيرّوين (١٫٠٦) مش مناسب، ونستخدم ثنائي فينيل أمين سلفونيك (٠٫٨٥).<span class="why">ليه: الكتاب ص ١٢٩.</span></p></details>
+    <details class="qq"><summary>ليه بنضيف NaHCO₃ في معايرة الزرنيخ باليود؟</summary><p class="ans">الإجابة: لضبط pH عند ٨؛ فقاقيع CO₂ تطرد الأكسجين الذائب وتكوّن حاجزاً يمنع أكسدة I⁻ بالهواء، وفي نفس الوقت النشا ما يتحطمش زي ما بيحصل في الحامضي القوي.<span class="why">ليه: الكتاب ص ١١٧.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=100" defer></script>
-<script src="menu.js?v=100" defer></script>
+<script src="app.js?v=101" defer></script>
+<script src="menu.js?v=101" defer></script>
 </body>
 </html>
