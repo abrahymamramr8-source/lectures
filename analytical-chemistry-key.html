@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=102">
+<link rel="stylesheet" href="style.css?v=103">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=102" defer></script>
+<script src="counter.js?v=103" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -644,12 +644,104 @@
     <details class="qq"><summary>إزاي أعرف المعدن وأنا مش عارف تركيزه من البولاروجرام؟</summary><p class="ans">الإجابة: من <b>جهد نصف الموجة E½</b> لأنه قيمة مميزة لكل معدن (تعرف وصفي)، والتركيز من <b>تيار الانتشار I_d</b> لأنه متناسب مع التركيز.<span class="why">ليه: الكتاب ص ١٦٧–١٦٨.</span></p></details>
   </section>
 
+
+  <section class="sheet chapter" id="ch7">
+    <h2 class="chead">الباب السابع — الامتصاص الطيفي <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>الموجة والجسيم والأرقام (h وC).</li><li>مناطق الطيف والألوان المكمّلة.</li><li>أنواع الانتقالات الثلاثة.</li><li>قانون لامبرت-بيير وكل رموزه.</li><li>مدى القياس الأمثل والانحرافات.</li><li>الطرق المرئية الأربع.</li><li>أجهزة ومصادر وكواشف.</li><li>منحنى الامتصاص والمنحنى القياسي.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأساس والأرقام</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>القيمة / النقطة</th></tr>
+      <tr><td>سرعة الضوء</td><td><b dir="ltr">C = 3 × 10¹⁰ سم/ث</b></td></tr>
+      <tr><td>العلاقة</td><td><b dir="ltr">γ ∝ 1/λ</b> — والعدد الموجي <b dir="ltr">ύ = 1/λ = γ/C</b></td></tr>
+      <tr><td>طاقة الفوتون</td><td><b dir="ltr">E = hγ = hC/λ</b> و<b dir="ltr">h = 6.624×10⁻²⁷ إرج/ث</b></td></tr>
+      <tr><td>النتيجة</td><td>طاقة عالية ← طول موجي <b>قصير</b> وتردد <b>عالي</b></td></tr>
+      <tr><td>الوحدات</td><td><b dir="ltr">Å = 10⁻⁸ سم</b> — <b dir="ltr">nm = 10⁻⁷ سم</b> — <b dir="ltr">μ = 10⁻⁴ سم</b></td></tr>
+      <tr><td>خطأ الطرق الطيفية</td><td><b>٠٫١–١٪</b> وتقدّر حتى <b>ppm</b></td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>الانتقال</th><th>المنطقة</th><th>الطاقة</th></tr>
+      <tr><td>إلكتروني</td><td><b>UV/visible</b></td><td>الأعلى</td></tr>
+      <tr><td>اهتزازي</td><td><b>IR</b></td><td>متوسطة</td></tr>
+      <tr><td>دوراني</td><td>أشعة طويلة</td><td>الأقل</td></tr>
+    </table></div>
+    <div class="note"><b>اللون:</b> لون المحلول = <b>اللون المكمّل</b> للممتص. أزرق ممتص (٤٣٥–٤٩٥ nm) ← المحلول <b>أصفر</b>. والمرشح المناسب هو الذي يمرر لون المحلول.</div>
+
+    <h3 class="sec"><span class="n">٢</span> قانون لامبرت-بيير</h3>
+    <div class="note"><b dir="ltr">A = O.D = log(I₀/I) = −log T = K C λ</b> — و<b dir="ltr">T = I/I₀</b>، و<b dir="ltr">٪T = (I/I₀)×100</b>.</div>
+    <div class="gt"><table>
+      <tr><th>الرمز</th><th>معناه</th></tr>
+      <tr><td><b dir="ltr">A</b></td><td>الامتصاصية أو الكثافة الضوئية</td></tr>
+      <tr><td><b dir="ltr">T</b></td><td>النفاذية = شدة النافذ ÷ شدة الساقط</td></tr>
+      <tr><td><b dir="ltr">K</b></td><td>معامل الأظلام النوعي (= 2.303k) ويتوقف على طبيعة المادة والطول الموجي</td></tr>
+      <tr><td><b dir="ltr">ε</b></td><td>معامل الامتصاص المولاري = <b>K × الوزن الجزيئي</b>، وحدته <b dir="ltr">لتر·مول⁻¹·سم⁻¹</b></td></tr>
+      <tr><td><b dir="ltr">λ</b></td><td>سمك المحلول (طول مسار الضوء)</td></tr>
+      <tr><td><b dir="ltr">C</b></td><td>التركيز</td></tr>
+    </table></div>
+    <div class="note"><b>لمحة تاريخية:</b> لامبرت <b>١٧٦٨</b> (السمك) + بيير <b>١٨٥٩</b> (التركيز). والانعكاس لا يتعدى <b>٤٪</b> فيُتغاضى عنه.</div>
+    <div class="note"><b>أرقام محفوظة:</b> مثال ١-٧: <b dir="ltr">K = 2.89</b> و<b dir="ltr">ε = 159</b>. مثال ٢-٧: <b dir="ltr">A = 1.09</b> و<b dir="ltr">٪T = 8.1٪</b>. مثال ٣-٧: المدى <b dir="ltr">2.35×10⁻⁵ – 9.33×10⁻⁵</b> مولر.</div>
+
+    <h3 class="sec"><span class="n">٣</span> الانحرافات ومدى القياس</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>متى ينحرف؟</td><td>في التركيزات <b>أكبر من ٠٫٠١ مولر</b> (العلاقة الخطية تنكسر)</td></tr>
+      <tr><td>السبب الأساسي</td><td>تغير <b>معامل الانكسار n</b> ← يُعوَّض بـ<b dir="ltr">εn²/(n²+2)²</b></td></tr>
+      <tr><td>عوامل كيميائية</td><td>pH، التركيز، الإخلال بالاتزان (تجمع/تفكك)</td></tr>
+      <tr><td>عوامل بيئية</td><td>ضغط، حرارة المذيب، عكارة، جزيئات مضيئة</td></tr>
+      <tr><td>عوامل جهازية</td><td>عدم ثبات المصدر، ضوء غير أحادي، <b>الضوء الشاذ Stray light</b></td></tr>
+      <tr><td><b>المدى الأمثل</b></td><td><b>٢٠–٦٥٪ نفاذية</b> = امتصاصية <b>٠٫١٩–٠٫٧</b>؛ وأقل من ١٥٪ أو أكثر من ٨٠٪ خطأ كبير</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> الطرق المرئية الأربع</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>الفكرة في سطر</th><th>الدقة</th></tr>
+      <tr><td>سلسلة قياسية (نسلر)</td><td>مقارنة اللون بسلسلة معلومة التركيز</td><td><b>±٣٪</b> وقد تصل <b>±٨٪</b></td></tr>
+      <tr><td>تضاعف (معايرة لونية)</td><td>إضافة القياسي من السحاحة حتى تتساوى الألوان</td><td>—</td></tr>
+      <tr><td>تخفيف</td><td>تخفيف الأغمق حتى يتطابق اللونان (نظر أفقي)</td><td>—</td></tr>
+      <tr><td>اتزان (ديبوسك/ههنر)</td><td>تغيير <b>عمق</b> المحلول حتى تتساوى الشدة: <b dir="ltr">C₁b₁ = C₂b₂</b></td><td><b>±٧٪</b></td></tr>
+    </table></div>
+    <div class="note">اختيار الطريقة: عينات <b>قليلة</b> ← تضاعف/تخفيف/اتزان؛ عينات <b>كثيرة</b> ← السلسلة القياسية.</div>
+
+    <h3 class="sec"><span class="n">٥</span> الأجهزة والمصادر والكواشف</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>كولوريميتر (Filter photometer)</td><td><b>مرشحات</b> + خلية ضوئية كهربية بدل العين — المرئي <b>٤٠٠–٨٠٠ nm</b></td></tr>
+      <tr><td>سبكتروفوتوميتر</td><td><b>مفرد ضوئي</b> + فتحات ← حزمة أنقى وحساسية أعلى وثمن أعلى</td></tr>
+      <tr><td>أحادي / ثنائي الحزمة</td><td>الثنائي يقسم الحزمة بـ<b dir="ltr">Beam splitter</b> ويقيس العينة والمذيب <b>معاً</b></td></tr>
+      <tr><td>مصدر المرئي/القريب</td><td><b>تنجستين ٤٠٠–١٢٠٠ nm</b></td></tr>
+      <tr><td>مصدر فوق البنفسجي</td><td><b>هيدروجين ١٨٥–٤٠٠ nm</b> أو ديوتيريوم — بنوافذ <b>كوارتز</b></td></tr>
+      <tr><td>مصدر تحت الحمراء</td><td><b>جلوبر</b> (SiC على ١٢٠٠°م) أو <b>نرنست</b> (ZrO₂+Y₂O₃ على ١٥٠٠°م)</td></tr>
+      <tr><td>الخلايا</td><td><b>كوارتز</b> للمرئي/UV — <b>أملاح صخرية</b> (NaF, CaF₂, NaBr, KBr) لـIR تُنظَّف <b>بمذيبات عضوية فقط</b></td></tr>
+      <tr><td>الفتحات</td><td>الدخول: ضبط <b>الصفر</b> وتغيير الاتساع — الخروج: ثابتة <b>٢٠–٤٠ nm</b> أو متغيرة <b>٥ nm</b></td></tr>
+      <tr><td>المرشحات</td><td>أفضلها <b>أعلى ٪T</b> وأضيق حزمة؛ ومرشحات <b>التداخل</b> أضيق من الملونة</td></tr>
+      <tr><td>محززات الحيود</td><td>UV/visible <b>٢٠٠٠–٦٠٠٠ خدش/ملم</b> — IR <b>٢٠–٣٠ خدش/ملم</b> — أرخص وتشتيت منتظم</td></tr>
+      <tr><td>خلية الطبقة الحاجزة</td><td>حديد + سلينيوم + فضة شفافة، <b>بلا جهد وبلا تكبير</b>، أقصى حساسية <b>٥٥٠ nm</b></td></tr>
+      <tr><td>خلية الانبعاث / PMT</td><td>تيار <b>١٠⁻¹¹ أمبير</b> يحتاج تكبيراً؛ و<b>PMT</b> يكبّر نحو <b>مليون ضعف</b> ويقيس أقل <b>٢٠٠ مرة</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> المنحنيات والتقدير</h3>
+    <div class="note"><b>منحنى الامتصاص</b> (A مع الطول الموجي) يحدد الطول المميز: البرمنجنات <b>٥٢٥ nm</b> (أقصى امتصاص وأقل نفاذية). و<b>المنحنى القياسي</b> (A مع التركيز) خط مستقيم يمر بنقطة الأصل ميله <b>ελ</b>، ويُستخدم لتقدير المجهول بنفس الجهاز ونفس الخلية.</div>
+    <div class="gt"><table>
+      <tr><th>إيجاد K</th><th>الطريقة</th></tr>
+      <tr><td>بيانية</td><td>الميل من الرسم</td></tr>
+      <tr><td>حسابية</td><td>متوسط K لكل تركيز</td></tr>
+      <tr><td>إحصائية</td><td><b dir="ltr">k = (nΣXY − ΣXΣY)/(nΣX² − (ΣX)²)</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه لون المحلول بيبقى مكمّل للون الممتص؟</summary><p class="ans">الإجابة: لأن المحلول بيمتص مدى معين من الأطوال الموجية والباقي بيعدّي، والعين بتستقبل الباقي فتشوف اللون المكمّل؛ فلو امتص الأزرق (٤٣٥–٤٩٥ nm) المحلول يظهر أصفر.<span class="why">ليه: الكتاب ص ١٧١–١٧٢.</span></p></details>
+    <details class="qq"><summary>ليه القراءة بين ٢٠٪ و٦٥٪ نفاذية أفضل من غيرها؟</summary><p class="ans">الإجابة: لأن الانحراف النسبي في الامتصاصية أقل ما يمكن في هذا المدى (امتصاصية ٠٫١٩–٠٫٧)، وأقل من ١٥٪ أو أكثر من ٨٠٪ بيزيد فيه الخطأ بوضوح.<span class="why">ليه: الكتاب ص ١٧٨.</span></p></details>
+    <details class="qq"><summary>إيه الفرق بين الكولوريميتر والسبكتروفوتوميتر؟</summary><p class="ans">الإجابة: الكولوريميتر بيستخدم <b>مرشحات</b> فحزمة عريضة ومدى المرئي بس، والسبكتروفوتوميتر بيستخدم <b>مفرد ضوئي</b> (منشور أو محزز) وفتحات فأعطى حزمة أضيق وحساسية أعلى وثمن أعلى.<span class="why">ليه: الكتاب ص ١٨٢.</span></p></details>
+    <details class="qq"><summary>ليه بنستخدم الكوارتز مش الزجاج في الخلايا؟</summary><p class="ans">الإجابة: لأن الزجاج العادي بيمتص الأشعة فوق البنفسجية، والكوارتز/السليكا المنصهرة بتسمح بمرورها؛ وخلية الأملاح الصخرية لتحت الحمراء بتتأثر بالماء فبتتنظف بمذيبات عضوية بس.<span class="why">ليه: الكتاب ص ١٨٤–١٨٥.</span></p></details>
+    <details class="qq"><summary>ليه قانون بيير بيتكسر في التركيزات العالية؟</summary><p class="ans">الإجابة: لأن ε بيعتمد على معامل الانكسار n، وفي التركيزات العالية n بيتغير مع التركيز، وللتصحيح بنعوّض بـεn²/(n²+2)² بدل ε.<span class="why">ليه: الكتاب ص ١٧٧.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=102" defer></script>
-<script src="menu.js?v=102" defer></script>
+<script src="app.js?v=103" defer></script>
+<script src="menu.js?v=103" defer></script>
 </body>
 </html>
