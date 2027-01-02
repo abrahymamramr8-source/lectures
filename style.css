@@ -305,6 +305,8 @@ th{
 tbody tr:nth-child(even) td{background:#0e1c2a}
 td:first-child{font-weight:700;color:var(--blue-tx)}
 tr:last-child td{border-bottom:0}
+.gt{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gt table{margin:0}
 .gt td{color:var(--green)}
 .gt td:first-child{color:var(--blue-tx)}
 .gt td strong{color:var(--blue-tx)}
