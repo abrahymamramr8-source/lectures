@@ -750,3 +750,8 @@ html.theme-light .figrow img{border-color:#dbe5ef}
   .gt th,.gt td{padding:5px 5px}
   .gt th{font-size:11.4px}
 }
+
+/* ملخص الكتاب حرفياً داخل الخلاصة */
+.booksay{margin:10px 0 0;padding:10px 12px;border-inline-start:3px solid #8fe6b4;background:#0f2233;border-radius:10px;font-size:14px;line-height:1.9;color:#cfe9dc}
+.booksay .bst{margin-bottom:4px}
+html.theme-light .booksay{background:#eef7f1;color:#14532d;border-inline-start-color:#1f7a4d}
