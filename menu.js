@@ -184,7 +184,7 @@
     }
 
     /* ===== شريط أقسام الباب (صفحات الشرح) ===== */
-    var chs = [].slice.call(document.querySelectorAll('section[id^="ch"]'));
+    var chs = [].slice.call(document.querySelectorAll('section.chapter[id]'));
     if (!chs.length) return;
 
     document.body.classList.add('tk-hasrail');
@@ -244,7 +244,7 @@
     buildRail(chs[0].id);
     if (location.hash) {
       var target = document.querySelector(location.hash);
-      var parent = target && target.closest ? target.closest('section[id^="ch"]') : null;
+      var parent = target && target.closest ? target.closest('section.chapter[id]') : null;
       if (parent) setActive(parent);
     }
 
