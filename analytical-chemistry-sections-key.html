@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=109">
+<link rel="stylesheet" href="style.css?v=110">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=109" defer></script>
+<script src="counter.js?v=110" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -53,6 +53,7 @@
       <li><a href="#ch3">الفصل الثالث — الأكسدة والاختزال والترسيب والتحليل اللوني</a> (ص ٣٦–٤٧)</li>
       <li><a href="#ch4">الفصل الرابع — التحليل الكروماتوجرافي</a> (ص ٤٨–٤٩)</li>
       <li><a href="#ch5">الفصل الخامس — الدلائل والمحاليل القياسية</a> (ص ٥٠–٥٢)</li>
+      <li><a href="#ch6">الباب السادس — مسائل الدروس العملية</a> (ص ٥٣–٧٤)</li>
     </ul>
   </section>
   <section class="sheet chapter" id="ch1">
@@ -304,13 +305,87 @@
     <details class="qq"><summary>ليه بنستخدم الكحول في تحضير أغلب الدلائل؟</summary><p class="ans">الإجابة: لأن معظم الدلائل مواد عضوية قليلة الذوبان في الماء، فبتتذاب أولاً في كحول الإيثيل ثم يُكمَل الحجم بالماء المقطر.<span class="why">ليه: الكتاب ص ٥١ (كل الطرق ما عدا النشا تستخدم الكحول).</span></p></details>
     <details class="qq"><summary>إيه الغرض من إضافة حامض نيتريك مخفف في دليل عبّاد الشمس؟</summary><p class="ans">الإجابة: يُضاف بالتدرج حتى يصبح اللون بنفسجي، أي لضبط درجة لون الدليل للاستخدام.<span class="why">ليه: الكتاب ص ٥١.</span></p></details>
     <details class="qq"><summary>في دليل النشا، إمتى يُضاف يوديد البوتاسيوم؟</summary><p class="ans">الإجابة: بعد غليان النشا في الماء المقطر، ثم يُستعمل المحلول الرائق.<span class="why">ليه: الكتاب ص ٥١.</span></p></details>
+  </section>  <section class="sheet chapter" id="ch6">
+    <h2 class="chead">الباب السادس — مسائل الدروس العملية <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>قانون التكافؤ ع₁ح₁ = ع₂ح₂ هو أساس كل مسألة في الباب.</li><li>الأوزان المكافئة: ٥٣ و٨٤ و٦٣ و٤٥ و١٥٢ و٣٥٫٥.</li><li>قانونا المخلوطات: كربونات+بيكربونات (٢ح₁، ح₂−ح₁) وكربونات+هيدروكسيد (٢ح₂، ح₁−ح₂).</li><li>الطريقة غير المباشرة وفولهارد ونسلر: طرح المكافئ اللي فضل من المكافئ المضاف.</li><li>جم/لتر = ع × الوزن المكافئ، و٪ = جم/لتر ÷ ١٠، وp.p.m = جم/لتر × ١٠٠٠.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأوزان المكافئة (اللي بتتكرر في كل مسألة)</h3>
+    <div class="gt"><table>
+      <tr><th>المادة</th><th>الوزن الجزيئي</th><th>الوزن المكافئ</th><th>ليه</th></tr>
+      <tr><td>HCl</td><td>٣٦٫٥</td><td><b>٣٦٫٥</b></td><td>H⁺ واحد</td></tr>
+      <tr><td>NaOH</td><td>٤٠</td><td><b>٤٠</b></td><td>OH⁻ واحد</td></tr>
+      <tr><td>Na₂CO₃</td><td>١٠٦</td><td><b>٥٣</b></td><td>بيستقبل ٢H⁺ (÷٢)</td></tr>
+      <tr><td>NaHCO₃</td><td>٨٤</td><td><b>٨٤</b></td><td>بيستقبل ١H⁺</td></tr>
+      <tr><td>HCOOH فورميك</td><td>٤٦</td><td><b>٤٦</b></td><td>حامض أحادي</td></tr>
+      <tr><td>CH₃COOH خليك</td><td>٦٠</td><td><b>٦٠</b></td><td>حامض أحادي</td></tr>
+      <tr><td>H₂C₂O₄·2H₂O متأدرت</td><td>١٢٦</td><td><b>٦٣</b></td><td>بيدي ٢ إلكترون (÷٢)</td></tr>
+      <tr><td>H₂C₂O₄ غير متأدرت</td><td>٩٠</td><td><b>٤٥</b></td><td>بيدي ٢ إلكترون (÷٢)</td></tr>
+      <tr><td>FeSO₄</td><td>١٥٢</td><td><b>١٥٢</b></td><td>Fe²⁺ بيدي إلكترون واحد</td></tr>
+      <tr><td>NH₃ / NH₄⁺ / NH₄Cl</td><td>١٧ / ١٨ / ٥٣٫٥</td><td><b>١٧ / ١٨ / ٥٣٫٥</b></td><td>مكافئ = جزيئي</td></tr>
+      <tr><td>Cl / NaCl</td><td>٣٥٫٥ / ٥٨٫٥</td><td><b>٣٥٫٥ / ٥٨٫٥</b></td><td>أيون أحادي</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> القانونان اللي بيحلّوا نص الباب</h3>
+    <div class="note"><b>التكافؤ:</b> ع₁ × ح₁ = ع₂ × ح₂ — وبالملي مكافئ: ع × ح(مل) = عدد الملي مكافئات.<br><b>التحويلات:</b> جم/لتر = ع × الوزن المكافئ • ٪ = جم/لتر ÷ ١٠ • p.p.m = جم/لتر × ١٠٠٠ • المعيار = ع × الوزن المكافئ (ملجم/مل).</div>
+    <div class="gt"><table>
+      <tr><th>نوع المخلوط</th><th>ح₁ (ph.ph) بتشوف</th><th>ح₂ (M.O.) بتشوف</th><th>الكربونات</th><th>المكوّن التاني</th></tr>
+      <tr><td><b>كربونات + بيكربونات</b></td><td>نص الكربونات</td><td>نص الكربونات + البيكربونات كلها</td><td><b>٢ × ح₁</b></td><td>بيكربونات = <b>ح₂ − ح₁</b></td></tr>
+      <tr><td><b>كربونات + هيدروكسيد</b></td><td>الهيدروكسيد كله + نص الكربونات</td><td>نص الكربونات التاني بس</td><td><b>٢ × ح₂</b></td><td>هيدروكسيد = <b>ح₁ − ح₂</b></td></tr>
+    </table></div>
+    <div class="note"><b>إشارة سريعة:</b> ح₂ &gt; ح₁ ← بيكربونات. ح₁ &gt; ح₂ ← هيدروكسيد.</div>
+
+    <h3 class="sec"><span class="n">٣</span> جدول نتايج الـ٢١ مسألة (مراجعة سريعة)</h3>
+    <div class="gt"><table>
+      <tr><th>الدرس</th><th>ص</th><th>المطلوب</th><th>الناتج</th></tr>
+      <tr><td>١ HCl بكربونات</td><td>٥٤</td><td>عيارية HCl</td><td><b>٠٫٠٥ ع</b></td></tr>
+      <tr><td>١</td><td>٥٥</td><td>عيارية HCl (٠٫٢ M كربونات)</td><td><b>٠٫٨ ع = ٢٩٫٢ جم/لتر</b></td></tr>
+      <tr><td>١</td><td>٥٦</td><td>جم Na₂CO₃ لـ١٠٠ مل ٠٫١ ع</td><td><b>٠٫٥٣ جم</b></td></tr>
+      <tr><td>٢ NaOH بـHCl</td><td>٥٧</td><td>جم/لتر NaOH</td><td><b>٢٫٦٧ جم/لتر</b></td></tr>
+      <tr><td>٢</td><td>٥٨</td><td>عيارية NaOH (HCl ٠٫٧٣٪)</td><td><b>٠٫١٢ ع</b></td></tr>
+      <tr><td>٣ فورميك/خليك</td><td>٥٩</td><td>معيار الفورميك (NaOH ٨٠٠٠ p.p.m)</td><td><b>٩٫٢ ملجم/مل</b></td></tr>
+      <tr><td>٣</td><td>٦٠</td><td>حجم NaOH (٠٫٠٤٦ جم فورميك)</td><td><b>٢٠ مل</b></td></tr>
+      <tr><td>٣</td><td>٦١</td><td>جم/لتر خليك</td><td><b>٩ جم/لتر</b></td></tr>
+      <tr><td>٤ كربونات+بيكربونات</td><td>٦٢</td><td>عيارية وجم/لتر للاثنين</td><td><b>٠٫٠٤ ع = ٢٫١٢ و٣٫٣٦ جم/لتر</b></td></tr>
+      <tr><td>٤</td><td>٦٣</td><td>جم/لتر للاثنين</td><td><b>٣٫١٨ و٥٫٠٤ جم/لتر</b></td></tr>
+      <tr><td>٥ كربونات+هيدروكسيد</td><td>٦٤</td><td>جم/لتر للاثنين</td><td><b>٢٫٦٥ و٢٫٠٠ جم/لتر</b></td></tr>
+      <tr><td>٥</td><td>٦٥</td><td>الحجمين ح₁ و ح₂</td><td><b>٧٫٥ و٢٫٥ مل</b></td></tr>
+      <tr><td>٦ أمونيا</td><td>٦٦</td><td>جم/لتر وعيارية NH₃</td><td><b>٠٫٠٦٦٧ ع = ١٫١٣ جم/لتر</b></td></tr>
+      <tr><td>٦ أمونيوم</td><td>٦٧</td><td>٪NH₃ و٪NH₄⁺</td><td><b>٣١٫٨٪ و٣٣٫٦٪</b></td></tr>
+      <tr><td>٧ أوكساليك</td><td>٦٨</td><td>عيارية وجم/لتر</td><td><b>٠٫٨ ع = ٥٠٫٤ أو ٣٦ جم/لتر</b></td></tr>
+      <tr><td>٧</td><td>٦٩</td><td>عيارية غير المتأدرت</td><td><b>٠٫٠١٦٧ ع ≈ ٠٫٧٥ جم/لتر</b></td></tr>
+      <tr><td>٨ حديدوز</td><td>٧٠</td><td>جم/لتر ومعيار</td><td><b>٠٫٢ ع = ٣٠٫٤ جم/لتر</b></td></tr>
+      <tr><td>٨</td><td>٧١</td><td>p.p.m ومولارية</td><td><b>٢٤٣٢٠ p.p.m = ٠٫١٦ M</b></td></tr>
+      <tr><td>٩ فولهارد</td><td>٧٢</td><td>جم/لتر Cl⁻ وNaCl و٪Cl</td><td><b>١٢٫٤٣ / ٢٠٫٤٨ جم/لتر / ٦٠٫٧٪</b></td></tr>
+      <tr><td>٩</td><td>٧٣</td><td>جم/عينة و٪Cl</td><td><b>٠٫٠٦٢١ / ٠٫١٠٢٤ جم / ٦٠٫٧٪</b></td></tr>
+      <tr><td>١٠ نسلر</td><td>٧٤</td><td>جم/لتر و٪ للعينة الأصلية</td><td><b>٢٠ جم/لتر = ٢٪</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> الطرق الثلاثة غير المباشرة (نفس الفكرة)</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>المكافئ المضاف</th><th>المكافئ اللي فضل</th><th>المكافئ المتفاعل</th></tr>
+      <tr><td><b>أمونيا/أمونيوم</b></td><td>NaOH معلومة</td><td>معايرة عكسية بـHCl</td><td>NaOH − HCl</td></tr>
+      <tr><td><b>فولهارد</b></td><td>AgNO₃ معلومة</td><td>معايرة عكسية بـKSCN</td><td>AgNO₃ − KSCN</td></tr>
+      <tr><td><b>نسلر</b></td><td>تخفيف العينة لحجم معلوم</td><td>مقارنة اللون بسلسلة قياسية</td><td>تركيز السلسلة × (حجم التخفيف ÷ حجم العينة)</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> أسئلة سريعة</h3>
+    <details class="qq"><summary>مسألة عينة ٢٠ مل، HCl ٠٫١ ع، استهلك ١٠ مل. إيه عيارية العينة؟</summary><p class="ans">الإجابة: ع = (٠٫١ × ١٠) ÷ ٢٠ = ٠٫٠٥ ع.<span class="why">ليه: قانون التكافؤ ص ٥٤.</span></p></details>
+    <details class="qq"><summary>مسألة مخلوط: ph.ph = ٦ مل وM.O. = ١٥ مل. إيه نوع المخلوط والكربونات كام؟</summary><p class="ans">الإجابة: ح₂ أكبر من ح₁ يبقى كربونات + بيكربونات، والكربونات = ٢ × ٦ = ١٢ مل، والبيكربونات = ١٥ − ٦ = ٩ مل.<span class="why">ليه: ص ٦٢.</span></p></details>
+    <details class="qq"><summary>مسألة مخلوط: ph.ph = ١٢ مل وM.O. = ٤ مل. إيه النوع والكربونات كام؟</summary><p class="ans">الإجابة: ح₁ أكبر من ح₂ يبقى كربونات + هيدروكسيد، والكربونات = ٢ × ٤ = ٨ مل، والهيدروكسيد = ١٢ − ٤ = ٨ مل.<span class="why">ليه: ص ٦٤.</span></p></details>
+    <details class="qq"><summary>عينة ٣ مل خُففت لـ١٠٠ مل ولونها طابق ٦٠٠ p.p.m. إيه تركيز الأصل؟</summary><p class="ans">الإجابة: ٦٠٠ × (١٠٠ ÷ ٣) = ٢٠٠٠٠ p.p.m أي ٢٠ جم/لتر أو ٢٪.<span class="why">ليه: ص ٧٤.</span></p></details>
+    <details class="qq"><summary>إمتى الوزن المكافئ بيساوي الوزن الجزيئي؟</summary><p class="ans">الإجابة: لما المادة تتفاعل بمكافئ واحد بس: حامض أحادي زي HCl والخليك، أو قاعدة أحادية زي NaOH، أو أيون بيتأكسد بإلكترون واحد زي Fe²⁺، أو أيون أحادي زي Cl⁻.<span class="why">ليه: جدول الأوزان المكافئة ص ٥٤–٧٣.</span></p></details>
+    <details class="qq"><summary>ليه مفيش صور في الباب ده؟</summary><p class="ans">الإجابة: لأن كل صفحاته مسائل حسابية بجداول معطيات، مفيهاش منحنيات أو أشكال توضيحية، فمفيش حاجة تتقص.<span class="why">ليه: مراجعة ص ٥٣–٧٤.</span></p></details>
+
+    <h3 class="sec"><span class="n">٦</span> ملاحظات أمانة</h3>
+    <div class="note warn"><b>ملاحظة أمانة:</b> الكتاب <b>مبيحلّش</b> المسائل، فكل النتايج في الجدول ده <b>محسوبة بالقوانين</b> كحلول مقترحة، مش منقولة من الكتاب. وص ٥٩ حجم السحاحة غير مقروء فحسبنا المعيار من التركيز، وص ٦٠ فيها خطأ مطبعي («الكبريتيك» بدل «الفورميك»)، وص ٦٤ النسخة الإنجليزية مكتوبة bicarbonate/Molarity بدل الكربونات+الهيدروكسيد و«جم/لتر». نقلنا كما هو مطبوع ونبّهنا هنا.</div>
   </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=109" defer></script>
-<script src="menu.js?v=109" defer></script>
+<script src="app.js?v=110" defer></script>
+<script src="menu.js?v=110" defer></script>
 </body>
 </html>
