@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=107">
+<link rel="stylesheet" href="style.css?v=108">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=107" defer></script>
+<script src="counter.js?v=108" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -51,6 +51,7 @@
       <li><a href="#ch1">الباب الأول — الأدوات وأساسيات التحليل الكمي</a> (ص ٤–١٦)</li>
       <li><a href="#ch2">الباب الثاني — تفاعلات الحموضة والقلوية</a> (ص ١٧–٣٥)</li>
       <li><a href="#ch3">الفصل الثالث — الأكسدة والاختزال والترسيب والتحليل اللوني</a> (ص ٣٦–٤٧)</li>
+      <li><a href="#ch4">الفصل الرابع — التحليل الكروماتوجرافي</a> (ص ٤٨–٤٩)</li>
     </ul>
   </section>
   <section class="sheet chapter" id="ch1">
@@ -207,12 +208,53 @@
     <details class="qq"><summary>لو لون المجهول وقع بين أنبوبتين في نسلر، أعمل إيه؟</summary><p class="ans">الإجابة: آخد متوسط التركيز بين الأنبوبتين كتقدير لتركيز المجهول.<span class="why">ليه: الكتاب ص ٤٦.</span></p></details>
     <details class="qq"><summary>إيه هو طول الموجة الأمثل وبيتحدد إزاي؟</summary><p class="ans">الإجابة: هو الطول الموجي اللي عنده أقصى امتصاص ضوئي، وبيتحدد من قمة المنحنى الناقوسي D–λ.<span class="why">ليه: الكتاب ص ٤٧.</span></p></details>
   </section>
+
+  <section class="sheet chapter" id="ch4">
+    <h2 class="chead">الفصل الرابع — التحليل الكروماتوجرافي <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>الفصل بيحصل بسبب اختلاف سرعة كل مادة مع المذيب.</li><li>الطريقتان: الصاعدة والدائرية.</li><li>خط البداية وخط النهاية والتشبيع.</li><li>معادلة Rf وحسابها.</li><li>البرمنجنات وردي والداي كرومات أصفر.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التجربة الثانية عشرة في جدول</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>التفصيل</th></tr>
+      <tr><td>المخلوط</td><td><b>برمنجنات البوتاسيوم + داي كرومات</b></td></tr>
+      <tr><td>الوسط</td><td>ورق كروماتوجرافي على هيئة <b>شرائح</b> (Strips)</td></tr>
+      <tr><td>المذيب</td><td><b>كحول إيثيل : أسيتون</b> بنسب مختلفة</td></tr>
+      <tr><td>الوعاء</td><td><b>مخبار بغطاء</b> — المذيب لارتفاع <b>١٠ سم</b></td></tr>
+      <tr><td>وضع العينة</td><td><b>أنبوبة شعرية</b> عدة مرات مع التجفيف بين كل مرة</td></tr>
+      <tr><td>ألوان البقع</td><td>البرمنجنات <b>وردي</b> — الداي كرومات <b>أصفر</b></td></tr>
+      <tr><td>القياس</td><td><b>Rf</b> لكل بقعة</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> معامل الإعاقة Rf</h3>
+    <div class="note"><b dir="ltr">Rf = (مسافة المادة من خط البداية) ÷ (مسافة المذيب حتى خط النهاية)</b><br>رقم <b>بلا وحدة</b>، ودائماً <b>أقل من ١</b>. Rf كبير ← المادة بتحب المذيب أكتر وبتطلع أعلى. Rf صغير ← المادة مرتبطة بالورق أكتر وبتفضل تحت.</div>
+    <div class="gt"><table>
+      <tr><th>مثال</th><th>مسافة المادة</th><th>مسافة المذيب</th><th>Rf</th></tr>
+      <tr><td>داي كرومات (أصفر)</td><td>٦ سم</td><td>١٢ سم</td><td><b>٠٫٥</b></td></tr>
+      <tr><td>برمنجنات (وردي)</td><td>٣ سم</td><td>١٢ سم</td><td><b>٠٫٢٥</b></td></tr>
+    </table></div>
+    <div class="note"><b>ملاحظة:</b> المثال للتوضيح فقط — الكتاب مبيذكرش قيم Rf، والقيم الحقيقية بتعتمد على نسبة المذيب والظروف.</div>
+
+    <h3 class="sec"><span class="n">٣</span> الطريقتان وخطوات العمل</h3>
+    <div class="gt"><table>
+      <tr><th>الطريقة</th><th>الحركة</th></tr>
+      <tr><td><b>الصاعدة</b></td><td>المذيب بيطلع من تحت لفوق على شريحة معلّقة</td></tr>
+      <tr><td><b>الدائرية</b></td><td>المذيب بيتحرك من نقطة في الوسط للخارج على شكل دواير</td></tr>
+    </table></div>
+    <div class="note"><b>الخطوات بالترتيب:</b> <b>١</b> تجهيز الشرائح وتحديد <b>خط البداية</b> ← <b>٢</b> وضع العينة بأنبوبة شعرية عدة مرات مع التجفيف ← <b>٣</b> وضع المذيب في المخبار لارتفاع <b>١٠ سم</b> ← <b>٤</b> تعليق الورقة و<b>تغطية</b> المخبار للتشبيع وسريان المذيب ← <b>٥</b> رفع الورقة وتحديد <b>خط النهاية</b> ومكان البقع ← <b>٦</b> حساب <b>Rf</b>.</div>
+
+    <h3 class="sec"><span class="n">٤</span> أسئلة سريعة</h3>
+    <details class="qq"><summary>ليه بنغطي المخبار أثناء السريان؟</summary><p class="ans">الإجابة: عشان يتشبّع جو المخبار بأبخرة المذيب فيقل التبخر ويبقى السريان منتظم والبقع واضحة.<span class="why">ليه: الكتاب ص ٤٩ (التشبيع بغرض سرعة الفصل).</span></p></details>
+    <details class="qq"><summary>ليه بنكرر وضع العينة وأنبوبة شعرية ونسيبها تجف؟</summary><p class="ans">الإجابة: عشان نحط كمية كافية في نقطة ضيقة مركّزة، فتطلع البقع حادة وقابلة للقياس.<span class="why">ليه: الكتاب ص ٤٩ (عدة مرات والأخرى تترك للتجفيف).</span></p></details>
+    <details class="qq"><summary>إمتى Rf بتساوي ١؟</summary><p class="ans">الإجابة: عملياً مايحصلش، لأن ده معناه إن المادة اتحركت بنفس مسافة المذيب بالظبط، وده نادر جداً؛ وRf بتبقى دايماً أقل من ١.<span class="why">ليه: من تعريف Rf = مسافة المادة ÷ مسافة المذيب.</span></p></details>
+    <details class="qq"><summary>لو بقعة البرمنجنات طلعت فوق بقعة الداي كرومات، مين Rf بتاعه أكبر؟</summary><p class="ans">الإجابة: البرمنجنات، لأن اللي بيطلع أعلى بيقطع مسافة أكبر فيبقى Rf بتاعه أكبر.<span class="why">ليه: من تعريف Rf = مسافة المادة ÷ مسافة المذيب.</span></p></details>
+    <details class="qq"><summary>إيه فايدة التحليل الكروماتوجرافي في التجربة دي؟</summary><p class="ans">الإجابة: فصل مخلوط البرمنجنات والداي كرومات لبقعتين منفصلتين بلونين مختلفين، وحساب Rf لكل مادة للتعرف عليها.<span class="why">ليه: الكتاب ص ٤٩.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=107" defer></script>
-<script src="menu.js?v=107" defer></script>
+<script src="app.js?v=108" defer></script>
+<script src="menu.js?v=108" defer></script>
 </body>
 </html>
