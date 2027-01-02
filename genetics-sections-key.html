@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=54">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=53" defer></script>
+<script src="counter.js?v=54" defer></script>
 </head>
 <body class="read">
 
@@ -36,6 +36,7 @@
     <ul class="kp">
       <li><a href="#l1">الدرس العملي الأول — تحليل البيانات الوراثية</a></li>
       <li><a href="#l2">الدرس العملي الثاني — تحليل الوراثة الكلاسيكية في نبات الذرة</a></li>
+      <li><a href="#l3">الدرس العملي الثالث — تجارب التفوّق الوراثي في الذرة</a></li>
     </ul>
   </section>
     <section class="sheet chapter" id="l1">
@@ -147,12 +148,46 @@
         <tr><td>(المشاهد − المتوقع)² / المتوقع</td><td>القسمة على المتوقع، ومجموعها = X²</td></tr>
       </table></div>
     </section>
+    <section class="sheet chapter" id="l3">
+      <h2 class="chead">الدرس العملي الثالث — تجارب التفوّق الوراثي في الذرة <span class="pg">أهم النقط</span></h2>
+      <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>تعريف الأليورون ووظيفته.</li><li>المجموعات الجينية الثلاثة وأثر كل جين.</li><li>أربع نسب تفوّق ومعنى كل واحدة.</li><li>عدد درجات الحرية في كل حالة.</li></ul></div>
+      <h3 class="sec"><span class="n">١</span> الأليورون</h3>
+      <div class="gt"><table>
+        <tr><th>البند</th><th>المعلومة</th></tr>
+        <tr><td>تعريفه</td><td>طبقة رقيقة مفردة من خلايا محتوية على الأنثوسيانين تحيط بالاندوسبرم</td></tr>
+        <tr><td>وظيفته</td><td>يفرز إنزيمات hydrolases التي تحلل النشا في الاندوسبرم أثناء الانقسام</td></tr>
+      </table></div>
+      <h3 class="sec"><span class="n">٢</span> المجموعات الجينية الثلاثة</h3>
+      <div class="gt"><table>
+        <tr><th>المجموعة</th><th>الرموز</th><th>الأثر</th></tr>
+        <tr><td>الأساسية</td><td dir="ltr">A1, A2, A3, R, C</td><td>خمسة أزواج يلزم وجودها سائدة حتى يتكون اللون</td></tr>
+        <tr><td>التلوين</td><td dir="ltr">P / pp</td><td>P ← قرمزي، pp ← أحمر</td></tr>
+        <tr><td>المانع</td><td dir="ltr">I / ii</td><td>I يمنع اللون، ii عديم التأثير (يسمح باللون)</td></tr>
+      </table></div>
+      <h3 class="sec"><span class="n">٣</span> نسب التفوّق الأربع</h3>
+      <div class="gt"><table>
+        <tr><th>التجربة</th><th>الآباء</th><th>الجيل الأول</th><th>طرز الجيل الثاني</th><th>النسبة كما طُبعت</th><th>درجات الحرية</th></tr>
+        <tr><td>التفوّق السائد</td><td dir="ltr">PPii × ppII</td><td>عديم اللون</td><td>عديم اللون / قرمزي / أحمر</td><td>1 : 3 : 12</td><td>2</td></tr>
+        <tr><td>التفوّق المتنحي</td><td dir="ltr">CCPP × ccpp</td><td>قرمزي</td><td>قرمزي / أحمر / عديم اللون</td><td>4 : 3 : 9</td><td>2</td></tr>
+        <tr><td>الجينات المكمّلة</td><td dir="ltr">AAaa × aaaa</td><td>ملون (قرمزي أو أحمر)</td><td>ملون / عديم اللون</td><td>7 : 9</td><td>1</td></tr>
+        <tr><td>السائد والمتنحي</td><td dir="ltr">CCII × ccii</td><td>عديم اللون</td><td>ملون / عديم اللون</td><td>3 : 13</td><td>1</td></tr>
+      </table></div>
+      <h3 class="sec"><span class="n">٤</span> الأنصبة اللي تحسب بيها المتوقع</h3>
+      <div class="gt"><table>
+        <tr><th>النسبة</th><th>الأنصبة من 16</th></tr>
+        <tr><td>12 : 3 : 1</td><td>12/16 و3/16 و1/16</td></tr>
+        <tr><td>9 : 3 : 4</td><td>9/16 و3/16 و4/16</td></tr>
+        <tr><td>9 : 7</td><td>9/16 و7/16</td></tr>
+        <tr><td>13 : 3</td><td>13/16 و3/16</td></tr>
+      </table></div>
+      <p>والمتوقع لكل طراز = المجموع × نصيبه، ومجموع (المشاهد − المتوقع)² / المتوقع = X².</p>
+    </section>
 </main>
 
 <a class="back" href="genetics.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=53" defer></script>
-<script src="menu.js?v=53" defer></script>
+<script src="app.js?v=54" defer></script>
+<script src="menu.js?v=54" defer></script>
 </body>
 </html>
