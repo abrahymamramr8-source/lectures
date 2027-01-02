@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=106">
+<link rel="stylesheet" href="style.css?v=107">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=106" defer></script>
+<script src="counter.js?v=107" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -50,6 +50,7 @@
     <ul class="kp">
       <li><a href="#ch1">الباب الأول — الأدوات وأساسيات التحليل الكمي</a> (ص ٤–١٦)</li>
       <li><a href="#ch2">الباب الثاني — تفاعلات الحموضة والقلوية</a> (ص ١٧–٣٥)</li>
+      <li><a href="#ch3">الفصل الثالث — الأكسدة والاختزال والترسيب والتحليل اللوني</a> (ص ٣٦–٤٧)</li>
     </ul>
   </section>
   <section class="sheet chapter" id="ch1">
@@ -159,12 +160,59 @@
     <details class="qq"><summary>ليه الفينولفثالين أنسب للأحماض الضعيفة؟</summary><p class="ans">الإجابة: لأن نقطة تكافؤ حامض ضعيف مع قاعدة قوية بتبقى في الوسط القاعدي، ومدى الفينولفثالين قاعدي، فبيتغير عند نقطة النهاية بالوردي الخفيف.<span class="why">ليه: الكتاب ص ٢٢.</span></p></details>
   </section>
 
+
+  <section class="sheet chapter" id="ch3">
+    <h2 class="chead">الفصل الثالث — الأكسدة والاختزال والترسيب والتحليل اللوني <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>البرمنجنات دليل ذاتي، ونقطة النهاية = لون ثابت نصف دقيقة.</li><li>الأكساليك يحتاج تسخين ٦٠–٨٠°م، والحديدوز لا.</li><li>كلوريد الصوديوم: طريقة غير مباشرة (الكلية − غير المتفاعل).</li><li>أنابيب نسلر: مقارنة لونية + قانون التخفيف.</li><li>منحنى D–λ وطول الموجة الأمثل.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> التجارب الخمس في جدول</h3>
+    <div class="gt"><table>
+      <tr><th>التجربة</th><th>النوع</th><th>المحلول القياسي</th><th>الدليل / نقطة النهاية</th></tr>
+      <tr><td>٧ — حامض الأكساليك</td><td>أكسدة واختزال</td><td><b>KMnO₄ ٠٫١ ع</b></td><td>برمنجنات (دليل ذاتي) — <b>لون بنفسجي ثابت ½ دقيقة</b></td></tr>
+      <tr><td>٨ — كبريتات الحديدوز</td><td>أكسدة واختزال</td><td><b>KMnO₄ ٠٫١ ع</b></td><td>برمنجنات (دليل ذاتي) — <b>لون بنفسجي ثابت ½ دقيقة</b></td></tr>
+      <tr><td>٩ — كلوريد الصوديوم</td><td>ترسيب (غير مباشرة)</td><td><b>AgNO₃ ٠٫١ ع</b> زيادة، ثم <b>NH₄SCN ٠٫١ ع</b></td><td>شب الحديديك — <b>لون محمر</b></td></tr>
+      <tr><td>١٠ — برمنجنات مجهول</td><td>تحليل لوني</td><td>سلسلة برمنجنات معلومة</td><td>تساوي اللون مع أنبوبة قياسية</td></tr>
+      <tr><td>١١ — الكثافة الضوئية</td><td>تحليل لوني (قياس)</td><td>برمنجنات معلوم التركيز</td><td>λmax عند أقصى امتصاص</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> أكسدة واختزال: التجربتان ٧ و٨</h3>
+    <div class="note"><b>المعادلتان:</b><br><b dir="ltr">5H₂C₂O₄ + 2KMnO₄ + 3H₂SO₄ → 10CO₂ + K₂SO₄ + 8H₂O + 2MnSO₄</b><br><b dir="ltr">10FeSO₄ + 2KMnO₄ + 8H₂SO₄ → 2MnSO₄ + K₂SO₄ + 5Fe₂(SO₄)₃</b></div>
+    <div class="note"><b>ليه حامض كبريتيك كافي؟</b> عشان <b>نتجنب تكوين لون بني ثابت من أكسيد المنجنيز</b> (MnO₂) اللي بيفسد المعايرة ويخلي اللون مش واضح.</div>
+    <div class="gt"><table>
+      <tr><th>المقارنة</th><th>تجربة ٧ (أكساليك)</th><th>تجربة ٨ (حديدوز)</th></tr>
+      <tr><td>حجم العينة</td><td>١٠ مل</td><td>١٠ مل</td></tr>
+      <tr><td>H₂SO₄ ٣ع</td><td><b>٢٠ مل</b></td><td><b>١٠ مل</b></td></tr>
+      <tr><td>التسخين</td><td><b>٦٠–٨٠°م</b> (لازم، وإلا يتكسر الأكساليك)</td><td><b>لا</b> (يتأكسد في البارد)</td></tr>
+      <tr><td>البرمنجنات</td><td>٠٫١ ع</td><td>٠٫١ ع</td></tr>
+      <tr><td>الحساب</td><td>عَ = (٠٫١ × ح) ÷ ١٠</td><td>عَ = (٠٫١ × ح) ÷ ١٠</td></tr>
+    </table></div>
+    <div class="note"><b>الوزن المكافئ للأكساليك:</b> <b>٤٥</b> غير متادتر (H₂C₂O₄، وزن جزيئي ٩٠ ÷ ٢)، و<b>٦٣</b> متادتر (H₂C₂O₄·2H₂O، وزن جزيئي ١٢٦ ÷ ٢). وجم/لتر = عَ × الوزن المكافئ.</div>
+
+    <h3 class="sec"><span class="n">٣</span> الترسيب: التجربة ٩ (فولجارد / غير مباشرة)</h3>
+    <div class="note"><b>المعادلتان:</b><br><b dir="ltr">AgNO₃ + NaCl → NaNO₃ + AgCl↓ (راسب أبيض)</b><br><b dir="ltr">AgNO₃ + KSCN → KNO₃ + AgSCN↓</b></div>
+    <div class="note"><b>الخطوات في سطر:</b> <b>١٠ مل</b> كلوريد صوديوم مجهول ← يُضاف <b>١٥ مل AgNO₃ ٠٫١ ع</b> (راسب أبيض) ← <b>٢–٣ نقط شب حديديك</b> ← تُعاير <b>الزيادة</b> بـ<b>NH₄SCN ٠٫١ ع</b> حتى <b>اللون المحمر</b>.</div>
+    <div class="note"><b>الحساب:</b><br>مل أساس الكلية = حجم AgNO₃ × عياريته<br>مل أساس غير المتفاعل = حجم NH₄SCN × عياريته<br><b>المتفاعل = الكلية − غير المتفاعل</b><br><b dir="ltr">1000 مللي ١ع AgNO₃ ≡ 58.5 جم NaCl ≡ 35.5 جم Cl⁻</b><br>النسبة المئوية العملية = <b>جم/لتر Cl⁻ ÷ جم/لتر NaCl × ١٠٠</b></div>
+
+    <h3 class="sec"><span class="n">٤</span> التحليل اللوني: التجربتان ١٠ و١١</h3>
+    <div class="note"><b>تجربة ١٠ (أنابيب نسلر):</b> سلسلة من أحجام مختلفة من برمنجنات <b>معلوم القوة</b> في أنابيب نسلر، يُكمَل الحجم إلى <b>١٠٠ مل</b> وتُقلَّب رأساً على عقب ← يُخفَّف المجهول بنفس الطريقة ← يُقارَن اللون ← الأنبوبة المساوية في اللون = مساوية في التركيز. ولو اللون وقع بين أنبوبتين، تركيز المجهول = <b>متوسط التركيز بين الأنبوبتين</b>.</div>
+    <div class="note"><b>قانون التخفيف:</b> <b dir="ltr">ح₁ × ع₁ = ح₂ × ع₂</b> (قبل التخفيف = بعد التخفيف).</div>
+    <div class="note"><b>تجربة ١١ (الكثافة الضوئية):</b> جهاز <b>Spectronic 20</b> ← قراءات الكثافة الضوئية لمحلول برمنجنات معلوم التركيز على أطوال موجات <b>٤٠٠–٨٠٠ نانومتر</b> ← رسم <b>D–λ</b> (D على المحور الصادي، λ على السيني) ← المنحنى <b>ناقوسي</b> ← قمته هي <b>طول الموجة الأمثل</b> عند <b>أقصى امتصاص ضوئي</b>.</div>
+
+    <h3 class="sec"><span class="n">٥</span> أسئلة سريعة</h3>
+    <details class="qq"><summary>ليه بنسخّن محلول الأكساليك قبل التنقيط؟</summary><p class="ans">الإجابة: لأن تفاعل الأكساليك مع البرمنجنات بطيء في درجة حرارة الغرفة، والتسخين لـ٦٠–٨٠°م يسرّعه. بس مايعلاش عن كده عشان حامض الأكساليك بيتكسر.<span class="why">ليه: الكتاب ص ٣٧.</span></p></details>
+    <details class="qq"><summary>إمتى أعتبر إن نقطة التكافؤ وصلت في تجارب البرمنجنات؟</summary><p class="ans">الإجابة: لما اللون البنفسجي ما يختفيش بالرج لمدة نصف دقيقة على الأقل، لأن البرمنجنات دليل ذاتي.<span class="why">ليه: الكتاب ص ٣٧ و٣٩.</span></p></details>
+    <details class="qq"><summary>ليه بنضيف حامض كبريتيك كافي في تجارب البرمنجنات؟</summary><p class="ans">الإجابة: لتجنب تكوين لون بني ثابت من أكسيد المنجنيز اللي بيمنع رؤية نقطة النهاية.<span class="why">ليه: الكتاب ص ٣٧ و٣٩.</span></p></details>
+    <details class="qq"><summary>ليه تجربة كلوريد الصوديوم اسمها غير مباشرة؟</summary><p class="ans">الإجابة: لأننا بنضيف زيادة معلومة من نترات الفضة فيترسب كلوريد الفضة، وبنعاير الزيادة اللي فضلت بالثيوسيانات، والمتفاعل = الكلية − غير المتفاعل.<span class="why">ليه: الكتاب ص ٤٢.</span></p></details>
+    <details class="qq"><summary>إمتى يظهر اللون المحمر في تجربة الترسيب؟</summary><p class="ans">الإجابة: عند أول نقطة زيادة من ثيوسيانات الأمونيوم بعد ما كل نترات الفضة الزيادة تتستهلك، فيتكوّن لون محمر مع شب الحديديك.<span class="why">ليه: الكتاب ص ٤٢.</span></p></details>
+    <details class="qq"><summary>لو لون المجهول وقع بين أنبوبتين في نسلر، أعمل إيه؟</summary><p class="ans">الإجابة: آخد متوسط التركيز بين الأنبوبتين كتقدير لتركيز المجهول.<span class="why">ليه: الكتاب ص ٤٦.</span></p></details>
+    <details class="qq"><summary>إيه هو طول الموجة الأمثل وبيتحدد إزاي؟</summary><p class="ans">الإجابة: هو الطول الموجي اللي عنده أقصى امتصاص ضوئي، وبيتحدد من قمة المنحنى الناقوسي D–λ.<span class="why">ليه: الكتاب ص ٤٧.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=106" defer></script>
-<script src="menu.js?v=106" defer></script>
+<script src="app.js?v=107" defer></script>
+<script src="menu.js?v=107" defer></script>
 </body>
 </html>
