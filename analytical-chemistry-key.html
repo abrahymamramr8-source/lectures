@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=98">
+<link rel="stylesheet" href="style.css?v=99">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=98" defer></script>
+<script src="counter.js?v=99" defer></script>
 <style>
 /* كيمياء تحليلية: جداول الباب عريضة — تصغير بسيط على الموبايل عشان تدخل في الشاشة */
 @media(max-width:520px){
@@ -50,6 +50,7 @@
     <ul class="kp">
       <li><a href="#ch1">الباب الأول — أقسام الكيمياء التحليلية وطرق التعبير عن تركيز المحاليل</a></li>
       <li><a href="#ch2">الباب الثاني — القواعد النظرية لتفاعلات الحموضة والقلوية</a></li>
+      <li><a href="#ch3">الباب الثالث — الدلائل ومنحنيات التعادل</a></li>
     </ul>
   </section>
 
@@ -267,12 +268,106 @@
     <details class="qq"><summary>ليه الوزن المكافئ لكربونات الصوديوم بيتغير؟</summary><p class="ans">الإجابة: لأنه بيتوقف على التفاعل: مع الفينولفثالين بيوصل لحد البيكربونات (÷١ = ١٠٦)، ومع الميثيل البرتقالي بيكمل لـ CO₂ (÷٢ = ٥٣).<span class="why">ليه: الكتاب ص ٢٤.</span></p></details>
   </section>
 
+  <section class="sheet chapter" id="ch3">
+    <h2 class="chead">الباب الثالث — الدلائل ومنحنيات التعادل <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>تعريف الدليل وأمثلته وثوابته.</li><li>النظريات الثلاث والكروموفورات والأوكسوكرومات.</li><li>pH = pKIn والمدى = pKIn ± ١.</li><li>مدى وألوان الدلائل المهمة.</li><li>العوامل المؤثرة وخلائط الدلائل.</li><li>منحنى التعادل واختيار الدليل في الحالات الخمس بأرقامها.</li><li>معايرة الأملاح وقاعدة النصف في الكربونات.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الدليل في سطور</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>التعريف</td><td>مادة عضوية (حامض أو قاعدة ضعيفة) <b>يتغير لونها مع pH</b></td></tr>
+      <tr><td>اتزان الدليل الحامضي</td><td><b dir="ltr">HIn ⇌ H⁺ + In⁻</b> — للصورتين لونان مختلفان</td></tr>
+      <tr><td>اتزان الدليل القاعدي</td><td><b dir="ltr">InOH ⇌ In⁺ + OH⁻</b></td></tr>
+      <tr><td>العلاقة الحاكمة</td><td><b dir="ltr">pH = pKIn + log([الصورة القاعدية]/[الصورة الحامضية])</b></td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>الدليل</th><th>النوع</th><th>ثابت التأين</th><th>اللون</th></tr>
+      <tr><td>بارا-نيتروفينول</td><td>حامض ضعيف</td><td><b>١×١٠⁻²</b></td><td>عديم اللون / أصفر</td></tr>
+      <tr><td>فينولفثالين</td><td>حامض ضعيف</td><td><b>١×١٠⁻⁹</b></td><td>عديم اللون / وردي</td></tr>
+      <tr><td>برتقالي الميثايل</td><td>قاعدة ضعيفة (متردد)</td><td><b>١×١٠⁻⁴</b></td><td>أحمر / أصفر</td></tr>
+      <tr><td>أحمر الميثايل</td><td>قاعدة ضعيفة</td><td><b>٣٫١٦×١٠⁻⁶</b></td><td>أحمر / أصفر</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٢</span> النظريات الثلاث</h3>
+    <div class="gt"><table>
+      <tr><th>النظرية</th><th>الفكرة</th><th>المثال</th></tr>
+      <tr><td><b>الأيونية</b></td><td>الدليل حامض/قاعدة عضوية ضعيفة تتأين، ولون الجزيء يختلف عن لون الأيون. الحامض يزيح الاتزان <b>لليسار</b> والقاعدة <b>لليمين</b></td><td>عباد الشمس: أحمر حامضي / أزرق قلوي — فينولفثالين: عديم اللون / أحمر</td></tr>
+      <tr><td><b>الكروموفورية</b></td><td>تغير اللون بسبب تغير <b>تركيب الجزيء</b> (تشابه أيزوميري)</td><td>بارا-نيتروفينول: <b>بنزين عديم اللون</b> ↔ <b>كينويد أصفر</b></td></tr>
+      <tr><td><b>الأيونية الكروموفورية</b></td><td>دمج النظريتين: الصور المتشابهة حامض أو قاعدة أو <b>مترددة</b>، وفي المحلول اتزانان (١) و(٢)</td><td>حامض ← عديم اللون، قاعدة ← أصفر</td></tr>
+    </table></div>
+    <div class="note"><b>كروموفورات:</b> نيترو <b dir="ltr">O=N=O</b> — آزو <b dir="ltr">–N=N–</b> — كربونيل <b dir="ltr">&gt;C=O</b>. <b>أوكسوكرومات:</b> هيدروكسيل — أمين ومشتقاته (تضاعف التأثير اللوني وتغمق اللون).</div>
+
+    <h3 class="sec"><span class="n">٣</span> المدى — pKIn ± ١</h3>
+    <div class="gt"><table>
+      <tr><th>النسبة بين الصورتين</th><th>pH</th></tr>
+      <tr><td>القاعدية ١٠٪ والحامضية ٩٠٪</td><td><b dir="ltr">pH = pKIn − 1</b></td></tr>
+      <tr><td>٥٠٪ / ٥٠٪</td><td><b dir="ltr">pH = pKIn</b></td></tr>
+      <tr><td>الحامضية ١٠٪ والقاعدية ٩٠٪</td><td><b dir="ltr">pH = pKIn + 1</b></td></tr>
+    </table></div>
+    <div class="note">العين لا تحس بلون صورة إذا قل تركيزها عن <b>عشر</b> الأخرى ← لذلك <b>المدى = وحدتان</b> فقط.</div>
+    <div class="gt"><table>
+      <tr><th>الدليل</th><th>المدى</th><th>حامضي ← قاعدي</th></tr>
+      <tr><td><b>ميثيل برتقالي</b></td><td><b>٣٫١ – ٤٫٤</b></td><td>أحمر ← أصفر</td></tr>
+      <tr><td><b>ميثيل أحمر</b></td><td><b>٤٫٢ – ٦٫٣</b></td><td>أحمر ← أصفر</td></tr>
+      <tr><td><b>عباد الشمس</b></td><td><b>٥ – ٨</b></td><td>أحمر ← أزرق</td></tr>
+      <tr><td><b>بروموثيمول أزرق</b></td><td><b>٦ – ٧٫٦</b></td><td>أصفر ← أزرق</td></tr>
+      <tr><td><b>فينول أحمر</b></td><td><b>٦٫٤ – ٨</b></td><td>أصفر ← أحمر</td></tr>
+      <tr><td><b>فينولفثالين</b></td><td><b>٨ – ٩٫٨</b></td><td>عديم اللون ← قرمزي</td></tr>
+      <tr><td><b>ثيمول أزرق</b></td><td><b>٨ – ٩٫٦</b></td><td>أصفر ← أزرق</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> العوامل وخلائط الدلائل</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td><b>الحرارة</b></td><td>تغير KIn ← تغير المدى. ميثيل برتقالي/أحمر: من <b>٣٫١–٤٫٤</b> عند الغرفة إلى <b>٢٫٥–٣٫٧</b> عند الغليان</td></tr>
+      <tr><td><b>الأيونات</b></td><td>تقلل معامل النشاط (أي أيونات غريبة) ← تغير pH الفعلي ومدى الدليل</td></tr>
+      <tr><td><b>خلائط الدلائل</b></td><td>عند <b>ضيق مدى التكافؤ</b> (أقل من وحدتين) أو <b>صعوبة رؤية اللون</b>. أمثلة: أحمر متعادل + أزرق ميثيلين — فينولفثالين + ألفانفثول فثالين — أزرق ثيمول + أحمر كريزول — ميثيل برتقالي + إنديجوكارمين/زيلين سيانول</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> منحنيات التعادل — الجدول الحاسم</h3>
+    <div class="gt"><table>
+      <tr><th>الحالة</th><th>pH البداية</th><th>pH التكافؤ</th><th>الدليل</th></tr>
+      <tr><td><b>قوي + قوي</b> (HCl / NaOH)</td><td><b>١</b></td><td><b>٧</b></td><td><b>أي دليل</b> (فينولفثالين أو ميثيل برتقالي) — القفزة من ~٤ إلى ~١٠</td></tr>
+      <tr><td><b>قاعدة ضعيفة + حامض قوي</b> (NH₄OH / HCl)</td><td><b>١١٫١٣</b></td><td><b>٥٫٢٨</b></td><td><b>ميثيل برتقالي</b> (الفينولفثالين عديم الفائدة)</td></tr>
+      <tr><td><b>قاعدة قوية + حامض ضعيف</b> (خليك / NaOH)</td><td><b>٢٫٨٧</b></td><td><b>٨٫٧٢</b></td><td><b>فينولفثالين</b> (الميثيل البرتقالي لا يفيد)</td></tr>
+      <tr><td><b>ضعيف + ضعيف</b> (خليك / NH₄OH)</td><td><b>٢٫٨٧</b></td><td><b>٧</b></td><td><b>أي دليل</b> يتغير عند ٧ — لا يوجد جزء حاد</td></tr>
+    </table></div>
+    <div class="note"><b>القاعدة:</b> الدليل المناسب مداه داخل <b>الجزء الحاد</b> من المنحنى، أي <b>pKIn قريب من pH التكافؤ</b>.</div>
+
+    <h3 class="sec"><span class="n">٦</span> أرقام تحفظها</h3>
+    <div class="gt"><table>
+      <tr><th>الحالة</th><th>أرقام</th></tr>
+      <tr><td>قوي/قوي عند ٩٩٫٩ مل</td><td>pH = <b>٤٫٣</b> — وعند ١٠٠٫١ مل pH = <b>٩٫٧</b></td></tr>
+      <tr><td>قاعدة ضعيفة/حامض قوي عند ٩٩ مل</td><td>pH = <b>٧٫٢٦</b> — والتكافؤ <b>٥٫٢٨</b> (ملح ٠٫٠٥)</td></tr>
+      <tr><td>حامض ضعيف/قاعدة قوية عند ٩٩ مل</td><td>pH = <b>٦٫٧٤</b> — والتكافؤ <b>٨٫٧٢</b></td></tr>
+      <tr><td>ضعيف/ضعيف</td><td>عند ٩٩٫٩ مل pH = <b>٦٫٧٣</b> — والتكافؤ <b>٧</b> — وبعد ١٠١ مل pH = <b>٧٫٢٦</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> معايرة الأملاح</h3>
+    <div class="gt"><table>
+      <tr><th>البند</th><th>النقطة</th></tr>
+      <tr><td>الأملاح</td><td>Na₂CO₃ وNaHCO₃ وKCN بحامض قياسي HCl — وNaH₂PO₄ بـNaOH (فينولفثالين) ← Na₂HPO₄ — وNa₂HPO₄ بـHCl (ميثيل برتقالي) ← NaH₂PO₄</td></tr>
+      <tr><td>الأساس</td><td>تنقيط الملح <b>ينتج</b> حامضاً أو قاعدة ضعيفة (انطلاق)، بعكس تنقيط الحامض/القاعدة الضعيفة الذي <b>يستهلكها</b></td></tr>
+      <tr><td>الملح الحامضي</td><td>يُعامل كمعايرة حامض ضعيف ثابته <b dir="ltr">10⁻¹⁴/Kb</b></td></tr>
+      <tr><td>الملح القاعدي</td><td>يُعامل كمعايرة قاعدة ضعيفة ثابتتها <b dir="ltr">10⁻¹⁴/Ka</b></td></tr>
+      <tr><td>لا تُعاير مباشرة</td><td>خلات وفورمات وأكسالات الصوديوم وكلوريد الأمونيوم (ثوابتها كبيرة) ← تُعاير في كحول/أسيتون أو <b>غير مباشرة</b></td></tr>
+      <tr><td><b>كربونات الصوديوم</b></td><td>حجم الحمض مع <b>الفينولفثالين = نصف</b> حجمه مع <b>الميثيل البرتقالي</b> (الأول يقف عند البيكربونات)</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٨</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه مدى الدليل وحدتين بس؟</summary><p class="ans">الإجابة: لأن العين ما بتحسّش بلون صورة إذا قل تركيزها عن عشر الصورة التانية، فالتغير الواضح يكون بين ١:١٠ و١٠:١ أي <b>pKIn ± ١</b>.<span class="why">ليه: الكتاب ص ٥٥–٥٦.</span></p></details>
+    <details class="qq"><summary>ليه الفينولفثالين ما يصلحش لمعايرة قاعدة ضعيفة بحامض قوي؟</summary><p class="ans">الإجابة: لأن التكافؤ بيبقى عند <b>٥٫٢٨</b> (حامضي)، والفينولفثالين مداه <b>٨–٩٫٨</b> أي بعيد جداً؛ المناسب الميثيل البرتقالي (٣٫١–٤٫٤).<span class="why">ليه: الكتاب ص ٦٣–٦٥.</span></p></details>
+    <details class="qq"><summary>امتى أستخدم خليط دلائل؟</summary><p class="ans">الإجابة: لما مدى التغير عند التكافؤ يبقى أقل من وحدتين (مفيش دليل واحد يناسب)، أو لما يكون تغير اللون صعب الرؤية فنضيف صبغة لا تتفاعل مع الدليل.<span class="why">ليه: الكتاب ص ٥٩.</span></p></details>
+    <details class="qq"><summary>ليه بنقول إن معايرة الملح زي معايرة حامض ضعيف؟</summary><p class="ans">الإجابة: لأن تنقيط الملح الحامضي بينتج حامضاً ضعيفاً بثابت <b>١٠⁻¹⁴ ÷ Kb</b>، والمنحنى بيبقى شبه منحنى الحامض الضعيف.<span class="why">ليه: الكتاب ص ٧٥.</span></p></details>
+    <details class="qq"><summary>ليه حجم الحمض مع الفينولفثالين نص الحجم مع الميثيل البرتقالي في معايرة الكربونات؟</summary><p class="ans">الإجابة: لأن الفينولفثالين بيقف عند تحويل الكربونات لبيكربونات (نص التفاعل)، والميثيل البرتقالي بيكمل لحد CO₂.<span class="why">ليه: الكتاب ص ٧٦.</span></p></details>
+  </section>
+
 </div>
 
 <a class="back" href="analytical-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=98" defer></script>
-<script src="menu.js?v=98" defer></script>
+<script src="app.js?v=99" defer></script>
+<script src="menu.js?v=99" defer></script>
 </body>
 </html>
