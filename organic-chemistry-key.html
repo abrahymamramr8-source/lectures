@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=82">
+<link rel="stylesheet" href="style.css?v=83">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12457a">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Sketch">
 <script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
 <script src="pwa.js" defer></script>
-<script src="counter.js?v=82" defer></script>
+<script src="counter.js?v=83" defer></script>
 </head>
 <body class="read">
 
@@ -33,6 +33,7 @@
     <ul class="kp">
       <li><a href="#ch1">الباب الأول — تركيب الجزيئات العضوية والتفاعلات العضوية وآلياتها</a></li>
       <li><a href="#ch2">الباب الثاني — الهيدروكربونات الأليفاتية</a></li>
+      <li><a href="#ch3">الباب الثالث — هاليدات الألكيل</a></li>
     </ul>
   </section>
 CHAPTERS
@@ -286,12 +287,118 @@ CHAPTERS
     <details class="qq"><summary>إمتى أستخدم KOH كحولي وإمتى Zn؟</summary><p class="ans">الإجابة: KOH كحولي مع ثنائي هاليد (مجاور أو جيمينال) لتحضير ألكاين، وZn مع ثنائي هاليد متجاور لتحضير ألكين أو مع رباعي هالو لتحضير ألكاين.<span class="why">ليه: KOH يزيل HX، والزنك يزيل X₂.</span></p></details>
     <details class="qq"><summary>إيه الفرق بين التشابه الهندسي والموضعي؟</summary><p class="ans">الإجابة: الهندسي في ترتيب المجموعات حول نفس الرابطة المزدوجة (cis/trans)، والموضعي في موضع الرابطة المزدوجة نفسها في السلسلة.<span class="why">ليه: الهندسي يحتاج مجموعتين مختلفتين على ذرتي الرابطة المزدوجة.</span></p></details>
   </section>
+  <section class="sheet chapter" id="ch3">
+    <h2 class="chead">الباب الثالث — هاليدات الألكيل <span class="pg">أهم النقط</span></h2>
+    <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>الفرق بين ألكيل وفينيل وأريل.</li><li>الترتيبات الأربعة: السالبية والطول والعزم والغليان.</li><li>تصنيف الهاليدات ١° و٢° و٣° والأليليك والبنزيليك.</li><li>ظروف التحضير من الكحول والترتيب 3°&gt;2°&gt;1°.</li><li>الفرق بين SN2 وSN1 بالحركية والسرعة.</li><li>الإزاحة وجرينارد وفورتز.</li></ul></div>
+
+    <h3 class="sec"><span class="n">١</span> الأقسام الثلاثة — على أي كربون؟</h3>
+    <div class="gt"><table>
+      <tr><th>القسم</th><th>الكربون الحامل للهالوجين</th></tr>
+      <tr><td>هاليد <b>ألكيل</b></td><td><b dir="ltr">sp³</b> في مجموعة الألكيل</td></tr>
+      <tr><td>هاليد <b>فينيل</b></td><td><b dir="ltr">sp²</b> في رابطة <b dir="ltr">C=C</b></td></tr>
+      <tr><td>هاليد <b>أريل</b></td><td><b dir="ltr">sp²</b> في الحلقة العطرية</td></tr>
+    </table></div>
+    <div class="note"><b>قاعدة:</b> هاليد <b dir="ltr">sp³</b> سهل الاستبدال؛ هاليد <b dir="ltr">sp²</b> رابطته أقوى ولا تُحضّر بطرق الكحولات.</div>
+
+    <h3 class="sec"><span class="n">٢</span> الترتيبات الأربعة (بتتسأل دايماً)</h3>
+    <div class="gt"><table>
+      <tr><th>الخاصية</th><th>الترتيب</th></tr>
+      <tr><td>السالبية الكهربية</td><td><b dir="ltr">F &gt; Cl &gt; Br &gt; I</b></td></tr>
+      <tr><td>طول الرابطة</td><td><b dir="ltr">C–F &lt; C–Cl &lt; C–Br &lt; C–I</b></td></tr>
+      <tr><td>العزم القطبي</td><td><b dir="ltr">C–Cl &gt; C–F &gt; C–Br &gt; C–I</b> — (1.56 / 1.51 / 1.48 / 1.29 D)</td></tr>
+      <tr><td>نقطة الغليان</td><td><b dir="ltr">R–I &gt; R–Br &gt; R–Cl &gt; R–F</b></td></tr>
+      <tr><td>سرعة التفاعل من الكحول</td><td><b dir="ltr">3° &gt; 2° &gt; 1°</b></td></tr>
+    </table></div>
+    <div class="note"><b>ليه الكلور أعلى عزماً من الفلور؟</b> العزم = الشحنة × <b>المسافة</b>، ورابطة <b dir="ltr">C–Cl</b> أطول من <b dir="ltr">C–F</b>.</div>
+
+    <h3 class="sec"><span class="n">٣</span> تصنيف هاليدات الألكيل</h3>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>عدد ذرات الكربون المرتبطة بالكربون الحامل للهالوجين</th></tr>
+      <tr><td>ميثيل</td><td>صفر</td></tr>
+      <tr><td>أولي <span dir="ltr">1°</span></td><td>١</td></tr>
+      <tr><td>ثانوي <span dir="ltr">2°</span></td><td>٢</td></tr>
+      <tr><td>ثالثي <span dir="ltr">3°</span></td><td>٣</td></tr>
+    </table></div>
+    <div class="gt"><table>
+      <tr><th>النوع</th><th>الموضع</th></tr>
+      <tr><td><b>أليليك</b></td><td><b dir="ltr">sp³</b> بجوار رابطة <b dir="ltr">C=C</b></td></tr>
+      <tr><td><b>بنزيليك</b></td><td><b dir="ltr">sp³</b> بجوار حلقة عطرية</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٤</span> التسمية</h3>
+    <div class="gt"><table>
+      <tr><th>الحالة</th><th>القاعدة</th></tr>
+      <tr><td>شائعة</td><td>اسم مجموعة الألكيل + الهاليد (كلوريد الميثيل)</td></tr>
+      <tr><td>IUPAC</td><td>هيدروكربون <b>مستبدل بالهالو</b> (كلورو ميثان)</td></tr>
+      <tr><td>ثنائي الهالوجين (شائع)</td><td><b dir="ltr">o-, m-, p-</b></td></tr>
+      <tr><td>ثنائي الهالوجين (IUPAC)</td><td><b dir="ltr">1,2</b> و<b dir="ltr">1,3</b> و<b dir="ltr">1,4</b></td></tr>
+      <tr><td><b>جيمينال</b></td><td>الهالوجينان على <b>نفس</b> ذرة الكربون</td></tr>
+      <tr><td><b>مجاور</b> <span dir="ltr">vic</span></td><td>الهالوجينان على <b>كربونين متجاورين</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٥</span> التحضير من الكحولات</h3>
+    <div class="gt"><table>
+      <tr><th>الكاشف</th><th>ملاحظة</th></tr>
+      <tr><td><b dir="ltr">HCl</b> مع أولي/ثانوي</td><td>يحتاج محفز <b dir="ltr">ZnCl₂</b></td></tr>
+      <tr><td><b dir="ltr">HCl</b> مع ثالثي</td><td>رج في درجة حرارة الغرفة</td></tr>
+      <tr><td><b dir="ltr">HBr 48%</b></td><td>غليان مستمر</td></tr>
+      <tr><td><b dir="ltr">NaI / KI</b> في ٩٥٪ حمض أرثوفوسفوريك</td><td>لتحضير <b dir="ltr">R–I</b></td></tr>
+      <tr><td><b dir="ltr">PX₃</b></td><td>يُحضّر في الموقع من الفوسفور الأحمر + X₂</td></tr>
+      <tr><td><b dir="ltr">SOCl₂</b></td><td><b>الأفضل</b>: الناتجان الآخران غازات فتخرج نقية</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٦</span> التحضير من الهيدروكربونات</h3>
+    <div class="gt"><table>
+      <tr><th>الطريق</th><th>المفتاح</th></tr>
+      <tr><td>هلجنة جذرية</td><td>خليط معقد، <b>عائد منخفض</b></td></tr>
+      <tr><td>إضافة <b dir="ltr">HX</b> لألكين</td><td>ماركوفنيكوف — منتج واحد سائد</td></tr>
+      <tr><td>إضافة <b dir="ltr">Br₂/CCl₄</b></td><td>زوال اللون البني المحمر ← <b>كشف الرابطة المزدوجة</b></td></tr>
+      <tr><td>تبادل الهالوجين <span dir="ltr">Finkelstein</span></td><td><b dir="ltr">RCl/RBr + NaI</b> في أسيتون جاف ← <b dir="ltr">R–I</b></td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٧</span> الخواص الفيزيائية</h3>
+    <div class="gt"><table>
+      <tr><th>الخاصية</th><th>التفصيل</th></tr>
+      <tr><td>اللون</td><td>عديمة اللون وهي نقية؛ <b>البروميدات واليوديدات</b> تتلون بالضوء</td></tr>
+      <tr><td>الرائحة</td><td>كثير منها <b>حلوة الرائحة</b></td></tr>
+      <tr><td>الحالة</td><td><b dir="ltr">CH₃Cl, CH₃Br, C₂H₅Cl</b> وبعض الكلوروفلوروميثان غازات؛ الأعلى سوائل وصلبة</td></tr>
+      <tr><td>الغليان</td><td>أعلى من الهيدروكربون المماثل (قطبية + كتلة) ← <b dir="ltr">RI&gt;RBr&gt;RCl&gt;RF</b>، ويقل بالتفرع</td></tr>
+      <tr><td>الذوبان</td><td>طفيف جداً في الماء، ويميل للذوبان في المذيبات العضوية</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">٨</span> SN2 مقابل SN1 — أهم جدول في الباب</h3>
+    <div class="gt"><table>
+      <tr><th>المقارنة</th><th>SN2</th><th>SN1</th></tr>
+      <tr><td>الاسم</td><td>استبدال <b>ثنائي الجزيء</b></td><td>استبدال <b>أحادي الجزيء</b></td></tr>
+      <tr><td>الخطوات</td><td><b>واحدة</b></td><td><b>خطوتان</b> (تأين بطيء ثم هجوم سريع)</td></tr>
+      <tr><td>الحركية</td><td>الدرجة <b>الثانية</b> (تركيز المتفاعلين)</td><td>الدرجة <b>الأولى</b> (تركيز واحد)</td></tr>
+      <tr><td>الأسرع</td><td>ميثيل ثم <b>أولي &gt; ثانوي &gt; ثالثي</b></td><td><b>ثالثي</b></td></tr>
+      <tr><td>الوسيط</td><td>حالة انتقالية (أعلى طاقة)</td><td><b>كاتيون كربوني</b></td></tr>
+      <tr><td>المذيب</td><td>—</td><td>قطبي (ماء / كحول / حمض أسيتيك)</td></tr>
+    </table></div>
+    <div class="note"><b>مثال SN2:</b> <span dir="ltr">CH₃I + OH⁻ → CH₃OH + I⁻</span> — <b>مثال SN1:</b> بروميد ثالثي بيوتيل + OH⁻ → كحول ثالثي بيوتيل.</div>
+
+    <h3 class="sec"><span class="n">٩</span> الإزاحة والتفاعل مع المعادن</h3>
+    <div class="gt"><table>
+      <tr><th>الموضوع</th><th>المفتاح</th></tr>
+      <tr><td><b>إزاحة بيتا</b></td><td>تسخين مع <b>KOH كحولي</b>: يخرج H من كربون <b>بيتا</b> وX من كربون <b>ألفا</b> ← <b>ألكين</b></td></tr>
+      <tr><td>استبدال أم إزاحة؟</td><td>معظم النيوكليوفيالت تعمل كقواعد؛ الحكم لظروف التفاعل ونوع الهاليد</td></tr>
+      <tr><td><b>جرينارد</b> <span dir="ltr">RMgX</span></td><td>هاليد + <b>Mg</b> في <b>إيثر جاف</b>؛ رابطة C–Mg قطبية وMg–X أيونية؛ يتفاعل مع <b>أي مصدر بروتون</b> (ماء، كحول، أمين) ← هيدروكربون</td></tr>
+      <tr><td><b>فورتز</b></td><td>هاليد + <b>Na</b> في إيثر جاف ← هيدروكربون بـ<b>ضعف</b> ذرات الكربون</td></tr>
+    </table></div>
+
+    <h3 class="sec"><span class="n">١٠</span> أسئلة سريعة بإجاباتها</h3>
+    <details class="qq"><summary>ليه بنفضل كلوريد الثيونيل في تحضير هاليد الألكيل؟</summary><p class="ans">الإجابة: لأن الناتجين الآخرين (SO₂ وHCl) غازات قابلة للهروب، فيبقى هاليد الألكيل نقياً.<span class="why">ليه: الكتاب ص ٧٥ يذكر هذا السبب صراحة.</span></p></details>
+    <details class="qq"><summary>الهاليد الثالثي أسرع في SN1 ولا SN2؟</summary><p class="ans">الإجابة: أسرع في SN1 (لأنه يكوّن كاتيوناً كربونياً ثابتاً نسبياً)، وأبطأ في SN2 بسبب الإعاقة الفراغية.<span class="why">ليه: ترتيب SN2 هو 1°&gt;2°&gt;3°.</span></p></details>
+    <details class="qq"><summary>إيه اللي يميز هاليد الأليليك عن البنزيليك؟</summary><p class="ans">الإجابة: الأليليك على كربون sp³ بجوار رابطة C=C، والبنزيليك على كربون sp³ بجوار حلقة عطرية.<span class="why">ليه: الاتنين على sp³، والفرق في المجموعة المجاورة.</span></p></details>
+    <details class="qq"><summary>ليه كواشف جرينارد لازم تكون في إيثر جاف؟</summary><p class="ans">الإجابة: لأنها شديدة التفاعل وتتفاعل مع أي مصدر بروتون — وأي ماء أو كحول يحولها إلى هيدروكربون فتفقد نشاطها.<span class="why">ليه: الماء والكحولات والأمينات حمضية بدرجة كافية.</span></p></details>
+  </section>
 </div>
 
 <a class="back" href="organic-chemistry.html">‹ رجوع</a>
 <footer>إعداد هيما</footer>
 
-<script src="app.js?v=82" defer></script>
-<script src="menu.js?v=82" defer></script>
+<script src="app.js?v=83" defer></script>
+<script src="menu.js?v=83" defer></script>
 </body>
 </html>
