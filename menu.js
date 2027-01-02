@@ -302,3 +302,109 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* تكبير الأشكال: اضغط على أي شكل يفتح على الشاشة كلها مع تكبير وسحب */
+(function () {
+  var ov, im, scale = 1, tx = 0, ty = 0, drag = false, px = 0, py = 0, pinch = 0;
+
+  function apply() {
+    im.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function reset() { scale = 1; tx = 0; ty = 0; apply(); }
+  function close() {
+    if (!ov) return;
+    ov.classList.remove('on');
+    document.body.style.overflow = '';
+    reset();
+  }
+  function build() {
+    ov = document.createElement('div');
+    ov.className = 'tk-zoom';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-label', 'تكبير الشكل');
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'zx';
+    x.setAttribute('aria-label', 'إغلاق');
+    x.textContent = '✕';
+    var hint = document.createElement('div');
+    hint.className = 'zt';
+    hint.textContent = 'اضغط مرتين للتكبير أو التصغير — اسحب للتحريك';
+    im = document.createElement('img');
+    im.alt = '';
+    im.draggable = false;
+    ov.appendChild(im);
+    ov.appendChild(x);
+    ov.appendChild(hint);
+    document.body.appendChild(ov);
+
+    x.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    im.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      scale = scale > 1.2 ? 1 : 2.2;
+      tx = 0; ty = 0; apply();
+    });
+    im.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var k = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      scale = Math.min(6, Math.max(0.6, scale * k));
+      apply();
+    }, { passive: false });
+
+    im.addEventListener('pointerdown', function (e) {
+      drag = true; px = e.clientX; py = e.clientY;
+      try { im.setPointerCapture(e.pointerId); } catch (err) {}
+      im.classList.add('grab');
+    });
+    im.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      tx += e.clientX - px; ty += e.clientY - py;
+      px = e.clientX; py = e.clientY;
+      apply();
+    });
+    im.addEventListener('pointerup', function () { drag = false; im.classList.remove('grab'); });
+    im.addEventListener('pointercancel', function () { drag = false; im.classList.remove('grab'); });
+
+    ov.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        pinch = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    ov.addEventListener('touchmove', function (e) {
+      if (e.touches.length === 2 && pinch) {
+        e.preventDefault();
+        var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        scale = Math.min(6, Math.max(0.6, scale * (d / pinch)));
+        pinch = d;
+        apply();
+      }
+    }, { passive: false });
+    ov.addEventListener('touchend', function () { pinch = 0; }, { passive: true });
+  }
+
+  function open(img) {
+    if (!ov) build();
+    im.src = img.currentSrc || img.src;
+    im.alt = img.alt || '';
+    reset();
+    ov.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function wire() {
+    var imgs = document.querySelectorAll('figure img');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (img.dataset.tkzoom) continue;
+      img.dataset.tkzoom = '1';
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function (e) { e.preventDefault(); open(this); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();

@@ -761,3 +761,11 @@ figure{margin:14px 0}
 figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:12px;border:1px solid #ffffff26;background:#fff}
 figure figcaption{margin:8px auto 0;max-width:760px;font-size:13px;line-height:1.9;color:var(--muted);text-align:center}
 html.theme-light figure img{border-color:#dbe5ef}
+
+/* overlay تكبير الأشكال */
+.tk-zoom{position:fixed;inset:0;z-index:80;background:#050a10f2;display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.tk-zoom.on{display:flex}
+.tk-zoom img{max-width:94vw;max-height:86vh;width:auto;height:auto;transform-origin:center center;background:#fff;border-radius:10px;box-shadow:0 20px 60px #000000aa;cursor:zoom-in}
+.tk-zoom img.grab{cursor:grabbing}
+.tk-zoom .zx{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-start:12px;width:44px;height:44px;border-radius:999px;border:1px solid #ffffff33;background:#0f2233;color:#fff;font-size:20px;font-weight:900;line-height:1;cursor:pointer;z-index:2}
+.tk-zoom .zt{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(-50%);font-family:var(--ui);font-size:12px;color:#cfe9dc;opacity:.8;text-align:center;padding:0 12px}
