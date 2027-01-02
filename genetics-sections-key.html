@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  صفحة السكاشن — فاضية وجاهزة. أول ما ملفات السكاشن تنزل،
+  حط المحتوى مكان العلامة SECTIONS-CONTENT جوه main بنفس شكل صفحة الشرح.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أهم نقط السكاشن — وراثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=49">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12457a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sketch">
+<script>try{if(localStorage.getItem('thakirli.theme.v1')==='light')document.documentElement.classList.add('theme-light');}catch(e){}</script>
+<script src="pwa.js" defer></script>
+<script src="counter.js?v=49" defer></script>
+</head>
+<body class="read">
+
+<header>
+  <h1>أهم نقط السكاشن</h1>
+  <p class="sub">التطبيقات العملية — أساسيات علم الوراثة</p>
+</header>
+
+<main>
+  <section class="sheet" id="toc">
+    <h2 class="grph">محتوى الصفحة</h2>
+    <ul class="kp">
+      <li><a href="#l1">الدرس العملي الأول — تحليل البيانات الوراثية</a></li>
+    </ul>
+  </section>
+    <section class="sheet chapter" id="l1">
+      <h2 class="chead">الدرس العملي الأول — تحليل البيانات الوراثية <span class="pg">أهم النقط</span></h2>
+      <div class="obj"><b class="objt">اللي لازم تخرج بيه</b><ul><li>قانون مربع كاي ومعنى O وE.</li><li>خطوات الحل بالترتيب.</li><li>درجات الحرية والقيمة الحرجة 3.841.</li><li>قاعدة القبول والرفض.</li></ul></div>
+
+      <h3 class="sec"><span class="n">١</span> القانون في سطر</h3>
+      <div class="note"><b>X² = Σ (O − E)² / E</b> — حيث O المشاهد، E المتوقع، Σ المجموع على كل الأشكال الظاهرية.</div>
+
+      <h3 class="sec"><span class="n">٢</span> خطوات الحل</h3>
+      <div class="gt"><table>
+        <tr><th>#</th><th>الخطوة</th></tr>
+        <tr><td>١</td><td>اكتب النسبة النظرية المتوقعة (مثلاً 3 : 1) والمجموع الكلي للأفراد</td></tr>
+        <tr><td>٢</td><td>احسب E لكل شكل = المجموع × نصيبه من النسبة</td></tr>
+        <tr><td>٣</td><td>احسب (O − E) ثم ربّعه ثم اقسمه على E</td></tr>
+        <tr><td>٤</td><td>اجمع القيم = X²</td></tr>
+        <tr><td>٥</td><td>درجات الحرية = عدد حدود النسبة − 1</td></tr>
+        <tr><td>٦</td><td>قارن X² بالقيمة الحرجة عند احتمال 0.05 من الجدول</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٣</span> القيم الحرجة المهمة (احتمال 0.05)</h3>
+      <div class="gt"><table>
+        <tr><th>درجة الحرية</th><th>القيمة الحرجة</th></tr>
+        <tr><td>1</td><td><b>3.841</b></td></tr>
+        <tr><td>2</td><td>5.99</td></tr>
+        <tr><td>3</td><td>7.81</td></tr>
+        <tr><td>4</td><td>9.49</td></tr>
+        <tr><td>5</td><td>11.07</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٤</span> قاعدة القرار</h3>
+      <div class="gt"><table>
+        <tr><th>الحالة</th><th>القرار</th></tr>
+        <tr><td>X² أقل من القيمة الحرجة</td><td>الانحرافات ترجع للصدفة → <b>نقبل</b> الفرضية والبيانات تنطبق على النسبة</td></tr>
+        <tr><td>X² أكبر من القيمة الحرجة</td><td>الانحرافات كبيرة → <b>نرفض</b> الفرضية</td></tr>
+        <tr><td>X² = 0 تقريباً</td><td>انطباق تام بين المشاهد والمتوقع</td></tr>
+      </table></div>
+
+      <h3 class="sec"><span class="n">٥</span> مثال الدرس بالأرقام</h3>
+      <div class="gt"><table>
+        <tr><th>الشكل</th><th>O</th><th>E</th><th>(O−E)²/E</th></tr>
+        <tr><td>طويل</td><td>94</td><td>97.5</td><td>0.129</td></tr>
+        <tr><td>قصير</td><td>36</td><td>23.5</td><td>0.377</td></tr>
+        <tr><td>المجموع</td><td>130</td><td>130.0</td><td><b>X² = 0.503</b></td></tr>
+      </table></div>
+      <p>0.503 أقل بكثير من 3.841 عند درجة حرية واحدة، إذن نقبل فرضية نسبة <b>3 : 1</b>. والقيمة 0.503 تقع في الجدول بين 0.445 (احتمال 0.50) و1.074 (احتمال 0.30)، أي أن الانحرافات تُرجع للصدفة باحتمال يقترب من 50%.</p>
+
+      <h3 class="sec"><span class="n">٦</span> أخطاء شائعة</h3>
+      <div class="gt"><table>
+        <tr><th>الخطأ</th><th>الصح</th></tr>
+        <tr><td>استخدام درجات حرية = عدد الأشكال</td><td>درجات الحرية = عدد حدود النسبة − 1 (في 3:1 تكون 1)</td></tr>
+        <tr><td>الخلط بين O وE في التربيع</td><td>(O − E)² لا (E − O)² لكن الناتج نفسه لأنه مربع</td></tr>
+        <tr><td>مقارنة X² بأي عمود في الجدول</td><td>المقارنة عند احتمال <b>0.05</b> في صف درجة الحرية الصحيحة</td></tr>
+      </table></div>
+    </section>
+
+</main>
+
+<a class="back" href="genetics.html">‹ رجوع</a>
+<footer>إعداد هيما</footer>
+
+<script src="app.js?v=49" defer></script>
+<script src="menu.js?v=49" defer></script>
+</body>
+</html>
